@@ -14,7 +14,9 @@ move "out_x86_deps_bak" "out_x86\_deps"
 
 @REM Delete _deps build cache
 rd /s /q "out_x86\_deps\cpr-build"
+del "out_x86\_deps\cpr-subbuild\CMakeCache.txt"
 rd /s /q "out_x86\_deps\curl-build"
+del "out_x86\_deps\curl-subbuild\CMakeCache.txt"
 
 @REM Boost_ARCHITECTURE is required to locate correct lib files when using legacy compiler
 cmake -B out_x86 -G "MinGW Makefiles" ^
