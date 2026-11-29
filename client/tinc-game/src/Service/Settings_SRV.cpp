@@ -75,7 +75,7 @@ bool Settings_SRV::LoadConfigFile()
         bool checkIni = Settings_SRV::CheckIniExists(iniType);
         programConfig = std::shared_ptr<wxFileConfig>(new wxFileConfig(wxEmptyString, wxEmptyString, Settings_SRV::GetIniFilePath(iniType)));
         if (!checkIni) {
-            programConfig->Write(sk::metadata_configVersion, 1);
+            programConfig->Write(sk::metadata_configVersion, 2);
             programConfig->Write(sk::settings_language, static_cast<int>(ls::KnownLanguage::Unknown));
             programConfig->Write(sk::settings_gameMode, wxT("GameApp.exe"));
             programConfig->Write(sk::lists_mtuTestIp, wxT("1.1.1.1,8.8.8.8"));
@@ -87,9 +87,37 @@ bool Settings_SRV::LoadConfigFile()
         int configVersion;
         if (programConfig->Read(sk::metadata_configVersion, &configVersion)) {
             if (configVersion == 0) {
+                // [Settings]
+                // GameApp.exe=... -> GameMode=...
+                const auto oldGameModeKey = sk::settings + wxT("GameApp.exe");
+                wxString oldGameModeValue;
+                bool hasOldGameModeValue = programConfig->Read(oldGameModeKey, &oldGameModeValue);
+                if (hasOldGameModeValue) {
+                    programConfig->Write(sk::settings_gameMode, oldGameModeValue);
+                    programConfig->DeleteEntry(oldGameModeKey);
+                }
+                else {
+                    programConfig->Write(sk::settings_gameMode, wxT("GameApp.exe"));
+                }
+
+                // New default value
                 programConfig->Write(sk::lists_registerServer, wxT("api1://localhost:8080/api/account/invite,api1s://127.0.0.1:8443/api/account/invite"));
                 programConfig->Write(sk::metadata_configVersion, 1);
                 programConfig->Flush();
+
+                configVersion = 1;
+            }
+            if (configVersion == 1) {
+                // Fix some of exists version 1 don't have settings_gameMode
+                wxString gameModeValue;
+                bool hasGameModeValue = programConfig->Read(sk::settings_gameMode, &gameModeValue);
+                if (hasGameModeValue == false) {
+                    programConfig->Write(sk::settings_gameMode, wxT("GameApp.exe"));
+                }
+                programConfig->Write(sk::metadata_configVersion, 2);
+                programConfig->Flush();
+
+                configVersion = 2;
             }
         }
         else {
