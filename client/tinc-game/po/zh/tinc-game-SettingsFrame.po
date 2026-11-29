@@ -45,6 +45,3 @@ msgstr "设置"
 #: src/Frame/Settings/SettingsFrame.cpp:109
 msgid "You may select one from the list"
 msgstr "你也许可以从列表中选择一个"
-
-#~ msgid "Auto (System Default)"
-#~ msgstr "自动（系统默认）"

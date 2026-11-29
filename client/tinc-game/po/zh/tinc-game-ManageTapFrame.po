@@ -235,6 +235,3 @@ msgstr "文件未找到"
 #: src/Frame/ManageTap/ManageTapFrame.cpp:337
 msgid "or you need to run as admin if launched with debugger"
 msgstr "或当使用调试器时你需要以管理员权限运行"
-
-#~ msgid "You may need to run tinc game as admin"
-#~ msgstr "你应该以管理员权限运行tinc网络"
