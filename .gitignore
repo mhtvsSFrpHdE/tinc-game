@@ -55,11 +55,8 @@
 *.mo
 *.pot
 
-# tinc-game runtime files
-/client/tinc-game/ping437_result.txt
-/client/tinc-game/netsh437_result.txt
-/client/tinc-game/bin
-/client/tinc-game/networks
+# Developer tool runtime files
 /server/docker/Downloads
 /server/docker/.venv
 /client/installer/.venv
+/client/tinc-game/__pycache__

@@ -1,0 +1,4 @@
+cd /d %~dp0
+call "env.bat"
+python TranslationsManager.py -Prepare
+pause
