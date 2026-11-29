@@ -90,7 +90,7 @@ ReturnValue<InstallTapResult> ManageTapFrame::API_SRV_InstallTap()
             return result;
         }
         if (deviceNodeCreated == false && installerFailed) {
-            result.returnBody.messageEnum = InstallTapResult::Enum::NoPermission;
+            result.returnBody.messageEnum = InstallTapResult::Enum::InstallerFailed;
             result.returnBody.messageString = ss::ForceToStdWstring(stdoutSstream.str());
             return result;
         }
@@ -217,7 +217,8 @@ ReturnValue<UninstallTapResult> ManageTapFrame::API_SRV_UninstallTap(WindowsAPI_
         c.wait();
 
         if (uninstallFailed) {
-            result.returnBody.messageEnum = UninstallTapResult::Enum::NoPermission;
+            result.returnBody.messageEnum = UninstallTapResult::Enum::UninstallerFailed;
+            result.returnBody.messageString = ss::ForceToStdWstring(stdoutSstream.str());
             return result;
         }
         if (noDeviceRemoved) {

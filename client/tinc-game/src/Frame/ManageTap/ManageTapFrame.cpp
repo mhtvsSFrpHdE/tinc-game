@@ -281,8 +281,9 @@ void ManageTapFrame::OnInstallTapButtonClick(wxCommandEvent& evt)
             failedString << "installTap.bat" << ss::space
                 << _("file not found");
         }
-        if (installTap.returnBody.messageEnum == InstallTapResult::Enum::NoPermission) {
-            failedString << _("You may need to run tinc game as admin") << ss::newLine
+        if (installTap.returnBody.messageEnum == InstallTapResult::Enum::InstallerFailed) {
+            failedString << _("You may running x86 tinc-game on x64 system") << ss::newLine
+                << _("or you need to run as admin if launched with debugger") << ss::newLine
                 << installTap.returnBody.messageString;
         }
         if (installTap.returnBody.messageEnum == InstallTapResult::Enum::UserCanceled) {
@@ -331,8 +332,10 @@ void ManageTapFrame::OnUninstallTapButtonClick(wxCommandEvent& evt)
         if (uninstallTap.returnBody.messageEnum == UninstallTapResult::Enum::NoAnyAdapter) {
             failedString << _("Didn't find any adapter on your system");
         }
-        if (uninstallTap.returnBody.messageEnum == UninstallTapResult::Enum::NoPermission) {
-            failedString << _("You need to run tinc game as admin");
+        if (uninstallTap.returnBody.messageEnum == UninstallTapResult::Enum::UninstallerFailed) {
+            failedString << _("You may running x86 tinc-game on x64 system") << ss::newLine
+                << _("or you need to run as admin if launched with debugger") << ss::newLine
+                << uninstallTap.returnBody.messageString;
         }
         if (uninstallTap.returnBody.messageEnum == UninstallTapResult::Enum::NotFound) {
             failedString << _("Target adapter doesn't exist on your system");

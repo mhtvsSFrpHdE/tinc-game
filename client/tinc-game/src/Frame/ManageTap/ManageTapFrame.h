@@ -11,7 +11,7 @@ struct InstallTapResult {
         DriverNotExist,
         UserCanceled,
         InstallerNotExist,
-        NoPermission,
+        InstallerFailed,
         Other
     };
     Enum messageEnum = Enum::Other;
@@ -21,7 +21,7 @@ struct InstallTapResult {
 struct UninstallTapResult {
     enum class Enum {
         NoAnyAdapter,
-        NoPermission,
+        UninstallerFailed,
         NotFound,
         UninstallerNotExist,
         Other
