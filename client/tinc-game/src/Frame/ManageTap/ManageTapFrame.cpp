@@ -282,7 +282,7 @@ void ManageTapFrame::OnInstallTapButtonClick(wxCommandEvent& evt)
                 << _("file not found");
         }
         if (installTap.returnBody.messageEnum == InstallTapResult::Enum::InstallerFailed) {
-            failedString << _("You may running x86 tinc-game on x64 system") << ss::newLine
+            failedString << _("You may running x86 Tinc Game on x64 system") << ss::newLine
                 << _("or you need to run as admin if launched with debugger") << ss::newLine
                 << installTap.returnBody.messageString;
         }
@@ -333,7 +333,7 @@ void ManageTapFrame::OnUninstallTapButtonClick(wxCommandEvent& evt)
             failedString << _("Didn't find any adapter on your system");
         }
         if (uninstallTap.returnBody.messageEnum == UninstallTapResult::Enum::UninstallerFailed) {
-            failedString << _("You may running x86 tinc-game on x64 system") << ss::newLine
+            failedString << _("You may running x86 Tinc Game on x64 system") << ss::newLine
                 << _("or you need to run as admin if launched with debugger") << ss::newLine
                 << uninstallTap.returnBody.messageString;
         }

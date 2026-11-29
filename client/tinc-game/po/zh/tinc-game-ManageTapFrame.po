@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:19+0800\n"
-"PO-Revision-Date: 2026-11-29 17:47+0800\n"
+"POT-Creation-Date: 2026-11-29 17:52+0800\n"
+"PO-Revision-Date: 2026-11-29 19:10+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -222,7 +222,7 @@ msgstr "正在卸载最后一个虚拟网卡"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:285
 #: src/Frame/ManageTap/ManageTapFrame.cpp:336
-msgid "You may running x86 tinc-game on x64 system"
+msgid "You may running x86 Tinc Game on x64 system"
 msgstr "你可能正在64位系统上运行32位Tinc 虚拟局域网"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:278
