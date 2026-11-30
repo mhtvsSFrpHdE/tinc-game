@@ -90,6 +90,7 @@ std::wstring Resource_SRV::IntegrityCheck()
     {
         helpText << _("Translation files:") << ss::newLine;
 
+        file.AppendDir(L"po");
         file.AppendDir(L"zh");
         IntegrityCheck_DirExist(helpText, file, failedCount);
 
