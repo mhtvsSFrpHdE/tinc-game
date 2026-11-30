@@ -28,8 +28,6 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
         bp::system(bp::shell(), bp::args({ rsb::cmdRumCommand, rsb::netsh, L"interface", rsb::netshArgV6, L"set", L"interface", perNetworkData->tap->friendlyName, L"metric=1" }), bp::windows::hide);
     }
 
-    bp::ipstream is;
-
     auto pid = rst::GetTincdPid(perNetworkData->network.GetFullPath());
     if (pid.Exists()) {
         auto disconnectResult = API_SRV_DisconnectNetwork(perNetworkData);
@@ -80,26 +78,27 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
 
     auto command = commandStringStream.str();
 
-    boost::circular_buffer<std::string> cb(10);
+    boost::circular_buffer<std::wstring> cb(10);
     try {
+        bp::ipstream is;
         perNetworkData->tincProcess = std::shared_ptr<bp::child>(new bp::child(command, bp::std_err > is, bp::windows::hide));
         CallAfter(&MainFrame::API_UI_SetDisconnectStatus, true, perNetworkData);
 
         std::string line;
         while (std::getline(is, line)) {
-            cb.push_back(line);
-            auto wline = sr::ForceToStdWstring(line);
+            auto wline = sr::wstringFromAnsi(line);
+            cb.push_back(wline);
             CallAfter(&MainFrame::API_UI_ReportStatus, wline, perNetworkData->liveLog.get());
 
             // {3D6DCCE4-F183-4859-9B35-129361209E5F} (Ethernet 2) is not a usable Windows tap device: (31) A device attached to the system is not functioning.
 
             // Ready
-            if (line == "Ready\r") {
+            if (wline == "Ready\r") {
                 result.success = true;
             }
 
             // No Windows tap device found!
-            if (line.find(std::string("No Windows tap")) != std::wstring::npos) {
+            if (wline.find(L"No Windows tap") != std::wstring::npos) {
                 result.returnBody.messageEnum = ConnectToNetworkResult::Enum::TapNotFound;
             }
         }

@@ -41,6 +41,12 @@ namespace String_SRV
     /// <param name="utf16String"></param>
     /// <returns></returns>
     std::string wstringToUtf8(const std::wstring& utf16String);
+    /// <summary>
+    /// Convert ANSI local code page string to wstring
+    /// </summary>
+    /// <param name="ansiString"></param>
+    /// <returns></returns>
+    std::wstring wstringFromAnsi(const std::string& ansiString);
 
     const std::wstring doubleQuotes = L"\"";
     const std::wstring newLine = L"\n";
