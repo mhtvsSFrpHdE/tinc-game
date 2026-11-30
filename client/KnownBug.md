@@ -86,8 +86,3 @@ Add build dir (`out`) to Windows Defender exclusions / Reboot computer.
     -11-27 06:55:08: ==== Start Update
     -11-27 06:55:08: End Update
 ```
-### HTTPS doesn't work (wontfix)
-HTTPS and TLS related things rely on OS certificates  
-and Windows XP is not supported by Microsoft long time ago.
-### Install tap device require agree multiple times
-XP 2001 is "Continue Anyway", just agree install, it's fine.
