@@ -351,6 +351,18 @@ msgstr "未知错误"
 msgid "Failed to parse response json"
 msgstr "解析json响应结果失败"
 
+#: src/Service/Language_SRV.cpp:23
+msgid "Auto (System Default)"
+msgstr "自动（系统默认）"
+
+#: src/Service/Language_SRV.cpp:25
+msgid "Chinese Simplified"
+msgstr "简体中文"
+
+#: src/Service/Language_SRV.cpp:24
+msgid "English (United States)"
+msgstr ""
+
 #: src/Frame/Main/MainFrame.cpp:106
 msgid "Available"
 msgstr "可用"

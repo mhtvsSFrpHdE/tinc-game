@@ -16,3 +16,4 @@ set xgt=xgettext -d tinc-game -s --keyword=_ -p ./po/%lang%
 %xgt% -o tinc-game-OptimizeMtuFrame.pot src/Frame/OptimizeMtu/OptimizeMtuFrame.h src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp
 %xgt% -o tinc-game-RenameNetworkFrame.pot src/Frame/RenameNetwork/RenameNetworkFrame.h src/Frame/RenameNetwork/RenameNetworkFrame.cpp
 %xgt% -o tinc-game-SettingsFrame.pot src/Frame/Settings/SettingsFrame.cpp
+%xgt% -o tinc-game-Language_SRV.pot src/Service/Language_SRV.h src/Service/Language_SRV.cpp

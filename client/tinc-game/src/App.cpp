@@ -27,8 +27,8 @@ bool App::OnInit() {
     }
 
     // Language
-    wxLanguage language = ss::ReadLanguage();
-    locale = std::shared_ptr<wxLocale>(new wxLocale(language, wxLOCALE_LOAD_DEFAULT));
+    wxLanguage userChoiceLanguage = ss::GetUserChoiceLanguage();
+    locale = std::shared_ptr<wxLocale>(new wxLocale(userChoiceLanguage, wxLOCALE_LOAD_DEFAULT));
     auto programDir = Resource_SRV::Program::GetTranslateDir().GetPath();
     locale->AddCatalogLookupPathPrefix(programDir);
 
@@ -40,8 +40,8 @@ bool App::OnInit() {
     {
         locale.reset();
         locale = std::shared_ptr<wxLocale>(new wxLocale(wxLANGUAGE_ENGLISH_US));
-        language = wxLANGUAGE_ENGLISH_US;
     }
+    Language_SRV::Init();
 
     MainFrame* mainFrame = new MainFrame();
     mainFrame->Center();

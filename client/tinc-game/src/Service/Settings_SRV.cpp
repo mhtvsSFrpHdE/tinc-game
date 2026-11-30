@@ -32,7 +32,7 @@ void Settings_SRV::WriteLanguage(Language_SRV::KnownLanguage language)
     programConfig->Write(SettingKeys_Program::settings_language, static_cast<int>(language));
 }
 
-wxLanguage Settings_SRV::ReadLanguage()
+wxLanguage Settings_SRV::GetUserChoiceLanguage()
 {
     namespace sk = SettingKeys_Program;
     namespace ls = Language_SRV;
@@ -59,8 +59,6 @@ bool Settings_SRV::CheckIniExists(GetIniFilePathBy by)
 
 bool Settings_SRV::LoadConfigFile()
 {
-    namespace ls = Language_SRV;
-
     {
         auto networksDir = Resource_SRV::Networks::GetNetworksDir();
         if (networksDir.DirExists() == false) {
@@ -71,6 +69,7 @@ bool Settings_SRV::LoadConfigFile()
     {
         auto iniType = GetIniFilePathBy::Program;
         namespace sk = SettingKeys_Program;
+        namespace ls = Language_SRV;
 
         bool checkIni = Settings_SRV::CheckIniExists(iniType);
         programConfig = std::shared_ptr<wxFileConfig>(new wxFileConfig(wxEmptyString, wxEmptyString, Settings_SRV::GetIniFilePath(iniType)));
@@ -138,8 +137,6 @@ bool Settings_SRV::LoadConfigFile()
             networksConfig->Flush();
         }
     }
-
-    ls::Init();
 
     return true;
 }

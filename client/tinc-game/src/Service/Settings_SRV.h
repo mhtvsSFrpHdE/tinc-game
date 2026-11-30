@@ -15,7 +15,7 @@ namespace Settings_SRV
     wxString GetIniFilePath(GetIniFilePathBy by = GetIniFilePathBy::Program);
     wxFileName GetIniFilePathAsWxFile(GetIniFilePathBy by = GetIniFilePathBy::Program);
     void WriteLanguage(Language_SRV::KnownLanguage language);
-    wxLanguage ReadLanguage();
+    wxLanguage GetUserChoiceLanguage();
     bool CheckIniExists(GetIniFilePathBy by = GetIniFilePathBy::Program);
     bool LoadConfigFile();
 
