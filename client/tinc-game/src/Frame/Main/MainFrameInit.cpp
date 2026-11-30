@@ -229,7 +229,7 @@ void MainFrame::Init_Layout()
 {
     namespace ls = Layout_SRV;
 
-    SetSizeHints(640, 480);
+    SetMinClientSize(wxSize(610, 420));
 
     wxBoxSizer* rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);

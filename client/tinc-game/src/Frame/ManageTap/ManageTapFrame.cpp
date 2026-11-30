@@ -57,7 +57,7 @@ void ManageTapFrame::Init_Layout()
 {
     namespace ls = Layout_SRV;
 
-    SetSizeHints(480, 310);
+    SetMinClientSize(wxSize(480, 290));
 
     wxBoxSizer* rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);
@@ -329,9 +329,6 @@ void ManageTapFrame::OnUninstallTapButtonClick(wxCommandEvent& evt)
         std::wostringstream failedString;
         failedString << _("Uninstall adapter failed:") << ss::newLine;
 
-        if (uninstallTap.returnBody.messageEnum == UninstallTapResult::Enum::NoAnyAdapter) {
-            failedString << _("Didn't find any adapter on your system");
-        }
         if (uninstallTap.returnBody.messageEnum == UninstallTapResult::Enum::UninstallerFailed) {
             failedString << _("You may running x86 Tinc Game on x64 system") << ss::newLine
                 << _("or you need to run as admin if launched with debugger") << ss::newLine

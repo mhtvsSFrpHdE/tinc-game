@@ -25,12 +25,14 @@ void MainFrame::Init_CreateControls()
 
 void MainFrame::Init_Layout()
 {
-    SetSizeHints(600, 400);
+    SetMinClientSize(wxSize(600, 400));
 
     wxBoxSizer* rootSizer = new wxBoxSizer(wxHORIZONTAL);
     rootPanel->SetSizer(rootSizer);
 
     rootSizer->Add(text, 1, wxALIGN_CENTER);
+
+    Fit();
 }
 
 void MainFrame::Init_PostLayout()

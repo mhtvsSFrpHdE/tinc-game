@@ -67,7 +67,7 @@ void SettingsFrame::Init_Layout()
 {
     namespace ls = Layout_SRV;
 
-    SetSizeHints(320, 230);
+    SetMinClientSize(wxSize(320, 230));
 
     wxBoxSizer* rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);

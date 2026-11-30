@@ -304,7 +304,7 @@ void JoinNetworkFrame::Init_Layout()
 {
     namespace ls = Layout_SRV;
 
-    SetSizeHints(480, 320);
+    SetMinClientSize(wxSize(480, 320));
 
     rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);

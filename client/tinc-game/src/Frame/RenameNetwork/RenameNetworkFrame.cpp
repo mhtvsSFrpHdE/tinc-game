@@ -36,7 +36,7 @@ void RenameNetworkFrame::Init_Layout()
 {
     namespace ls = Layout_SRV;
 
-    SetSizeHints(280, 165);
+    SetMinClientSize(wxSize(280, 165));
 
     wxBoxSizer* rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);

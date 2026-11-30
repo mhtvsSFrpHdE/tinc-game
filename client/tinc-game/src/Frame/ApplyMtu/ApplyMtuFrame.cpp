@@ -57,7 +57,7 @@ void ApplyMtuFrame::Init_Layout()
 {
     namespace ls = Layout_SRV;
 
-    SetSizeHints(480, 290);
+    SetMinClientSize(wxSize(480, 290));
 
     wxBoxSizer* rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);
