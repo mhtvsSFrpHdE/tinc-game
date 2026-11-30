@@ -20,8 +20,28 @@ you may consider remove static ip configuration from Windows network properties
 because now it's managed by `tinc-up.bat`
 
 ### About Windows XP
-- HTTPS doesn't work (wontfix)  
-  HTTPS and TLS related things rely on OS certificates  
-  and Windows XP is not supported by Microsoft long time ago.
-- Install tap device require agree multiple times (wontfix)  
-  XP 2001 is "Continue Anyway" button, just keep clicking on button to install.
+Tinc Game support Windows XP and NOT require SP3 to run  
+but we don't test frequently on XP, submit a issue if you meet something
+
+#### HTTPS doesn't work (ALL)  
+HTTPS and TLS related things rely on OS certificates  
+and Windows XP is not supported by Microsoft long time ago.
+
+#### Install virtual network adapter require agree multiple times (2001)  
+XP 2001 is "Continue Anyway" button, just keep clicking on button to install.
+
+#### Open Rename virtual network adapter takes very long time (2001/SP3)
+XP is just act like that, nothing Tinc Game can do.
+
+#### Rename network adapter cause virtual network adapter no longer work (2001/SP3)  
+1. Uninstall all virtual network adapter
+2. Open regedit.exe and go to  
+  `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Network\{4D36E972-E325-11CE-BFC1-08002BE10318}`
+3. Find all `{<Registry key>}\Connection\Name` that ever been a virtual network adapter  
+  But currently have been uninstalled from system  
+  Can also guess by using `PnpInstanceID: ROOT\NET\000<number>`
+4. Right click on each founded `{<Registry Key>}`, Delete them  
+  If you delete wrong network adapter key, mostly is safe,  
+  will just lost IP configuration on that network adapter
+5. Install new virtual network adapter, Rename,  
+  back to Tinc Game, Refresh and it should work now
