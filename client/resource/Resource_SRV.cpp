@@ -70,8 +70,6 @@ std::wstring Resource_SRV::IntegrityCheck()
     {
         helpText << _("Command line I/O files:") << ss::newLine;
 
-        file.SetName(L"getTapHwid.bat");
-        IntegrityCheck_FileExist(helpText, file, failedCount);
         file.SetName(L"installTap.bat");
         IntegrityCheck_FileExist(helpText, file, failedCount);
         file.SetName(L"uninstallTap.bat");

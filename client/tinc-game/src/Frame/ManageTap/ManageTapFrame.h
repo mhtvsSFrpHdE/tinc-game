@@ -20,7 +20,6 @@ struct InstallTapResult {
 
 struct UninstallTapResult {
     enum class Enum {
-        NoAnyAdapter,
         UninstallerFailed,
         NotFound,
         UninstallerNotExist,

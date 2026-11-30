@@ -106,51 +106,6 @@ ReturnValue<InstallTapResult> ManageTapFrame::API_SRV_InstallTap()
     return result;
 }
 
-typedef std::unordered_map<std::wstring, std::string> GetTapHwidResult;
-
-ReturnValue<GetTapHwidResult> GetTapHwid() {
-    namespace bp = boost::process;
-    namespace ss = String_SRV;
-    namespace rsb = Resource_SRV::Bat;
-
-    auto result = ReturnValue<GetTapHwidResult>();
-    try
-    {
-        bp::ipstream is;
-        bp::child c(rsb::getTapHwidWithInstallerDir, bp::std_out > is, bp::windows::hide);
-        std::string line;
-
-        while (std::getline(is, line)) {
-            // ROOT\NET\0002                                               : TAP-Win32 Adapter V9
-            if (line.find(std::string(": ")) != std::string::npos) {
-                auto firstSpaceIndex = line.find(" ");
-                auto hwid = line.substr(0, firstSpaceIndex);
-
-                auto splitterIndex = line.find(": ");
-                auto lineEndIndex = line.find("\r");
-                auto modelName = line.substr(splitterIndex + 2, lineEndIndex - splitterIndex - 2);
-                auto wModelName = ss::ForceToStdWstring(modelName);
-
-                result.returnBody.insert({ wModelName, hwid });
-            }
-            // No matching devices found.
-            if (line.length() == 27 && line[0] == 'N' && line[3] == 'm') {
-                return result;
-            }
-        }
-        c.wait();
-    }
-    catch (...)
-    {
-        return result;
-    }
-
-    if (result.returnBody.size() > 0) {
-        result.success = true;
-    }
-    return result;
-}
-
 ReturnValue<UninstallTapResult> ManageTapFrame::API_SRV_UninstallTap(WindowsAPI_SRV::GetAdaptersAddressesResult adapter)
 {
     auto result = ReturnValue<UninstallTapResult>();
@@ -168,18 +123,12 @@ ReturnValue<UninstallTapResult> ManageTapFrame::API_SRV_UninstallTap(WindowsAPI_
         }
     }
 
-    auto getTapHwid = GetTapHwid();
-    if (getTapHwid.success == false) {
-        result.returnBody.messageEnum = UninstallTapResult::Enum::NoAnyAdapter;
-        return result;
-    }
-
-    auto instancePath = WindowsAPI_SRV::GetDeviceInstancePathByNetCfgInstanceId(adapter.windows_LUID);
-    auto hwid = instancePath.success ? instancePath.returnBody : L"";
-    if (hwid.empty()) {
+    auto getInstancePath = WindowsAPI_SRV::GetDeviceInstancePathByNetCfgInstanceId(adapter.windows_LUID);
+    if (getInstancePath.success == false) {
         result.returnBody.messageEnum = UninstallTapResult::Enum::NotFound;
         return result;
     }
+    auto hwid = getInstancePath.returnBody;
 
     namespace bp = boost::process;
     namespace ss = String_SRV;

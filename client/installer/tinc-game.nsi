@@ -81,7 +81,6 @@ Section
     # specify program files
     File "$%ENV_BUILD_DIR%\tinc-game.exe"
     File "$%ENV_BUILD_DIR%\updater.exe"
-    File "..\tinc-game\src\ShellScript\Windows\getTapHwid.bat"
     File "..\tinc-game\src\ShellScript\Windows\installTap.bat"
     File "..\tinc-game\src\ShellScript\Windows\netsh437.bat"
     File "..\tinc-game\src\ShellScript\Windows\netsh437_start.bat"

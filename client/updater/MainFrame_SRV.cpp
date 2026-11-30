@@ -94,15 +94,6 @@ bool MainFrame::API_SRV_PrepareUpdate()
 
     auto programDir = rs::Program::GetProgramDir();
     {
-        auto batGetTapHwid = programDir;
-        batGetTapHwid.SetName(rs::Bat::getTapHwid);
-        bool removeResult = fs::tRemoveFile(batGetTapHwid);
-        if (removeResult == false) {
-            API_SRV_PrepareUpdate_OnRemoveFail(result, batGetTapHwid);
-            return false;
-        }
-    }
-    {
         auto batInstallTap = programDir;
         batInstallTap.SetName(rs::Bat::installTap);
         bool removeResult = fs::tRemoveFile(batInstallTap);
