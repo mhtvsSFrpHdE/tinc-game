@@ -261,7 +261,20 @@ void MainFrame::OnNetworkDisconnected(PerNetworkData* perNetworkData)
 void MainFrame::OnClose(wxCloseEvent& event)
 {
     if (allowCloseFrame == false) {
-        OnDisconnectButtonClick_Internal();
+        auto selectionSnapshot = currentNetwork_ComboBox->GetSelection();
+        std::vector<int> connectedNetworkRawDataIndex;
+        for (auto& rawDataPair : currentNetwork_ComboBox_RawData) {
+            if (rawDataPair.second->connected) {
+                connectedNetworkRawDataIndex.push_back(rawDataPair.first);
+            }
+        }
+
+        for (auto& networkRawDataIndex : connectedNetworkRawDataIndex) {
+            currentNetwork_ComboBox->SetSelection(networkRawDataIndex);
+            OnDisconnectButtonClick_Internal();
+        }
+
+        currentNetwork_ComboBox->SetSelection(selectionSnapshot);
     }
 
     event.Skip();
