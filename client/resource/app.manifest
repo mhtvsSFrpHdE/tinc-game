@@ -7,4 +7,13 @@
       </requestedPrivileges>
     </security>
   </trustInfo>
+  <!--
+    Fix Windows picked wrong DPI scale method cause UI errors
+    Without this by default dpiAware should be false but actually no
+  -->
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">false</dpiAware>
+    </windowsSettings>
+  </application>
 </assembly>

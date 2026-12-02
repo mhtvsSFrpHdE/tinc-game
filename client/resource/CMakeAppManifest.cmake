@@ -1,0 +1,8 @@
+function(add_app_manifest target_name)
+    if(MSVC)
+        target_link_options(${target_name} PRIVATE "/MANIFEST:NO")
+    endif()
+    if(MSVC OR MINGW)
+        target_sources(${target_name} PRIVATE ${APP_MANIFEST_RC})
+    endif()
+endfunction()

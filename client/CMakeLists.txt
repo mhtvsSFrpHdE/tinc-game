@@ -57,8 +57,9 @@ if(NOT TARGET cpr::cpr)
     add_library(cpr::cpr ALIAS cpr)
 endif()
 
-# MinGW Windows exe admin permission manifest
+# Application manifest
 set(APP_MANIFEST_RC "${CMAKE_CURRENT_SOURCE_DIR}/resource/app.rc")
+include("${CMAKE_CURRENT_SOURCE_DIR}/resource/CMakeAppManifest.cmake")
 
 # Project resource
 add_library("resource")
@@ -72,7 +73,7 @@ target_link_libraries("resource" PRIVATE
     ${wxWidgets_LIBRARIES}
 )
 if(MSVC)
-    # Target Windows 7 (SP1 may required)
+    # Target Windows 7 (SP1 not required)
     target_compile_definitions("resource" PRIVATE _WIN32_WINNT=0x0601)
 endif()
 
@@ -98,17 +99,10 @@ target_link_libraries("tinc-game" PRIVATE
     setupapi
 )
 if(MSVC)
-    # Target Windows 7 (SP1 may required)
+    # Target Windows 7 (SP1 not required)
     target_compile_definitions("tinc-game" PRIVATE _WIN32_WINNT=0x0601)
 endif()
-# manifest admin permission
-if(MSVC AND WIN32 AND CMAKE_BUILD_TYPE MATCHES "Release|RelWithDebInfo|MinSizeRel")
-    target_link_options("tinc-game" PRIVATE
-        "/MANIFESTUAC:level='requireAdministrator' uiAccess='false'"
-    )
-elseif(MINGW AND WIN32 AND CMAKE_BUILD_TYPE MATCHES "Release|RelWithDebInfo|MinSizeRel")
-    target_sources("tinc-game" PRIVATE ${APP_MANIFEST_RC})
-endif()
+add_app_manifest("tinc-game")
 
 # Project updater
 add_executable("updater" WIN32)
@@ -116,7 +110,6 @@ file(GLOB_RECURSE UPDATER_SOURCE_FILE CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_
 target_sources("updater"
     PRIVATE
         "${UPDATER_SOURCE_FILE}"
-        ${APP_MANIFEST_RC}
 )
 target_include_directories("updater" PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}"
@@ -128,16 +121,7 @@ target_link_libraries("updater" PRIVATE
     ${wxWidgets_LIBRARIES}
 )
 if(MSVC)
-    # Target Windows 7 (SP1 may required)
+    # Target Windows 7 (SP1 not required)
     target_compile_definitions("updater" PRIVATE _WIN32_WINNT=0x0601)
-    # Fix CVT1100 duplicate resource
-    target_link_options("updater" PRIVATE "/MANIFEST:NO")
 endif()
-# manifest admin permission
-if(MSVC AND WIN32 AND CMAKE_BUILD_TYPE MATCHES "Release|RelWithDebInfo|MinSizeRel")
-    target_link_options("updater" PRIVATE
-        "/MANIFESTUAC:level='requireAdministrator' uiAccess='false'"
-    )
-elseif(MINGW AND WIN32 AND CMAKE_BUILD_TYPE MATCHES "Release|RelWithDebInfo|MinSizeRel")
-    target_sources("updater" PRIVATE ${APP_MANIFEST_RC})
-endif()
+add_app_manifest("updater")

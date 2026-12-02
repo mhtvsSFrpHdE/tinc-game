@@ -60,3 +60,7 @@
 /server/docker/.venv
 /client/installer/.venv
 /client/tinc-game/__pycache__
+/client/out_x86_deps_bak
+/client/out_deps_x64_debug_bak
+/client/out_deps_x64_release_bak
+/client/out_deps_x86_debug_bak
