@@ -75,7 +75,7 @@ Create System variables instead of User variables. Sometimes Visual Studio need 
     - If build with Visual Studio, set environment variable system wide by "View advanced system settings, Environment variables...", or use `tinc-game\client\StartVisualStudio.bat` to load environment variables
   - If you need to delete build dir, use `tinc-game\client\VisualStudioReconfigure.bat` to backup `out\build\...\_deps` folder to prevent download again
 - `mt.exe`
-  - To update manifest of MinGW x86, add environment variable `CPP_DEVEL_MT` as `C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\mt.exe`
+  - To update manifest of MinGW x86, add environment variable `CPP_DEVEL_MT` as `C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64`
   - This is optional, only useful on content of manifest is changed. `mt.exe` will run after `x64-Release` was build by Visual Studio, during `build_tinc-game_configure.bat`
 
 ## Common link error
