@@ -58,7 +58,8 @@ if(NOT TARGET cpr::cpr)
 endif()
 
 # Application manifest
-set(APP_MANIFEST_RC "${CMAKE_CURRENT_SOURCE_DIR}/resource/app.rc")
+set(APP_MANIFEST_MSVC "${CMAKE_CURRENT_SOURCE_DIR}/resource/app.manifest")
+set(APP_MANIFEST_MINGW_RC "${CMAKE_CURRENT_SOURCE_DIR}/resource/app_MinGW.rc")
 include("${CMAKE_CURRENT_SOURCE_DIR}/resource/CMakeAppManifest.cmake")
 
 # Project resource

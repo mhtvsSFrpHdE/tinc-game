@@ -18,6 +18,9 @@ del "out_x86\_deps\cpr-subbuild\CMakeCache.txt"
 rd /s /q "out_x86\_deps\curl-build"
 del "out_x86\_deps\curl-subbuild\CMakeCache.txt"
 
+REM Update MinGW manifest, fail is safe
+mt.exe -inputresource:"out\build\x64-Release\tinc-game.exe" -out:"resource\app_MinGW.manifest"
+
 @REM Boost_ARCHITECTURE is required to locate correct lib files when using legacy compiler
 cmake -B out_x86 -G "MinGW Makefiles" ^
 -DCMAKE_BUILD_TYPE=Release
