@@ -79,7 +79,7 @@ msgstr "未知错误： "
 msgid "Your command"
 msgstr "生成的命令"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:193
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:197
 msgid "About network settings"
 msgstr "关于网络设置"
 
@@ -99,13 +99,18 @@ msgstr ""
 "常差"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:64
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:192
 msgid "Announce external address"
 msgstr "自定义外部地址"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:278
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:290
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:286
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:298
 msgid "Announce external address has enabled"
 msgstr "自定义外部地址已激活"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:278
+msgid "Announce external address must set to off"
+msgstr "自定义外部地址必须设为关闭"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:180
 msgid ""
@@ -115,7 +120,7 @@ msgstr ""
 "将“--debug=3”附加到tincd启动参数，显示更多网络活动信息，像是你正在连接到的用"
 "户，以及他们的外部IP地址"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:219
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:223
 msgid ""
 "As long as you are truly run games, data usage won't go wild, no one will be "
 "hurted"
@@ -126,11 +131,11 @@ msgstr "只要你真的在玩游戏，数据使用量不会无节制增长，不
 msgid "Auto connect on start"
 msgstr "启动时自动连接"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:215
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:219
 msgid "But high quality internet lane costs more and budget is limited"
 msgstr "但高质量互联网线路价格更贵而且预算有限"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:220
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:224
 msgid ""
 "Certain game like Garry's Mod are exception, they can cost hundureds GB "
 "instead"
@@ -146,21 +151,22 @@ msgstr "确定"
 msgid "Edit:"
 msgstr "修改："
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:214
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:218
 msgid "Enable game mode may brings lower network lantency and less packet lose"
 msgstr "激活游戏模式也许能带来更低的网络延迟和更低的丢包率"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:216
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:220
 msgid ""
 "Especally when you run too much traffic on free service may get your account "
 "banned"
 msgstr "尤其是当你在免费服务上消耗太多流量时可能导致你的帐号被封禁"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:279
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:287
 msgid "External address not filled"
 msgstr "未填写外部地址"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:268
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:272
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:277
 msgid "Game Mode has enabled"
 msgstr "游戏模式已激活"
 
@@ -170,7 +176,7 @@ msgstr "游戏模式已激活"
 msgid "Game mode"
 msgstr "游戏模式"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:218
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:222
 msgid "Games regularly cost less than 100 MB per hour"
 msgstr "游戏通常每小时消耗少于100MB流量"
 
@@ -195,34 +201,49 @@ msgid ""
 "like NetLimiter on Windows, nftables on Linux"
 msgstr ""
 "如果你没有开放端口而且是一般玩家，设为0使用随机端口号增加UDP穿透成功率。如果"
-"你有独立IP地址或开放端口，你可以在这里设置端口转发信息，让其他人能通过直接路"
+"你有独立IP地址或开放端口，你可以在这里设置监听端口信息，让其他人能通过直接路"
 "径连接到你，进一步降低延迟，这也会“允许”其他人通过你的网络交换信息互相进行UDP"
 "穿透，甚至是在UDP穿透失败时使用你的网络进行中转。tinc没有提供选项来单独关闭"
 "“帮助其他人”，所以你不能在开放端口的同时拒绝为其他人提供服务，考虑使用像"
 "Windows系统的NetLimiter、Linux系统的nftables这样的工具来限制你的上传速度避免"
 "上传流量过大（被识别为PCDN）"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:221
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:194
+msgid ""
+"If your external address and port mismatch with listen port, most commonly "
+"because of using fatedier/frp (fast reverse proxy), you can add your "
+"external address and port allow other Tinc client reach you via direct path "
+"using address provided by frp service provider"
+msgstr ""
+"如果你的外部地址和端口与监听端口不一致（这种情况最常见于使用fatedier/frp即“内"
+"网穿透反向代理”时），你可以添加该外部地址和端口，从而允许其他Tinc客户端通过"
+"frp服务提供商所提供的地址，以直接路径与你建立连接"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:225
 msgid "In this case, please disable Game Mode"
 msgstr "在这种情况下，禁用游戏模式"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:291
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:299
 msgid "Invalid external port number"
 msgstr "无效的外部端口号"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:262
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:266
 msgid "Invalid listen port number"
 msgstr "无效的监听端口号"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:186
+msgid "Listen port"
+msgstr "监听端口号"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:51
 msgid "Listen port (0-65535):"
 msgstr "监听端口号（0-65535）："
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:269
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:273
 msgid "Listen port must set to 0"
 msgstr "端口号必须设为0"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:238
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:242
 msgid "Make sure input valid IPv4 / IPv6 address or domain"
 msgstr "确保输入有效的IPv4、IPv6地址或域名"
 
@@ -235,10 +256,6 @@ msgid ""
 msgstr ""
 "激活自动连接前进行一次手动连接到网络让软件知道网络和虚拟网卡之间的关系，否则"
 "每个网络将会尝试使用第一个可用的虚拟网卡"
-
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:186
-msgid "Port"
-msgstr "端口号"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:78
 msgid "Port (1-65535):"
@@ -268,11 +285,11 @@ msgstr ""
 "欢每次连接时设置，到“管理虚拟网卡”，那里有一个按钮让你可以永久设置跃点数，那"
 "么你可以在这里关闭然后以更快的速度连接到网络"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:240
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:244
 msgid "Tinc Game won't check address valid or not for you"
 msgstr "Tinc 虚拟局域网不会替你检查地址是否有效"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:222
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:226
 #: src/Frame/Main/MainFrameMenu.cpp:185 src/Frame/Main/MainFrameMenu.cpp:192
 msgid "WARNING"
 msgstr "警告"
@@ -285,11 +302,11 @@ msgstr ""
 "当游戏模式激活时，端口号必须设为0来让它实际上生效，防止其他玩家通过直接路径连"
 "接到你"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:241
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:245
 msgid "Wrong value can lead to connection fail"
 msgstr "错误的值会导致连接失败"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:212
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:216
 msgid "You swear to use Game Mode only for playing games"
 msgstr "你发誓只使用游戏模式来玩游戏"
 

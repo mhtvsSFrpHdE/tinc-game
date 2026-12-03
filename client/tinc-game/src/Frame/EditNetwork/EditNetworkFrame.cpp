@@ -183,11 +183,15 @@ void EditNetworkFrame::OnHelpButtonClick(wxCommandEvent& event)
         << ss::newLine
         << _("Some router push private network route table like 10.x.x.x to device connected to it for unknown reason, cause tinc virtual network inaccessible. Set metric=1 before connect can workaround this. If you don't like set each time on connect, go to \"Manage virtual network adapter\" and there is a button let you persistent set metric, so you can turn off option here and connect to network even faster")
         << ss::newLine << ss::newLine
-        << _("Port")
+        << _("Listen port")
         << ss::newLine
         << _("If you don't have open port and just a regular player, set to 0 to use random port to increase UDP hole punching success rate. If you have dedicated public IPv4 address and open port, you can set your port forwarding information here, let other people connect to you in direct path to minimize lantancy, this WILL ALSO allow other people do UDP hole punching between each other by using your network to swap information, or even forward traffic through your network when UDP hole punching failed. tinc didn't provide an option to turn off \"help other people\", so you can't have open port but refuse to serve others at same time, consider to limit your upload speed to prevent your upload traffic goes wild by using tools like NetLimiter on Windows, nftables on Linux")
         << ss::newLine
-        << _("When Game Mode is enabled, port must set to 0 to make it actually work, prevent other people from connect you via direct path");
+        << _("When Game Mode is enabled, port must set to 0 to make it actually work, prevent other people from connect you via direct path")
+        << ss::newLine << ss::newLine
+        << _("Announce external address")
+        << ss::newLine
+        << _("If your external address and port mismatch with listen port, most commonly because of using fatedier/frp (fast reverse proxy), you can add your external address and port allow other Tinc client reach you via direct path using address provided by frp service provider");
 
     std::function<void()> redirectCallback = std::bind(&EditNetworkFrame::OnHelpFrameCloseCallback, this);
     HelpFrame* helpFrame = new HelpFrame(this, _("About network settings"), redirectCallback);
