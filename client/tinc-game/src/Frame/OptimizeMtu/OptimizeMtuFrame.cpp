@@ -68,7 +68,7 @@ void OptimizeMtuFrame::Init_CreateControls()
     namespace ss = Settings_SRV;
 
     rootPanel = new wxPanel(this);
-    chooseAddress_StaticText = new wxStaticText(rootPanel, wxID_ANY, _("Type in target address"));
+    chooseAddress_StaticText = new wxStaticText(rootPanel, wxID_ANY, _("IPv4 address, or domain name that resolves to IPv4 only"));
     helpButton = new wxButton(rootPanel, wxID_ANY, _("Help"));
     helpButton->Bind(wxEVT_BUTTON, &OptimizeMtuFrame::OnHelpButtonClick, this);
 
@@ -199,24 +199,13 @@ void OptimizeMtuFrame::OnStartButtonClick(wxCommandEvent& event)
     chooseAddress_ComboBox->Enable(false);
 
     wxString inputText = chooseAddress_ComboBox->GetValue();
-    std::wstring inputText1 = inputText.ToStdWstring();
-    auto checkAddressFormat = API_SRV_CheckAddressFormat(inputText1);
-    if (checkAddressFormat.success) {
-        reportMtuCount_IPv4 = 0;
-        reportMtuCount_IPv6 = 0;
-        mtuValue_IPv4_StaticText->SetLabelText(mtuValue_DefaultText);
-        mtuValue_IPv6_StaticText->SetLabelText(mtuValue_DefaultText);
-        std::thread t1(&OptimizeMtuFrame::API_SRV_StartMeasureMTU, this, inputText1);
-        t1.detach();
-    }
-    else {
-        wxMessageDialog(this, _("Invalid IP address or domain")).ShowModal();
-        allowCloseFrame = true;
-        startButton->Enable(true);
-        applyButton->Enable(true);
-        closeButton->Enable(true);
-        chooseAddress_ComboBox->Enable(true);
-    }
+    std::wstring wInputText = inputText.ToStdWstring();
+    reportMtuCount_IPv4 = 0;
+    reportMtuCount_IPv6 = 0;
+    mtuValue_IPv4_StaticText->SetLabelText(mtuValue_DefaultText);
+    mtuValue_IPv6_StaticText->SetLabelText(mtuValue_DefaultText);
+    std::thread t1(&OptimizeMtuFrame::API_SRV_StartMeasureMTU, this, wInputText);
+    t1.detach();
 }
 
 void OptimizeMtuFrame::OnApplyButtonClick(wxCommandEvent& event)

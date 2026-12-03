@@ -4,20 +4,11 @@
 #include <thread>
 #include "resource/ReturnValue.h"
 
-struct CheckAddressFormatResult {
-    enum class Enum {
-        Other,
-        NotIPv4,
-        NotDomain
-    };
-};
-
 class OptimizeMtuFrame : public wxFrame
 {
 public:
     OptimizeMtuFrame(wxFrame* parentFrame, std::function<void()> onCloseCallback);
 
-    static ReturnValue<CheckAddressFormatResult::Enum> API_SRV_CheckAddressFormat(std::wstring ipAddress);
     void API_SRV_StartMeasureMTU(std::wstring ipAddress);
 
     void API_UI_ReportStatus(std::wstring status);
@@ -61,9 +52,4 @@ private:
     int reportMtuCount_IPv4 = 0;
     int mtuValue_IPv6 = 0;
     int reportMtuCount_IPv6 = 0;
-};
-
-class OptimizeMtuFrameTest {
-public:
-    static void TestCheckAddressFormat(wxWindow* parent);
 };
