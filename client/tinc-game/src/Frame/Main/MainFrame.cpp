@@ -158,7 +158,7 @@ void MainFrame::OnConnectButtonClick_Internal()
         auto portSettingsKey = SettingKeys_Networks::network_port(networkRawData->network.networkName);
         auto portExists = ss::networksConfig->HasEntry(portSettingsKey);
         if (portExists == false) {
-            ss::networksConfig->Write(portSettingsKey, sdn::port);
+            ss::networksConfig->Write(portSettingsKey, sdn::listenPort);
         }
         auto setMetricSettingsKey = SettingKeys_Networks::network_setMetric(networkRawData->network.networkName);
         auto setMetricExists = ss::networksConfig->HasEntry(setMetricSettingsKey);

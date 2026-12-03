@@ -48,18 +48,38 @@ void EditNetworkFrame::Init_CreateControls()
         auto setMetric = ss::networksConfig->ReadBool(setMetricSettingsKey, sdn::setMetric);
         setMetricCheckBox->SetValue(setMetric);
     }
-    portNumber_StaticText = new wxStaticText(rootPanel, wxID_ANY, _("Port (0-65535):"));
-    portNumber_ComboBox = new wxComboBox(rootPanel, wxID_ANY);
+    listenPortNumberStaticText = new wxStaticText(rootPanel, wxID_ANY, _("Listen port (0-65535):"));
+    listenPortNumberComboBox = new wxComboBox(rootPanel, wxID_ANY);
     {
-        const auto defaultPort = wxString(std::to_wstring(sdn::port));
-        portNumber_ComboBox->Append(defaultPort);
+        const auto defaultPort = wxString(std::to_wstring(sdn::listenPort));
+        listenPortNumberComboBox->Append(defaultPort);
 
-        auto portSettingsKey = SettingKeys_Networks::network_port(_network->networkName);
-        auto port = ss::networksConfig->Read(portSettingsKey);
-        portNumber_ComboBox->SetValue(port);
+        auto listenPortSettingsKey = SettingKeys_Networks::network_port(_network->networkName);
+        auto port = ss::networksConfig->Read(listenPortSettingsKey);
+        listenPortNumberComboBox->SetValue(port);
         if (port.empty()) {
-            portNumber_ComboBox->SetValue(defaultPort);
+            listenPortNumberComboBox->SetValue(defaultPort);
         }
+    }
+    announceExternalAddressCheckBox = new wxCheckBox(rootPanel, wxID_ANY, _("Announce external address"));
+    {
+        auto announceExternalAddressSettingsKey = SettingKeys_Networks::network_announceExternalAddress(_network->networkName);
+        auto announceExternalAddress = ss::networksConfig->ReadBool(announceExternalAddressSettingsKey, sdn::announceExternalAddress);
+        announceExternalAddressCheckBox->SetValue(announceExternalAddress);
+    }
+    externalAddressStaticText = new wxStaticText(rootPanel, wxID_ANY, _("Address:"));
+    externalAddressTextCtrl = new wxTextCtrl(rootPanel, wxID_ANY);
+    {
+        auto externalAddressSettingsKey = SettingKeys_Networks::network_externalAddress(_network->networkName);
+        auto externalAddress = ss::networksConfig->Read(externalAddressSettingsKey);
+        externalAddressTextCtrl->SetValue(externalAddress);
+    }
+    externalPortStaticText = new wxStaticText(rootPanel, wxID_ANY, _("Port:"));
+    externalPortTextCtrl = new wxTextCtrl(rootPanel, wxID_ANY);
+    {
+        auto externalPortSettingsKey = SettingKeys_Networks::network_externalPort(_network->networkName);
+        auto externalPort = ss::networksConfig->Read(externalPortSettingsKey);
+        externalAddressTextCtrl->SetValue(externalPort);
     }
     confirmButton = new wxButton(rootPanel, wxID_ANY, _("Confirm"));
     confirmButton->Bind(wxEVT_BUTTON, &EditNetworkFrame::OnConfirmButtonClick, this);
@@ -73,7 +93,7 @@ void EditNetworkFrame::Init_Layout()
 {
     namespace ls = Layout_SRV;
 
-    SetMinClientSize(wxSize(290, 250));
+    SetMinClientSize(wxSize(290, 310));
 
     wxBoxSizer* rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);
@@ -93,11 +113,32 @@ void EditNetworkFrame::Init_Layout()
     rootSizer->Add(setMetricCheckBox, 0, wxLEFT, ls::SpaceToFrameBorder);
     ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
 
-    wxBoxSizer* portSizer = new wxBoxSizer(wxHORIZONTAL);
-    rootSizer->Add(portSizer);
-    ls::AddFixedSpacer(wxLEFT, ls::SpaceToFrameBorder, portSizer);
-    portSizer->Add(portNumber_StaticText, 1, wxRIGHT, ls::SpaceBetweenControl);
-    portSizer->Add(portNumber_ComboBox, ls::TakeAllSpace, wxRIGHT, ls::SpaceToFrameBorder);
+    wxBoxSizer* listenPortSizer = new wxBoxSizer(wxHORIZONTAL);
+    rootSizer->Add(listenPortSizer);
+    ls::AddFixedSpacer(wxLEFT, ls::SpaceToFrameBorder, listenPortSizer);
+    listenPortSizer->Add(listenPortNumberStaticText, 1, wxRIGHT, ls::SpaceBetweenControl);
+    listenPortNumberComboBox->SetMinSize(wxSize(100, -1));
+    listenPortSizer->Add(listenPortNumberComboBox, 1, wxRIGHT, ls::SpaceToFrameBorder);
+    listenPortSizer->AddStretchSpacer(ls::TakeAllSpace);
+    ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
+
+    rootSizer->Add(announceExternalAddressCheckBox, 0, wxLEFT, ls::SpaceToFrameBorder);
+    ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
+
+    wxBoxSizer* externalAddressSizer = new wxBoxSizer(wxHORIZONTAL);
+    rootSizer->Add(externalAddressSizer);
+    ls::AddFixedSpacer(wxLEFT, ls::SpaceToFrameBorder * 2, externalAddressSizer);
+    externalAddressSizer->Add(externalAddressStaticText, 1, wxRIGHT, ls::SpaceBetweenControl);
+    externalAddressSizer->Add(externalAddressTextCtrl, ls::TakeAllSpace, wxRIGHT, ls::SpaceToFrameBorder);
+    ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
+
+    wxBoxSizer* externalPortSizer = new wxBoxSizer(wxHORIZONTAL);
+    rootSizer->Add(externalPortSizer);
+    ls::AddFixedSpacer(wxLEFT, ls::SpaceToFrameBorder * 2, externalPortSizer);
+    externalPortSizer->Add(externalPortStaticText, 1, wxRIGHT, ls::SpaceBetweenControl);
+    externalPortTextCtrl->SetMinSize(wxSize(80, -1));
+    externalPortSizer->Add(externalPortTextCtrl, 1, wxRIGHT, ls::SpaceBetweenControl);
+    externalPortSizer->AddStretchSpacer(ls::TakeAllSpace);
     ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
 
     rootSizer->Add(0, 0, ls::TakeAllSpace, wxEXPAND);
@@ -183,7 +224,7 @@ void EditNetworkFrame::OnGameModeCheckBoxClick(wxCommandEvent& event)
             gameModeCheckBox->SetValue(false);
             return;
         }
-        portNumber_ComboBox->SetValue(wxT("0"));
+        listenPortNumberComboBox->SetValue(wxT("0"));
     }
 }
 
@@ -192,7 +233,7 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
     namespace ss = Settings_SRV;
 
     auto portSettingsKey = SettingKeys_Networks::network_port(_network->networkName);
-    auto port = portNumber_ComboBox->GetValue();
+    auto port = listenPortNumberComboBox->GetValue();
     auto gameMode = gameModeCheckBox->GetValue();
     {
         auto invalidPortHint = _("Invalid port number");

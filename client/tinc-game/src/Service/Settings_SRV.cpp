@@ -204,7 +204,7 @@ wxString SettingKeys_Networks::network_gameMode(wxString networkName)
 
 wxString SettingKeys_Networks::network_port(wxString networkName)
 {
-    const wxString keyName = wxT("Port");
+    const wxString keyName = wxT("ListenPort");
 
     auto result = network(networkName) + keyName;
     return result;
@@ -213,6 +213,29 @@ wxString SettingKeys_Networks::network_port(wxString networkName)
 wxString SettingKeys_Networks::network_setMetric(wxString networkName)
 {
     const wxString keyName = wxT("SetMetric");
+
+    auto result = network(networkName) + keyName;
+    return result;
+}
+wxString SettingKeys_Networks::network_announceExternalAddress(wxString networkName)
+{
+    const wxString keyName = wxT("AnnounceExternalAddress");
+
+    auto result = network(networkName) + keyName;
+    return result;
+}
+
+wxString SettingKeys_Networks::network_externalAddress(wxString networkName)
+{
+    const wxString keyName = wxT("ExternalAddress");
+
+    auto result = network(networkName) + keyName;
+    return result;
+}
+
+wxString SettingKeys_Networks::network_externalPort(wxString networkName)
+{
+    const wxString keyName = wxT("ExternalPort");
 
     auto result = network(networkName) + keyName;
     return result;

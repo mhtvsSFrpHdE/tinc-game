@@ -24,8 +24,13 @@ private:
     wxCheckBox* autoConnectOnStartCheckBox;
     wxCheckBox* showDetailedLiveLogCheckBox;
     wxCheckBox* setMetricCheckBox;
-    wxStaticText* portNumber_StaticText;
-    wxComboBox* portNumber_ComboBox;
+    wxStaticText* listenPortNumberStaticText;
+    wxComboBox* listenPortNumberComboBox;
+    wxCheckBox* announceExternalAddressCheckBox;
+    wxStaticText* externalAddressStaticText;
+    wxTextCtrl* externalAddressTextCtrl;
+    wxStaticText* externalPortStaticText;
+    wxTextCtrl* externalPortTextCtrl;
 
     wxButton* confirmButton;
     void OnConfirmButtonClick(wxCommandEvent& event);
