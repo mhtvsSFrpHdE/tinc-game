@@ -200,12 +200,10 @@ void ApplyMtuFrame::OnConfirmButton(wxCommandEvent& evt)
             wxMessageDialog(this, failedText).ShowModal();
             break;
         case ApplyMtuResult::Enum::Failed_IPv6:
-            // Ignore IPv6 error
-            wxMessageDialog(this, successText).ShowModal();
-            break;
-        case ApplyMtuResult::Enum::Other:
         case ApplyMtuResult::Enum::Failed_IPv4:
-            failedText = failedText + _("Unknown error: ") + applyMtu.returnBody.messageString;
+        case ApplyMtuResult::Enum::Other:
+            failedText = failedText + _("Unknown error: ")
+                + ss::newLine + applyMtu.returnBody.messageString;
             wxMessageDialog(this, failedText).ShowModal();
             break;
         }
