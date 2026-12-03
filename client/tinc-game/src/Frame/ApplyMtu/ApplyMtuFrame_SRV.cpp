@@ -8,7 +8,7 @@
 #include <vector>
 #include <string>
 
-ReturnValue<ApplyMtuResult> ApplyMtuFrame::API_SRV_ApplyMtu(int mtu_IPv4, int mtu_IPv6, std::wstring adapterName)
+ReturnValue<ApplyMtuResult> ApplyMtuFrame::API_SRV_ApplyMtu(long mtu_IPv4, long mtu_IPv6, std::wstring adapterName)
 {
     auto result = ReturnValue<ApplyMtuResult>();
 
@@ -84,7 +84,7 @@ void ApplyMtuFrame::API_SRV_OpenCommandPrompt()
     }
 }
 
-std::wstring ApplyMtuFrame::API_SRV_GetNetshCommand(std::wstring adapterName, int mtu_IPv4, int mtu_IPv6)
+std::wstring ApplyMtuFrame::API_SRV_GetNetshCommand(std::wstring adapterName, long mtu_IPv4, long mtu_IPv6)
 {
     namespace sr = String_SRV;
 

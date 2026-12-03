@@ -3,7 +3,7 @@
 #include "resource/Layout_SRV.h"
 #include "../../Service/TapDevice_SRV.h"
 
-ApplyMtuFrame::ApplyMtuFrame(OptimizeMtuFrame* parentFrame, int mtuValue_IPv4, int mtuValue_IPv6) : wxFrame(parentFrame, wxID_ANY, _("Apply MTU"))
+ApplyMtuFrame::ApplyMtuFrame(OptimizeMtuFrame* parentFrame, long mtuValue_IPv4, long mtuValue_IPv6) : wxFrame(parentFrame, wxID_ANY, _("Apply MTU"))
 {
     _parentFrame = parentFrame;
     _mtuValue_IPv4 = mtuValue_IPv4;
@@ -161,8 +161,28 @@ void ApplyMtuFrame::OnConfirmButton(wxCommandEvent& evt)
         return;
     }
 
+    auto mtu_IPv4_Text = displayMtu_IPv4_TextCtrl->GetValue();
+    long mtu_IPv4_Long;
+    {
+        bool validMtu_IPv4 = mtu_IPv4_Text.ToLong(&mtu_IPv4_Long);
+        if (validMtu_IPv4 == false) {
+            wxMessageDialog(this, _("Invalid IPv4 MTU value")).ShowModal();
+            return;
+        }
+    }
+    auto mtu_IPv6_Text = displayMtu_IPv6_TextCtrl->GetValue();
+    long mtu_IPv6_Long;
+    {
+
+        bool validMtu_IPv6 = mtu_IPv6_Text.ToLong(&mtu_IPv6_Long);
+        if (validMtu_IPv6 == false) {
+            wxMessageDialog(this, _("Invalid IPv6 MTU value")).ShowModal();
+            return;
+        }
+    }
+
     auto adapter = chooseAdapter_ComboBox_RawData[selectedIndex];
-    auto applyMtu = API_SRV_ApplyMtu(_mtuValue_IPv4, _mtuValue_IPv6, adapter.friendlyName);
+    auto applyMtu = API_SRV_ApplyMtu(mtu_IPv4_Long, mtu_IPv6_Long, adapter.friendlyName);
 
     namespace ss = String_SRV;
     wxString successText = _("Apply MTU success");

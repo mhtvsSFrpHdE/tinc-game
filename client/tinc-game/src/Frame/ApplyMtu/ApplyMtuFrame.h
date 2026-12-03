@@ -21,17 +21,17 @@ struct ApplyMtuResult {
 class ApplyMtuFrame : public wxFrame
 {
 public:
-    ApplyMtuFrame(OptimizeMtuFrame* parentFrame, int mtuValue_IPv4, int mtuValue_IPv6);
+    ApplyMtuFrame(OptimizeMtuFrame* parentFrame, long mtuValue_IPv4, long mtuValue_IPv6);
 
-    static ReturnValue<ApplyMtuResult> API_SRV_ApplyMtu(int mtu_IPv4, int mtu_IPv6, std::wstring adapterName);
+    static ReturnValue<ApplyMtuResult> API_SRV_ApplyMtu(long mtu_IPv4, long mtu_IPv6, std::wstring adapterName);
     static void API_SRV_OpenCommandPrompt();
-    static std::wstring API_SRV_GetNetshCommand(std::wstring adapterName, int mtu_IPv4, int mtu_IPv6);
+    static std::wstring API_SRV_GetNetshCommand(std::wstring adapterName, long mtu_IPv4, long mtu_IPv6);
 
 private:
     wxFrame* _parentFrame;
 
-    int _mtuValue_IPv4 = 0;
-    int _mtuValue_IPv6 = 0;
+    long _mtuValue_IPv4 = 0;
+    long _mtuValue_IPv6 = 0;
 
     wxWindowDisabler makeModal;
 
