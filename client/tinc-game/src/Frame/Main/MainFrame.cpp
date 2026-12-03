@@ -155,7 +155,7 @@ void MainFrame::OnConnectButtonClick_Internal()
         if (autoStartExists == false) {
             ss::networksConfig->Write(autoStartSettingsKey, sdn::autoStart);
         }
-        auto portSettingsKey = SettingKeys_Networks::network_port(networkRawData->network.networkName);
+        auto portSettingsKey = SettingKeys_Networks::network_listenPort(networkRawData->network.networkName);
         auto portExists = ss::networksConfig->HasEntry(portSettingsKey);
         if (portExists == false) {
             ss::networksConfig->Write(portSettingsKey, sdn::listenPort);

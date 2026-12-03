@@ -49,12 +49,13 @@ namespace SettingKeys_Networks {
     const wxString default_rootKeyName = wxT("Default/");
     const wxString default_recentUsedNetwork = default_rootKeyName + wxT("RecentUsedNetwork");
 
+    const wxString network_ = wxT("Network_");
     wxString network(wxString networkName);
     wxString network_tap(wxString networkName);
     wxString network_verbose(wxString networkName);
     wxString network_autoStart(wxString networkName);
     wxString network_gameMode(wxString networkName);
-    wxString network_port(wxString networkName);
+    wxString network_listenPort(wxString networkName);
     wxString network_setMetric(wxString networkName);
     wxString network_announceExternalAddress(wxString networkName);
     wxString network_externalAddress(wxString networkName);
@@ -68,4 +69,6 @@ namespace SettingDefaultValue_Networks {
     const bool setMetric = true;
     const int listenPort = 0;
     const bool announceExternalAddress = false;
+    const wxString externalAddress = wxEmptyString;
+    const wxString externalPort = wxEmptyString;
 }

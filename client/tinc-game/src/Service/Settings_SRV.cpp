@@ -128,13 +128,60 @@ bool Settings_SRV::LoadConfigFile()
     {
         auto iniType = GetIniFilePathBy::Networks;
         namespace sk = SettingKeys_Networks;
+        namespace sdn = SettingDefaultValue_Networks;
 
         bool checkIni = Settings_SRV::CheckIniExists(iniType);
         networksConfig = std::shared_ptr<wxFileConfig>(new wxFileConfig(wxEmptyString, wxEmptyString, Settings_SRV::GetIniFilePath(iniType)));
         if (!checkIni) {
-            networksConfig->Write(sk::metadata_configVersion, 0);
+            networksConfig->Write(sk::metadata_configVersion, 1);
             networksConfig->Write(sk::default_recentUsedNetwork, emptyPlaceholder1);
             networksConfig->Flush();
+        }
+
+        int configVersion;
+        if (networksConfig->Read(sk::metadata_configVersion, &configVersion)) {
+            if (configVersion == 0) {
+                // [Network_<network name>]
+                // Port=... -> ListenPort=...
+                wxString configGroupName;
+                long configGroupIndex;
+                bool hasMoreConfigGroup = networksConfig->GetFirstGroup(configGroupName, configGroupIndex);
+                while (hasMoreConfigGroup) {
+                    if (configGroupName.StartsWith(sk::network_)) {
+                        auto networkName = wxString(configGroupName);
+                        networkName.Replace(sk::network_, wxEmptyString);
+
+                        auto existListenPortSettingKey = configGroupName + "/Port";
+                        wxString existPortValue;
+                        bool hasExistListenPort = networksConfig->Read(existListenPortSettingKey, &existPortValue);
+                        if (hasExistListenPort) {
+                            auto newListenPortSettingKey = sk::network_listenPort(networkName);
+                            networksConfig->Write(newListenPortSettingKey, existPortValue);
+                            networksConfig->DeleteEntry(existListenPortSettingKey);
+                        }
+                        else {
+                            bool doNothing = true;
+                        }
+
+                        // New default value
+                        networksConfig->Write(sk::network_announceExternalAddress(networkName), sdn::announceExternalAddress);
+                        networksConfig->Write(sk::network_externalAddress(networkName), sdn::externalAddress);
+                        networksConfig->Write(sk::network_externalPort(networkName), sdn::externalPort);
+                    }
+                    hasMoreConfigGroup = networksConfig->GetNextGroup(configGroupName, configGroupIndex);
+                }
+
+
+                // New default value
+                networksConfig->Write(sk::metadata_configVersion, 1);
+                networksConfig->Flush();
+
+                configVersion = 1;
+            }
+        }
+        else {
+            wxLogMessage("tinc-game-networks.ini, [Metadata], ConfigVersion, Bad value");
+            return false;
         }
     }
 
@@ -163,10 +210,9 @@ std::shared_ptr<wxFileConfig> Settings_SRV::networksConfig;
 
 wxString SettingKeys_Networks::network(wxString networkName)
 {
-    const wxString network = wxT("Network_");
     const wxString pathSplitter = wxT("/");
 
-    auto result = network + networkName + pathSplitter;
+    auto result = network_ + networkName + pathSplitter;
     return result;
 }
 
@@ -202,7 +248,7 @@ wxString SettingKeys_Networks::network_gameMode(wxString networkName)
     return result;
 }
 
-wxString SettingKeys_Networks::network_port(wxString networkName)
+wxString SettingKeys_Networks::network_listenPort(wxString networkName)
 {
     const wxString keyName = wxT("ListenPort");
 

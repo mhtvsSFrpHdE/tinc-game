@@ -54,7 +54,7 @@ void EditNetworkFrame::Init_CreateControls()
         const auto defaultPort = wxString(std::to_wstring(sdn::listenPort));
         listenPortNumberComboBox->Append(defaultPort);
 
-        auto listenPortSettingsKey = SettingKeys_Networks::network_port(_network->networkName);
+        auto listenPortSettingsKey = SettingKeys_Networks::network_listenPort(_network->networkName);
         auto port = ss::networksConfig->Read(listenPortSettingsKey);
         listenPortNumberComboBox->SetValue(port);
         if (port.empty()) {
@@ -247,7 +247,7 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
 {
     namespace ss = Settings_SRV;
 
-    auto portSettingsKey = SettingKeys_Networks::network_port(_network->networkName);
+    auto portSettingsKey = SettingKeys_Networks::network_listenPort(_network->networkName);
     auto listenPort = listenPortNumberComboBox->GetValue();
     auto gameMode = gameModeCheckBox->GetValue();
     {

@@ -41,7 +41,7 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
     auto verboseSettingsKey = SettingKeys_Networks::network_verbose(perNetworkData->network.networkName);
     auto verbose = ss::networksConfig->ReadBool(verboseSettingsKey, true);
 
-    auto portSettingsKey = SettingKeys_Networks::network_port(perNetworkData->network.networkName);
+    auto portSettingsKey = SettingKeys_Networks::network_listenPort(perNetworkData->network.networkName);
     auto port = ss::networksConfig->Read(portSettingsKey);
 
     wxString tincBinPath;
