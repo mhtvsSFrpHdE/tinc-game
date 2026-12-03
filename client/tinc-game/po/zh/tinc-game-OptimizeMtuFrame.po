@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 22:18+0800\n"
-"PO-Revision-Date: 2026-06-05 06:22+0800\n"
+"POT-Creation-Date: 2026-12-03 21:40+0800\n"
+"PO-Revision-Date: 2026-12-03 22:58+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.9\n"
 
 #: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:180
 msgid "About MTU"
@@ -43,6 +43,10 @@ msgstr "关闭"
 msgid "Help"
 msgstr "帮助"
 
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:71
+msgid "IPv4 address, or domain name that resolves to IPv4 only"
+msgstr "IPv4地址，或仅解析到IPv4地址的域名"
+
 #: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:177
 msgid ""
 "In theory, path mtu discovey is not an optional feature of IPv6 protocol "
@@ -60,10 +64,6 @@ msgstr ""
 "禁止所有ICMP协议，这个现象称为“路径MTU黑洞（Path MTU Blackhole）”。这个决定的"
 "问题在于当路径MTU发现无法执行，可能导致部分IPv6应用直接使用1280作为MTU值"
 "（RFC 2460），导致网络性能下降"
-
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:213
-msgid "Invalid IP address or domain"
-msgstr "无效的IP地址或域名"
 
 #: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:51
 msgid "MTU measure fail"
@@ -94,10 +94,6 @@ msgstr ""
 msgid "Start"
 msgstr "开始"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:71
-msgid "Type in target address"
-msgstr "目标地址"
-
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.h:44
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.h:35
 msgid "Waiting for value..."
 msgstr "等待中…"

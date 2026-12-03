@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-27 09:16+0800\n"
-"PO-Revision-Date: 2026-06-06 06:47+0800\n"
+"POT-Creation-Date: 2026-12-03 21:47+0800\n"
+"PO-Revision-Date: 2026-12-03 22:57+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:48
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:50
 #: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:86
 msgid "Apply"
 msgstr "应用"
@@ -27,22 +27,22 @@ msgstr "应用"
 msgid "Apply MTU"
 msgstr "应用MTU"
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:149
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:188
 msgid "Apply MTU success"
 msgstr "应用MTU成功"
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:50
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:52
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:87
 #: src/Frame/JoinNetwork/JoinNetworkFrame.cpp:297
 #: src/Frame/Settings/SettingsFrame.cpp:60
 msgid "Cancel"
 msgstr "取消"
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:45
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:47
 msgid "Copy"
 msgstr "复制"
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:150
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:189
 msgid "Failed to apply MTU values"
 msgstr "应用MTU值失败"
 
@@ -50,7 +50,7 @@ msgstr "应用MTU值失败"
 msgid "Help me decide"
 msgstr "帮助我决定"
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:160
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:199
 msgid ""
 "If your adapter name contains non English characters, try copy command and "
 "run manually in command prompt. You can right click in command prompt window "
@@ -59,11 +59,19 @@ msgstr ""
 "如果你的网卡名称包含非英文字符，尝试复制命令和在命令提示符（cmd）中手动运行。"
 "你可以在命令提示符窗口中单击右键粘贴命令"
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:159
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:169
+msgid "Invalid IPv4 MTU value"
+msgstr "无效的IPv4 MTU值"
+
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:179
+msgid "Invalid IPv6 MTU value"
+msgstr "无效的IPv6 MTU值"
+
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:198
 msgid "Invalid adapter name: "
 msgstr "无效的网卡名称： "
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:141
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:160
 msgid "Select network interface before apply MTU values."
 msgstr "应用MTU值前先选择网卡。"
 
@@ -71,11 +79,11 @@ msgstr "应用MTU值前先选择网卡。"
 msgid "Set MTU to network interface"
 msgstr "将MTU设置到网卡"
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:169
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:205
 msgid "Unknown error: "
 msgstr "未知错误： "
 
-#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:43
+#: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:45
 msgid "Your command"
 msgstr "生成的命令"
 
@@ -843,6 +851,10 @@ msgstr ""
 "即使网络中存在“路径MTU黑洞（Path MTU Blackhole）”所有现代网络程序也能自动为"
 "TCP和UDP协议探测MTU尺寸，在网卡上使用默认MTU值1500不会有什么问题"
 
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:71
+msgid "IPv4 address, or domain name that resolves to IPv4 only"
+msgstr "IPv4地址，或仅解析到IPv4地址的域名"
+
 #: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:177
 msgid ""
 "In theory, path mtu discovey is not an optional feature of IPv6 protocol "
@@ -860,10 +872,6 @@ msgstr ""
 "禁止所有ICMP协议，这个现象称为“路径MTU黑洞（Path MTU Blackhole）”。这个决定的"
 "问题在于当路径MTU发现无法执行，可能导致部分IPv6应用直接使用1280作为MTU值"
 "（RFC 2460），导致网络性能下降"
-
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:213
-msgid "Invalid IP address or domain"
-msgstr "无效的IP地址或域名"
 
 #: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:51
 msgid "MTU measure fail"
@@ -894,11 +902,7 @@ msgstr ""
 msgid "Start"
 msgstr "开始"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:71
-msgid "Type in target address"
-msgstr "目标地址"
-
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.h:44
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.h:35
 msgid "Waiting for value..."
 msgstr "等待中…"
 
