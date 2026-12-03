@@ -251,8 +251,8 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
     auto portSettingsKey = SettingKeys_Networks::network_listenPort(_network->networkName);
     auto listenPort = listenPortNumberComboBox->GetValue();
     auto gameMode = gameModeCheckBox->GetValue();
-    {
-
+    auto announceExternalAddress = announceExternalAddressCheckBox->GetValue();
+    if (gameMode) {
         long listenPortLong;
         auto validPort = listenPort.ToLong(&listenPortLong);
         if (validPort) {
@@ -263,16 +263,20 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
             wxMessageDialog(this, invalidPortHint).ShowModal();
             return;
         }
-        if (gameMode && listenPortLong != 0)
+        if (listenPortLong != 0)
         {
             wxMessageDialog(this, _("Game Mode has enabled")
                 + sr::newLine + _("Listen port must set to 0")).ShowModal();
             return;
         }
+        if (announceExternalAddress) {
+            wxMessageDialog(this, _("Game Mode has enabled")
+                + sr::newLine + _("Announce external address must set to off")).ShowModal();
+            return;
+        }
     }
     auto externalAddress = externalAddressTextCtrl->GetValue();
     auto externalPort = externalPortTextCtrl->GetValue();
-    auto announceExternalAddress = announceExternalAddressCheckBox->GetValue();
     if (announceExternalAddress) {
         if (externalAddress.IsEmpty()) {
             auto invalidExternalAddressHint = _("Announce external address has enabled")
