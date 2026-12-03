@@ -32,7 +32,7 @@ msgid "Apply MTU success"
 msgstr "应用MTU成功"
 
 #: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:50
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:66
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:87
 #: src/Frame/JoinNetwork/JoinNetworkFrame.cpp:297
 #: src/Frame/Settings/SettingsFrame.cpp:60
 msgid "Cancel"
@@ -79,11 +79,15 @@ msgstr "未知错误： "
 msgid "Your command"
 msgstr "生成的命令"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:151
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:193
 msgid "About network settings"
 msgstr "关于网络设置"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:130
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:71
+msgid "Address:"
+msgstr "地址："
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:172
 msgid ""
 "Allow you to utilize potential high quality internet lane for reducing "
 "latency and packet lose rate, carefully read hints when click on it, and try "
@@ -94,7 +98,16 @@ msgstr ""
 "尽可能的“不用”这个功能，除非这个游戏真的对延迟敏感，或是你的运营商服务质量非"
 "常差"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:138
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:64
+msgid "Announce external address"
+msgstr "自定义外部地址"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:278
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:290
+msgid "Announce external address has enabled"
+msgstr "自定义外部地址已激活"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:180
 msgid ""
 "Append \"--debug=3\" to tincd start argument, print more network activity "
 "information like users you are connecting to, and their public IP address"
@@ -102,28 +115,28 @@ msgstr ""
 "将“--debug=3”附加到tincd启动参数，显示更多网络活动信息，像是你正在连接到的用"
 "户，以及他们的外部IP地址"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:177
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:219
 msgid ""
 "As long as you are truly run games, data usage won't go wild, no one will be "
 "hurted"
 msgstr "只要你真的在玩游戏，数据使用量不会无节制增长，不会有人因此遭到灾难"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:33
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:132
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:174
 msgid "Auto connect on start"
 msgstr "启动时自动连接"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:173
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:215
 msgid "But high quality internet lane costs more and budget is limited"
 msgstr "但高质量互联网线路价格更贵而且预算有限"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:178
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:220
 msgid ""
 "Certain game like Garry's Mod are exception, they can cost hundureds GB "
 "instead"
 msgstr "特殊的游戏像Garry's Mod是例外，他们能从服务器下载数千个GB"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:64
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:85
 #: src/Frame/RenameNetwork/RenameNetworkFrame.cpp:27
 #: src/Frame/Settings/SettingsFrame.cpp:58
 msgid "Confirm"
@@ -133,27 +146,31 @@ msgstr "确定"
 msgid "Edit:"
 msgstr "修改："
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:172
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:214
 msgid "Enable game mode may brings lower network lantency and less packet lose"
 msgstr "激活游戏模式也许能带来更低的网络延迟和更低的丢包率"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:174
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:216
 msgid ""
 "Especally when you run too much traffic on free service may get your account "
 "banned"
 msgstr "尤其是当你在免费服务上消耗太多流量时可能导致你的帐号被封禁"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:208
-msgid "Game Mode has enabled, port must set to 0"
-msgstr "游戏模式已激活，端口号必须设为0"
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:279
+msgid "External address not filled"
+msgstr "未填写外部地址"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:268
+msgid "Game Mode has enabled"
+msgstr "游戏模式已激活"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:26
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:128
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:170
 #: src/Frame/Settings/SettingsFrame.cpp:46
 msgid "Game mode"
 msgstr "游戏模式"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:176
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:218
 msgid "Games regularly cost less than 100 MB per hour"
 msgstr "游戏通常每小时消耗少于100MB流量"
 
@@ -163,7 +180,7 @@ msgstr "游戏通常每小时消耗少于100MB流量"
 msgid "Help"
 msgstr "帮助"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:146
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:188
 msgid ""
 "If you don't have open port and just a regular player, set to 0 to use "
 "random port to increase UDP hole punching success rate. If you have "
@@ -185,15 +202,31 @@ msgstr ""
 "Windows系统的NetLimiter、Linux系统的nftables这样的工具来限制你的上传速度避免"
 "上传流量过大（被识别为PCDN）"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:179
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:221
 msgid "In this case, please disable Game Mode"
 msgstr "在这种情况下，禁用游戏模式"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:198
-msgid "Invalid port number"
-msgstr "无效的端口号"
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:291
+msgid "Invalid external port number"
+msgstr "无效的外部端口号"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:134
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:262
+msgid "Invalid listen port number"
+msgstr "无效的监听端口号"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:51
+msgid "Listen port (0-65535):"
+msgstr "监听端口号（0-65535）："
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:269
+msgid "Listen port must set to 0"
+msgstr "端口号必须设为0"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:238
+msgid "Make sure input valid IPv4 / IPv6 address or domain"
+msgstr "确保输入有效的IPv4、IPv6地址或域名"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:176
 msgid ""
 "Manually connect your network once before enable auto connect to let tinc-"
 "game know relationship between network and virtual network adapter, "
@@ -203,25 +236,25 @@ msgstr ""
 "激活自动连接前进行一次手动连接到网络让软件知道网络和虚拟网卡之间的关系，否则"
 "每个网络将会尝试使用第一个可用的虚拟网卡"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:144
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:186
 msgid "Port"
 msgstr "端口号"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:51
-msgid "Port (0-65535):"
-msgstr "端口号（0-65535）："
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:78
+msgid "Port (1-65535):"
+msgstr "端口号（1-65535）："
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:45
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:140
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:182
 msgid "Set metric before connect"
 msgstr "连接前设置跃点数（metric）"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:39
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:136
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:178
 msgid "Show detailed live log"
 msgstr "显示详细实时日志"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:142
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:184
 msgid ""
 "Some router push private network route table like 10.x.x.x to device "
 "connected to it for unknown reason, cause tinc virtual network inaccessible. "
@@ -235,12 +268,16 @@ msgstr ""
 "欢每次连接时设置，到“管理虚拟网卡”，那里有一个按钮让你可以永久设置跃点数，那"
 "么你可以在这里关闭然后以更快的速度连接到网络"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:180
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:240
+msgid "Tinc Game won't check address valid or not for you"
+msgstr "Tinc 虚拟局域网不会替你检查地址是否有效"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:222
 #: src/Frame/Main/MainFrameMenu.cpp:185 src/Frame/Main/MainFrameMenu.cpp:192
 msgid "WARNING"
 msgstr "警告"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:148
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:190
 msgid ""
 "When Game Mode is enabled, port must set to 0 to make it actually work, "
 "prevent other people from connect you via direct path"
@@ -248,7 +285,11 @@ msgstr ""
 "当游戏模式激活时，端口号必须设为0来让它实际上生效，防止其他玩家通过直接路径连"
 "接到你"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:170
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:241
+msgid "Wrong value can lead to connection fail"
+msgstr "错误的值会导致连接失败"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:212
 msgid "You swear to use Game Mode only for playing games"
 msgstr "你发誓只使用游戏模式来玩游戏"
 
@@ -507,35 +548,35 @@ msgstr "排查故障"
 msgid "Your network password (identity) only stored on your local computer"
 msgstr "你的网络密码（凭据）仅保存在你自己的电脑上"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:246
+#: src/Frame/Main/MainFrame_SRV.cpp:245
 msgid " Unavailable"
 msgstr " 不可用"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:198
+#: src/Frame/Main/MainFrame_SRV.cpp:197
 msgid " was set to auto connect on start"
 msgstr " 已设置为启动时自动连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:249
+#: src/Frame/Main/MainFrame_SRV.cpp:248
 msgid "Connect request refused by tinc:"
 msgstr "连接请求被tinc拒绝："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:243
+#: src/Frame/Main/MainFrame_SRV.cpp:242
 msgid "Failed to connect to network "
 msgstr "断开连接失败 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:253
+#: src/Frame/Main/MainFrame_SRV.cpp:252
 msgid "Installation corroupted, tinc.exe or tincd.exe may not exist"
 msgstr "软件文件损坏，tinc.exe或tincd.exe可能不存在"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:198
+#: src/Frame/Main/MainFrame_SRV.cpp:197
 msgid "Network "
 msgstr "网络 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:219
+#: src/Frame/Main/MainFrame_SRV.cpp:218
 msgid "Not all auto connect network submitted"
 msgstr "不是所有设为自动连接的网络都连接成功"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:260
+#: src/Frame/Main/MainFrame_SRV.cpp:259
 msgid ""
 "Selected virtual network adapter not exist, may be rename or uninstalled\n"
 "Run Networks - Reload to update virtual network adapter list"
@@ -543,21 +584,21 @@ msgstr ""
 "连接到网络前需要安装虚拟网卡\n"
 "到工具 - 管理虚拟网卡处安装虚拟网卡"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:219
+#: src/Frame/Main/MainFrame_SRV.cpp:218
 msgid ""
 "The following network successfully submitted to auto connect, you may want "
 "to disconnect them before edit settings"
 msgstr "以下网络已经提交到自动连接，你也许想在修改之前断开这些网络的连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:256
+#: src/Frame/Main/MainFrame_SRV.cpp:255
 msgid "Unknown error:"
 msgstr "未知错误："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:246
+#: src/Frame/Main/MainFrame_SRV.cpp:245
 msgid "Virtual network adapter "
 msgstr "虚拟网卡 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:199
+#: src/Frame/Main/MainFrame_SRV.cpp:198
 msgid "but there is no available virtual network adapter"
 msgstr "但没有可用的虚拟网卡"
 
@@ -618,7 +659,7 @@ msgid ""
 msgstr "即使你可以拒绝，设备仍然会添加到系统，并且显示为“未知设备”"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:295
-#: src/Frame/ManageTap/ManageTapFrame.cpp:349
+#: src/Frame/ManageTap/ManageTapFrame.cpp:346
 msgid "Can't confirm what happened, the raw error message is"
 msgstr "不能确认发生了什么，原始错误信息是"
 
@@ -643,12 +684,8 @@ msgstr "检测到的虚拟网卡"
 msgid "Device has configured, but you cancelled driver installation dialog"
 msgstr "设备已添加，但你拒绝了驱动安装确认对话框"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:333
-msgid "Didn't find any adapter on your system"
-msgstr "未在系统上找到任何虚拟网卡"
-
 #: src/Frame/ManageTap/ManageTapFrame.cpp:276
-#: src/Frame/ManageTap/ManageTapFrame.cpp:344
+#: src/Frame/ManageTap/ManageTapFrame.cpp:341
 msgid "Driver files incomplete, "
 msgstr "驱动文件不完整， "
 
@@ -731,7 +768,7 @@ msgstr "成功卸载网卡"
 msgid "Suggest read help before install first virtual network adapter"
 msgstr "首次安装虚拟网卡前建议阅读帮助"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:341
+#: src/Frame/ManageTap/ManageTapFrame.cpp:338
 msgid "Target adapter doesn't exist on your system"
 msgstr "目标网卡在你的系统上不存在"
 
@@ -761,18 +798,18 @@ msgid "Uninstalling last virtual network adapter"
 msgstr "正在卸载最后一个虚拟网卡"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:285
-#: src/Frame/ManageTap/ManageTapFrame.cpp:336
+#: src/Frame/ManageTap/ManageTapFrame.cpp:333
 msgid "You may running x86 Tinc Game on x64 system"
 msgstr "你可能正在64位系统上运行32位Tinc 虚拟局域网"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:278
 #: src/Frame/ManageTap/ManageTapFrame.cpp:282
-#: src/Frame/ManageTap/ManageTapFrame.cpp:346
+#: src/Frame/ManageTap/ManageTapFrame.cpp:343
 msgid "file not found"
 msgstr "文件未找到"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:286
-#: src/Frame/ManageTap/ManageTapFrame.cpp:337
+#: src/Frame/ManageTap/ManageTapFrame.cpp:334
 msgid "or you need to run as admin if launched with debugger"
 msgstr "或当使用调试器时你需要以管理员权限运行"
 

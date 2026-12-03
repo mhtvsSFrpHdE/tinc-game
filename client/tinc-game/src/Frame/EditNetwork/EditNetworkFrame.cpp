@@ -246,6 +246,7 @@ void EditNetworkFrame::OnAnnounceExternalAddressCheckBoxClick(wxCommandEvent& ev
 void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
 {
     namespace ss = Settings_SRV;
+    namespace sr = String_SRV;
 
     auto portSettingsKey = SettingKeys_Networks::network_listenPort(_network->networkName);
     auto listenPort = listenPortNumberComboBox->GetValue();
@@ -264,7 +265,8 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
         }
         if (gameMode && listenPortLong != 0)
         {
-            wxMessageDialog(this, _("Game Mode has enabled\nListen port must set to 0")).ShowModal();
+            wxMessageDialog(this, _("Game Mode has enabled")
+                + sr::newLine + _("Listen port must set to 0")).ShowModal();
             return;
         }
     }
@@ -273,7 +275,8 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
     auto announceExternalAddress = announceExternalAddressCheckBox->GetValue();
     if (announceExternalAddress) {
         if (externalAddress.IsEmpty()) {
-            auto invalidExternalAddressHint = _("Announce external address has enabled\nExternal address not filled");
+            auto invalidExternalAddressHint = _("Announce external address has enabled")
+                + sr::newLine + _("External address not filled");
             wxMessageDialog(this, invalidExternalAddressHint).ShowModal();
             return;
         }
@@ -284,7 +287,8 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
             validPort = externalPortLong >= 1 && externalPortLong <= 65535;
         }
         if (validPort == false) {
-            auto invalidExternalPortHint = _("Announce external address has enabled\nInvalid external port number");
+            auto invalidExternalPortHint = _("Announce external address has enabled")
+                + sr::newLine + _("Invalid external port number");
             wxMessageDialog(this, invalidExternalPortHint).ShowModal();
             return;
         }

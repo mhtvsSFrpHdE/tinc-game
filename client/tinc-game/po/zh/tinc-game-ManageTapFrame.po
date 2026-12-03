@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:52+0800\n"
+"POT-Creation-Date: 2026-11-30 19:51+0800\n"
 "PO-Revision-Date: 2026-11-29 19:10+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,7 +75,7 @@ msgid ""
 msgstr "即使你可以拒绝，设备仍然会添加到系统，并且显示为“未知设备”"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:295
-#: src/Frame/ManageTap/ManageTapFrame.cpp:349
+#: src/Frame/ManageTap/ManageTapFrame.cpp:346
 msgid "Can't confirm what happened, the raw error message is"
 msgstr "不能确认发生了什么，原始错误信息是"
 
@@ -99,12 +99,8 @@ msgstr "检测到的虚拟网卡"
 msgid "Device has configured, but you cancelled driver installation dialog"
 msgstr "设备已添加，但你拒绝了驱动安装确认对话框"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:333
-msgid "Didn't find any adapter on your system"
-msgstr "未在系统上找到任何虚拟网卡"
-
 #: src/Frame/ManageTap/ManageTapFrame.cpp:276
-#: src/Frame/ManageTap/ManageTapFrame.cpp:344
+#: src/Frame/ManageTap/ManageTapFrame.cpp:341
 msgid "Driver files incomplete, "
 msgstr "驱动文件不完整， "
 
@@ -191,7 +187,7 @@ msgstr "成功卸载网卡"
 msgid "Suggest read help before install first virtual network adapter"
 msgstr "首次安装虚拟网卡前建议阅读帮助"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:341
+#: src/Frame/ManageTap/ManageTapFrame.cpp:338
 msgid "Target adapter doesn't exist on your system"
 msgstr "目标网卡在你的系统上不存在"
 
@@ -221,17 +217,17 @@ msgid "Uninstalling last virtual network adapter"
 msgstr "正在卸载最后一个虚拟网卡"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:285
-#: src/Frame/ManageTap/ManageTapFrame.cpp:336
+#: src/Frame/ManageTap/ManageTapFrame.cpp:333
 msgid "You may running x86 Tinc Game on x64 system"
 msgstr "你可能正在64位系统上运行32位Tinc 虚拟局域网"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:278
 #: src/Frame/ManageTap/ManageTapFrame.cpp:282
-#: src/Frame/ManageTap/ManageTapFrame.cpp:346
+#: src/Frame/ManageTap/ManageTapFrame.cpp:343
 msgid "file not found"
 msgstr "文件未找到"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:286
-#: src/Frame/ManageTap/ManageTapFrame.cpp:337
+#: src/Frame/ManageTap/ManageTapFrame.cpp:334
 msgid "or you need to run as admin if launched with debugger"
 msgstr "或当使用调试器时你需要以管理员权限运行"
