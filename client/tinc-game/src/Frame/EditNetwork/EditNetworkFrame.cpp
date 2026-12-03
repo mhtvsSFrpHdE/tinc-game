@@ -94,7 +94,7 @@ void EditNetworkFrame::Init_Layout()
 {
     namespace ls = Layout_SRV;
 
-    SetMinClientSize(wxSize(290, 310));
+    SetMinClientSize(wxSize(290, 330));
 
     wxBoxSizer* rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);
