@@ -38,8 +38,10 @@ void ApplyMtuFrame::Init_CreateControls()
 
     chooseAdapter_HelpMeDecideButton = new wxButton(rootPanel, wxID_ANY, _("Help me decide"));
     chooseAdapter_HelpMeDecideButton->Bind(wxEVT_BUTTON, &ApplyMtuFrame::OnHelpMeDecideButton, this);
-    displayMtu_IPv4 = new wxStaticText(rootPanel, wxID_ANY, wxT("IPv4: ") + std::to_wstring(_mtuValue_IPv4));
-    displayMtu_IPv6 = new wxStaticText(rootPanel, wxID_ANY, wxT("IPv6: ") + std::to_wstring(_mtuValue_IPv6));
+    displayMtu_IPv4_StaticText = new wxStaticText(rootPanel, wxID_ANY, wxT("IPv4:"));
+    displayMtu_IPv4_TextCtrl = new wxTextCtrl(rootPanel, wxID_ANY, std::to_wstring(_mtuValue_IPv4));
+    displayMtu_IPv6_StaticText = new wxStaticText(rootPanel, wxID_ANY, wxT("IPv6:"));
+    displayMtu_IPv6_TextCtrl = new wxTextCtrl(rootPanel, wxID_ANY, std::to_wstring(_mtuValue_IPv6));
     yourCommand_StaticText = new wxStaticText(rootPanel, wxID_ANY, _("Your command"));
     yourCommand_TextCtrl = new wxTextCtrl(rootPanel, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
     yourCommand_CopyButton = new wxButton(rootPanel, wxID_ANY, _("Copy"));
@@ -59,29 +61,46 @@ void ApplyMtuFrame::Init_Layout()
 
     SetMinClientSize(wxSize(480, 290));
 
-    wxBoxSizer* rootSizer = new wxBoxSizer(wxVERTICAL);
+    auto rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);
     ls::AddFixedSpacer(wxTOP, ls::SpaceToFrameBorder, rootSizer);
 
     rootSizer->Add(chooseAdapter_StaticText, 0, wxLEFT, ls::SpaceToFrameBorder);
     ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
 
-    wxBoxSizer* chooseAdapterSizer = new wxBoxSizer(wxHORIZONTAL);
-    rootSizer->Add(chooseAdapterSizer);
-    ls::AddFixedSpacer(wxLEFT, ls::SpaceToFrameBorder, chooseAdapterSizer);
-    chooseAdapter_ComboBox->SetMinSize(wxSize(100, -1));
-    chooseAdapterSizer->Add(chooseAdapter_ComboBox, ls::TakeAllSpace, wxRIGHT, ls::SpaceBetweenControl);
-    chooseAdapterSizer->Add(chooseAdapter_HelpMeDecideButton, 1, wxRIGHT, ls::SpaceToFrameBorder);
+    auto chooseAdapterSizer = new wxBoxSizer(wxHORIZONTAL);
+    {
+        rootSizer->Add(chooseAdapterSizer);
+        ls::AddFixedSpacer(wxLEFT, ls::SpaceToFrameBorder, chooseAdapterSizer);
+        chooseAdapter_ComboBox->SetMinSize(wxSize(100, -1));
+        chooseAdapterSizer->Add(chooseAdapter_ComboBox, ls::TakeAllSpace, wxRIGHT, ls::SpaceBetweenControl);
+        chooseAdapterSizer->Add(chooseAdapter_HelpMeDecideButton, 1, wxRIGHT, ls::SpaceToFrameBorder);
+        ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
+    }
+    auto displayMtu_IPv4_Sizer = new wxBoxSizer(wxHORIZONTAL);
+    {
+        rootSizer->Add(displayMtu_IPv4_Sizer);
+        ls::AddFixedSpacer(wxLEFT, ls::SpaceToFrameBorder, displayMtu_IPv4_Sizer);
+        displayMtu_IPv4_Sizer->Add(displayMtu_IPv4_StaticText, 0, wxRIGHT, ls::SpaceBetweenControl);
+        displayMtu_IPv4_TextCtrl->SetMinSize(wxSize(60, -1));
+        displayMtu_IPv4_Sizer->Add(displayMtu_IPv4_TextCtrl, 1);
+        displayMtu_IPv4_Sizer->AddStretchSpacer(ls::TakeAllSpace);
+    }
     ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
-
-    rootSizer->Add(displayMtu_IPv4, 0, wxLEFT, ls::SpaceToFrameBorder);
-    ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
-    rootSizer->Add(displayMtu_IPv6, 0, wxLEFT, ls::SpaceToFrameBorder);
+    auto displayMtu_IPv6_Sizer = new wxBoxSizer(wxHORIZONTAL);
+    {
+        rootSizer->Add(displayMtu_IPv6_Sizer);
+        ls::AddFixedSpacer(wxLEFT, ls::SpaceToFrameBorder, displayMtu_IPv6_Sizer);
+        displayMtu_IPv6_Sizer->Add(displayMtu_IPv6_StaticText, 0, wxRIGHT, ls::SpaceBetweenControl);
+        displayMtu_IPv6_TextCtrl->SetMinSize(wxSize(60, -1));
+        displayMtu_IPv6_Sizer->Add(displayMtu_IPv6_TextCtrl, 1);
+        displayMtu_IPv6_Sizer->AddStretchSpacer(ls::TakeAllSpace);
+    }
     ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
     rootSizer->Add(yourCommand_StaticText, 0, wxLEFT, ls::SpaceToFrameBorder);
     ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
 
-    wxBoxSizer* yourCommandSizer = new wxBoxSizer(wxHORIZONTAL);
+    auto yourCommandSizer = new wxBoxSizer(wxHORIZONTAL);
     rootSizer->Add(yourCommandSizer);
     ls::AddFixedSpacer(wxLEFT, ls::SpaceToFrameBorder, yourCommandSizer);
     yourCommandSizer->Add(yourCommand_TextCtrl, ls::TakeAllSpace, wxRIGHT, ls::SpaceBetweenControl);
@@ -90,7 +109,7 @@ void ApplyMtuFrame::Init_Layout()
 
     rootSizer->AddStretchSpacer(ls::TakeAllSpace);
 
-    wxBoxSizer* navigateSizer = new wxBoxSizer(wxHORIZONTAL);
+    auto navigateSizer = new wxBoxSizer(wxHORIZONTAL);
     rootSizer->Add(navigateSizer);
     navigateSizer->AddStretchSpacer(ls::TakeAllSpace);
     navigateSizer->Add(navigate_ApplyButton, 1, wxRIGHT, ls::SpaceBetweenControl);

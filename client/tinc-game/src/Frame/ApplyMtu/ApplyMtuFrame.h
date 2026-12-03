@@ -41,8 +41,10 @@ private:
     wxComboBox* chooseAdapter_ComboBox;
     std::unordered_map<int, WindowsAPI_SRV::GetAdaptersAddressesResult> chooseAdapter_ComboBox_RawData;
     wxButton* chooseAdapter_HelpMeDecideButton;
-    wxStaticText* displayMtu_IPv4;
-    wxStaticText* displayMtu_IPv6;
+    wxStaticText* displayMtu_IPv4_StaticText;
+    wxTextCtrl* displayMtu_IPv4_TextCtrl;
+    wxStaticText* displayMtu_IPv6_StaticText;
+    wxTextCtrl* displayMtu_IPv6_TextCtrl;
     wxStaticText* yourCommand_StaticText;
     wxTextCtrl* yourCommand_TextCtrl;
     wxButton* yourCommand_CopyButton;
