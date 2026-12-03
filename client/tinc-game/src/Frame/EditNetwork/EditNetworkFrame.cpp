@@ -62,6 +62,7 @@ void EditNetworkFrame::Init_CreateControls()
         }
     }
     announceExternalAddressCheckBox = new wxCheckBox(rootPanel, wxID_ANY, _("Announce external address"));
+    announceExternalAddressCheckBox->Bind(wxEVT_CHECKBOX, &EditNetworkFrame::OnAnnounceExternalAddressCheckBoxClick, this);
     {
         auto announceExternalAddressSettingsKey = SettingKeys_Networks::network_announceExternalAddress(_network->networkName);
         auto announceExternalAddress = ss::networksConfig->ReadBool(announceExternalAddressSettingsKey, sdn::announceExternalAddress);
@@ -74,12 +75,12 @@ void EditNetworkFrame::Init_CreateControls()
         auto externalAddress = ss::networksConfig->Read(externalAddressSettingsKey);
         externalAddressTextCtrl->SetValue(externalAddress);
     }
-    externalPortStaticText = new wxStaticText(rootPanel, wxID_ANY, _("Port:"));
+    externalPortStaticText = new wxStaticText(rootPanel, wxID_ANY, _("Port (1-65535):"));
     externalPortTextCtrl = new wxTextCtrl(rootPanel, wxID_ANY);
     {
         auto externalPortSettingsKey = SettingKeys_Networks::network_externalPort(_network->networkName);
         auto externalPort = ss::networksConfig->Read(externalPortSettingsKey);
-        externalAddressTextCtrl->SetValue(externalPort);
+        externalPortTextCtrl->SetValue(externalPort);
     }
     confirmButton = new wxButton(rootPanel, wxID_ANY, _("Confirm"));
     confirmButton->Bind(wxEVT_BUTTON, &EditNetworkFrame::OnConfirmButtonClick, this);
@@ -228,34 +229,68 @@ void EditNetworkFrame::OnGameModeCheckBoxClick(wxCommandEvent& event)
     }
 }
 
+void EditNetworkFrame::OnAnnounceExternalAddressCheckBoxClick(wxCommandEvent& event)
+{
+    namespace ss = String_SRV;
+
+    auto value = announceExternalAddressCheckBox->GetValue();
+    if (value) {
+        auto hint = _("Make sure input valid IPv4 / IPv6 address or domain")
+            + ss::newLine
+            + ss::newLine + _("Tinc Game won't check address valid or not for you")
+            + ss::newLine + _("Wrong value can lead to connection fail");
+        wxMessageDialog(this, hint).ShowModal();
+    }
+}
+
 void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
 {
     namespace ss = Settings_SRV;
 
     auto portSettingsKey = SettingKeys_Networks::network_port(_network->networkName);
-    auto port = listenPortNumberComboBox->GetValue();
+    auto listenPort = listenPortNumberComboBox->GetValue();
     auto gameMode = gameModeCheckBox->GetValue();
     {
-        auto invalidPortHint = _("Invalid port number");
-        try {
-            auto portInt = std::stoi(port.ToStdWstring());
-            auto validPort = portInt >= 0 && portInt <= 65535;
-            if (validPort == false) {
-                wxMessageDialog(this, invalidPortHint).ShowModal();
-                return;
-            }
-            if (gameMode && portInt != 0)
-            {
-                wxMessageDialog(this, _("Game Mode has enabled, port must set to 0")).ShowModal();
-                return;
-            }
+
+        long listenPortLong;
+        auto validPort = listenPort.ToLong(&listenPortLong);
+        if (validPort) {
+            validPort = listenPortLong >= 0 && listenPortLong <= 65535;
         }
-        catch (...) {
+        if (validPort == false) {
+            auto invalidPortHint = _("Invalid listen port number");
             wxMessageDialog(this, invalidPortHint).ShowModal();
             return;
         }
+        if (gameMode && listenPortLong != 0)
+        {
+            wxMessageDialog(this, _("Game Mode has enabled\nListen port must set to 0")).ShowModal();
+            return;
+        }
     }
-    ss::networksConfig->Write(portSettingsKey, port);
+    auto externalAddress = externalAddressTextCtrl->GetValue();
+    auto externalPort = externalPortTextCtrl->GetValue();
+    auto announceExternalAddress = announceExternalAddressCheckBox->GetValue();
+    {
+        if (announceExternalAddress && externalAddress.IsEmpty()) {
+            auto invalidExternalAddressHint = _("Announce external address has enabled\nExternal address not filled");
+            wxMessageDialog(this, invalidExternalAddressHint).ShowModal();
+            return;
+        }
+
+        long externalPortLong;
+        auto validPort = externalPort.ToLong(&externalPortLong);
+        if (validPort) {
+            validPort = externalPortLong >= 1 && externalPortLong <= 65535;
+        }
+        if (announceExternalAddress && validPort == false) {
+            auto invalidExternalPortHint = _("Announce external address has enabled\nInvalid external port number");
+            wxMessageDialog(this, invalidExternalPortHint).ShowModal();
+            return;
+        }
+    }
+
+    ss::networksConfig->Write(portSettingsKey, listenPort);
 
     auto verboseSettingsKey = SettingKeys_Networks::network_verbose(_network->networkName);
     auto verbose = showDetailedLiveLogCheckBox->GetValue();
@@ -271,6 +306,15 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
     auto autoStartSettingsKey = SettingKeys_Networks::network_autoStart(_network->networkName);
     auto autoStart = autoConnectOnStartCheckBox->GetValue();
     ss::networksConfig->Write(autoStartSettingsKey, autoStart);
+
+    auto announceExternalAddressSettingsKey = SettingKeys_Networks::network_announceExternalAddress(_network->networkName);
+    ss::networksConfig->Write(announceExternalAddressSettingsKey, announceExternalAddress);
+
+    auto externalAddressSettingsKey = SettingKeys_Networks::network_externalAddress(_network->networkName);
+    ss::networksConfig->Write(externalAddressSettingsKey, externalAddress);
+
+    auto externalPortSettingsKey = SettingKeys_Networks::network_externalPort(_network->networkName);
+    ss::networksConfig->Write(externalPortSettingsKey, externalPort);
 
     ss::networksConfig->Flush();
     Close();

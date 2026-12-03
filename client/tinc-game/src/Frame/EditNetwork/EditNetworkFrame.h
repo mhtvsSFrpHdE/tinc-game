@@ -27,6 +27,7 @@ private:
     wxStaticText* listenPortNumberStaticText;
     wxComboBox* listenPortNumberComboBox;
     wxCheckBox* announceExternalAddressCheckBox;
+    void OnAnnounceExternalAddressCheckBoxClick(wxCommandEvent& event);
     wxStaticText* externalAddressStaticText;
     wxTextCtrl* externalAddressTextCtrl;
     wxStaticText* externalPortStaticText;
