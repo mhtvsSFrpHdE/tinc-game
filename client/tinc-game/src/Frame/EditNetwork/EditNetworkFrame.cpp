@@ -271,8 +271,8 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
     auto externalAddress = externalAddressTextCtrl->GetValue();
     auto externalPort = externalPortTextCtrl->GetValue();
     auto announceExternalAddress = announceExternalAddressCheckBox->GetValue();
-    {
-        if (announceExternalAddress && externalAddress.IsEmpty()) {
+    if (announceExternalAddress) {
+        if (externalAddress.IsEmpty()) {
             auto invalidExternalAddressHint = _("Announce external address has enabled\nExternal address not filled");
             wxMessageDialog(this, invalidExternalAddressHint).ShowModal();
             return;
@@ -283,7 +283,7 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
         if (validPort) {
             validPort = externalPortLong >= 1 && externalPortLong <= 65535;
         }
-        if (announceExternalAddress && validPort == false) {
+        if (validPort == false) {
             auto invalidExternalPortHint = _("Announce external address has enabled\nInvalid external port number");
             wxMessageDialog(this, invalidExternalPortHint).ShowModal();
             return;
