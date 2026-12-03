@@ -148,8 +148,7 @@ bool Settings_SRV::LoadConfigFile()
                 bool hasMoreConfigGroup = networksConfig->GetFirstGroup(configGroupName, configGroupIndex);
                 while (hasMoreConfigGroup) {
                     if (configGroupName.StartsWith(sk::network_)) {
-                        auto networkName = wxString(configGroupName);
-                        networkName.Replace(sk::network_, wxEmptyString);
+                        auto networkName = configGroupName.Mid(sk::network_.length());
 
                         auto existListenPortSettingKey = configGroupName + "/Port";
                         wxString existPortValue;
