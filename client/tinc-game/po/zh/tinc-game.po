@@ -565,35 +565,35 @@ msgstr "排查故障"
 msgid "Your network password (identity) only stored on your local computer"
 msgstr "你的网络密码（凭据）仅保存在你自己的电脑上"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:245
+#: src/Frame/Main/MainFrame_SRV.cpp:262
 msgid " Unavailable"
 msgstr " 不可用"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:197
+#: src/Frame/Main/MainFrame_SRV.cpp:214
 msgid " was set to auto connect on start"
 msgstr " 已设置为启动时自动连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:248
+#: src/Frame/Main/MainFrame_SRV.cpp:265
 msgid "Connect request refused by tinc:"
 msgstr "连接请求被tinc拒绝："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:242
+#: src/Frame/Main/MainFrame_SRV.cpp:259
 msgid "Failed to connect to network "
 msgstr "断开连接失败 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:252
+#: src/Frame/Main/MainFrame_SRV.cpp:269
 msgid "Installation corroupted, tinc.exe or tincd.exe may not exist"
 msgstr "软件文件损坏，tinc.exe或tincd.exe可能不存在"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:197
+#: src/Frame/Main/MainFrame_SRV.cpp:214
 msgid "Network "
 msgstr "网络 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:218
+#: src/Frame/Main/MainFrame_SRV.cpp:235
 msgid "Not all auto connect network submitted"
 msgstr "不是所有设为自动连接的网络都连接成功"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:259
+#: src/Frame/Main/MainFrame_SRV.cpp:276
 msgid ""
 "Selected virtual network adapter not exist, may be rename or uninstalled\n"
 "Run Networks - Reload to update virtual network adapter list"
@@ -601,21 +601,21 @@ msgstr ""
 "连接到网络前需要安装虚拟网卡\n"
 "到工具 - 管理虚拟网卡处安装虚拟网卡"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:218
+#: src/Frame/Main/MainFrame_SRV.cpp:235
 msgid ""
 "The following network successfully submitted to auto connect, you may want "
 "to disconnect them before edit settings"
 msgstr "以下网络已经提交到自动连接，你也许想在修改之前断开这些网络的连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:255
+#: src/Frame/Main/MainFrame_SRV.cpp:272
 msgid "Unknown error:"
 msgstr "未知错误："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:245
+#: src/Frame/Main/MainFrame_SRV.cpp:262
 msgid "Virtual network adapter "
 msgstr "虚拟网卡 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:198
+#: src/Frame/Main/MainFrame_SRV.cpp:215
 msgid "but there is no available virtual network adapter"
 msgstr "但没有可用的虚拟网卡"
 

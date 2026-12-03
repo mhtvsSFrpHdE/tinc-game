@@ -41,8 +41,8 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
     auto verboseSettingsKey = SettingKeys_Networks::network_verbose(perNetworkData->network.networkName);
     auto verbose = ss::networksConfig->ReadBool(verboseSettingsKey, true);
 
-    auto portSettingsKey = SettingKeys_Networks::network_listenPort(perNetworkData->network.networkName);
-    auto port = ss::networksConfig->Read(portSettingsKey);
+    auto listenPortSettingsKey = SettingKeys_Networks::network_listenPort(perNetworkData->network.networkName);
+    auto listenPort = ss::networksConfig->Read(listenPortSettingsKey);
 
     wxString tincBinPath;
     auto networkGameModeSettingsKey = SettingKeys_Networks::network_gameMode(perNetworkData->network.networkName);
@@ -57,6 +57,9 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
         if (gameModeFileExists == false) {
             auto srcTincdPath = rst::GetTincdBinAsWxStr();
             auto dstTincdPath = tincGameModeBin.GetFullPath();
+            // New version installer will run "updater.exe -p" on exist version before unpack files
+            // So copied dstTincdPath will naturally disappears
+            // no need to worry about old version file
             wxCopyFile(srcTincdPath, dstTincdPath);
         }
     }
@@ -64,16 +67,30 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
         tincBinPath = rst::GetTincdBinAsWxStr();
     }
 
+    auto announceExternalAddressSettingsKey = SettingKeys_Networks::network_announceExternalAddress(perNetworkData->network.networkName);
+    auto announceExternalAddress = ss::networksConfig->ReadBool(announceExternalAddressSettingsKey, false);
+    auto externalAddressSettingsKey = SettingKeys_Networks::network_externalAddress(perNetworkData->network.networkName);
+    auto externalAddress = ss::networksConfig->Read(externalAddressSettingsKey);
+    auto externalPortSettingsKey = SettingKeys_Networks::network_externalPort(perNetworkData->network.networkName);
+    auto externalPort = ss::networksConfig->Read(externalPortSettingsKey);
+
     std::wstringstream commandStringStream;
     commandStringStream << tincBinPath
         << sr::space << L"--config="
         << sr::doubleQuotes << perNetworkData->network.GetFullPath() << sr::doubleQuotes
         << sr::space << L"--option=interface="
         << sr::doubleQuotes << perNetworkData->tap->friendlyName << sr::doubleQuotes
-        << sr::space << L"--option=port=" << port
+        << sr::space << L"--option=port=" << listenPort;
+    if (announceExternalAddress) {
+        commandStringStream
+            << sr::space << L"--option=address="
+            << sr::doubleQuotes << externalAddress << sr::space << externalPort << sr::doubleQuotes;
+    }
+    commandStringStream
         << sr::space << L"--no-detach";
     if (verbose) {
-        commandStringStream << sr::space << L"--debug=3";
+        commandStringStream
+            << sr::space << L"--debug=3";
     }
 
     auto command = commandStringStream.str();
