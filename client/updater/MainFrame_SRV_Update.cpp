@@ -1,6 +1,5 @@
 #include <memory>
 #include <thread>
-#include <vector>
 #include "MainFrame.h"
 #include "Settings_SRV.h"
 #include "../resource/Resource_SRV_Program.h"
@@ -88,6 +87,26 @@ void MainFrame::API_SRV_Update()
     }
 
     wxLogMessage("==== Start Update");
+
+    auto checkRunningExecutable = API_SRV_CheckRunningExecutable();
+    if (checkRunningExecutable.success == false) {
+        if (checkRunningExecutable.returnBody.messageEnum == CheckRunningExecutableResult::Enum::UserCancel) {
+            result.returnBody.messageEnum = UpdateResult::Enum::FileLocked;
+        }
+        else {
+            result.returnBody.messageEnum = UpdateResult::Enum::Other;
+            result.returnBody.messageString = checkRunningExecutable.returnBody.messageString;
+        }
+        CallAfter([this, result]() {
+            wxLog::FlushActive();
+            wxLog::SetActiveTarget(nullptr);
+            Lock_SRV::Notify(uiMutex, uiCb);
+
+            API_UI_ReportUpdateResult(result);
+            });
+        Lock_SRV::Wait(uiMutex, uiCb);
+        return;
+    }
 
     const long targetVersion = 0;
     const std::wstring oldExtensionName = L".old";

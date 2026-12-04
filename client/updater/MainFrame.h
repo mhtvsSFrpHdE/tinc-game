@@ -55,6 +55,15 @@ private:
     void API_UI_ReportPrepareUpdateResult(ReturnValue<PrepareUpdateResult> result);
 
     bool API_SRV_AskUserRetry(wxString& message);
+    struct CheckRunningExecutableResult {
+        enum class Enum {
+            UserCancel,
+            UnknownErrorWindowsAPI
+        };
+        Enum messageEnum = Enum::UserCancel;
+        std::wstring messageString;
+    };
+    ReturnValue<CheckRunningExecutableResult> API_SRV_CheckRunningExecutable();
 
     void API_SRV_Update_EndLogToFile();
     void API_SRV_Update_OnCopyFail(ReturnValue<UpdateResult>& result, wxFileName& srcfile, wxFileName& destfile);

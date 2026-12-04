@@ -92,6 +92,11 @@ void MainFrame::API_UI_ReportUpdateResult(ReturnValue<UpdateResult> result)
             << ss::newLine
             << "Do not delete them before your restored critical data to new installation";
     }
+    if (result.returnBody.messageEnum == UpdateResult::Enum::Other) {
+        errorMessageStream << _("Unknown error")
+            << ss::newLine
+            << ss::newLine << result.returnBody.messageString;
+    }
 
     auto errorMessage = errorMessageStream.str();
     wxMessageDialog(this, errorMessage).ShowModal();

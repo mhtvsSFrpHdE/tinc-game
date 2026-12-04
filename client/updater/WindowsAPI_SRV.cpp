@@ -77,7 +77,7 @@ ReturnValue<WindowsAPI_SRV::GetRunningProcessResult> WindowsAPI_SRV::GetRunningP
 
     UniqueHandle snapshot(CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0));
     if (snapshot.get() == INVALID_HANDLE_VALUE) {
-        result.returnBody.messageString = L"INVALID_HANDLE_VALUE";
+        result.returnBody.messageString = L"CreateToolhelp32Snapshot INVALID_HANDLE_VALUE";
         return result;
     }
 

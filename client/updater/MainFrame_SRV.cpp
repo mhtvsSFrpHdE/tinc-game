@@ -216,3 +216,67 @@ void MainFrame::API_SRV_ProcessAdditionalArgument()
         Close();
         });
 }
+
+ReturnValue<MainFrame::CheckRunningExecutableResult> MainFrame::API_SRV_CheckRunningExecutable()
+{
+    ReturnValue<CheckRunningExecutableResult> result;
+
+    namespace rs = Resource_SRV;
+    namespace fs = FileSystem_SRV;
+    namespace ss = String_SRV;
+
+    const std::vector<wxString> excludeBy = { rs::Program::updaterExe, rs::Program::uninstallerExe };
+    auto programDir = rs::Program::GetProgramDir();
+    auto allInstalledExecutables = fs::tFindExecutable(programDir, excludeBy, programDir);
+
+    while (true) {
+        auto getRunningExecutable = fs::tFilterRunningExecutable(allInstalledExecutables);
+        if (getRunningExecutable.success == false) {
+            auto messageString1 = wxString(L"WindowsAPI_SRV::GetRunningProcess");
+            auto messageString2 = wxString(ss::indent + getRunningExecutable.returnBody.messageString);
+            wxLogMessage(messageString1);
+            wxLogMessage(messageString2);
+            result.returnBody.messageEnum = CheckRunningExecutableResult::Enum::UnknownErrorWindowsAPI;
+            result.returnBody.messageString = messageString1 + ss::newLine + messageString2;
+            return result;
+        }
+
+        if (allInstalledExecutables.empty()) {
+            wxLogMessage("No executable found in install dir");
+            result.success = true;
+            return result;
+        }
+        if (getRunningExecutable.returnBody.runningExecutable.empty()) {
+            wxLogMessage("No executable is running");
+            result.success = true;
+            return result;
+        }
+
+        wxLogMessage("Found running executable");
+        std::wstringstream fileListStream;
+        for (size_t i = 0; i < getRunningExecutable.returnBody.runningExecutable.size(); i++)
+        {
+            if (i > 0) {
+                fileListStream << ss::newLine;
+            }
+            auto filePath = getRunningExecutable.returnBody.runningExecutable[i];
+            fileListStream << filePath;
+            wxLogMessage(wxString(ss::indent + filePath));
+        }
+        auto fileListString = fileListStream.str();
+        auto askUserRetryHint = _("The following program is still running")
+            + ss::newLine
+            + ss::newLine + fileListString
+            + ss::newLine
+            + ss::newLine + _("Close them and click on Retry")
+            + ss::newLine + _("Or reboot and run installer again");
+        if (API_SRV_AskUserRetry(askUserRetryHint)) {
+            wxLogMessage("User choice: Retry");
+            continue;
+        }
+        wxLogMessage("User choice: Cancel");
+
+        result.returnBody.messageEnum = CheckRunningExecutableResult::Enum::UserCancel;
+        return result;
+    }
+}
