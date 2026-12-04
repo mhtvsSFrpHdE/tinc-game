@@ -53,6 +53,7 @@ namespace String_SRV
     const std::wstring space = L" ";
     const std::wstring ellipses = L"...";
     const std::wstring emptyString = L"";
+    const std::wstring indent = L"    ";
 
     /// <summary>
     /// This template function join vector objects to single string, like `std::join

@@ -15,7 +15,13 @@ struct ReturnValue {
 		returnBody = _returnBody;
 	}
 
-	ReturnValue(bool _success) {
+	/// <summary>
+	/// explicit: Refuse compatible with bool type
+	/// Without explicit you can easily return true/false inside a ReturnValue function
+	/// Which is normally should fail to compile to hint you are trying to return wrong thing
+	/// </summary>
+	/// <param name="_success"></param>
+	explicit ReturnValue(bool _success) {
 		success = _success;
 		returnBody = T();
 	}
