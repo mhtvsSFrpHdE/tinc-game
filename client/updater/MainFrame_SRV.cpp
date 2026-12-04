@@ -71,11 +71,11 @@ bool MainFrame::API_SRV_PrepareUpdate()
     namespace rw = rs::wxWidgets;
 
     bf::ofstream outFile(rs::Program::updaterLog, std::ios::app);
-    auto logTarget = std::unique_ptr<rw::wxLogStream_UTF8>(new rw::wxLogStream_UTF8(&outFile));
+    auto logTarget = rw::wxLogStream_UTF8(&outFile);
     wxLog::SetTimestamp("%Y-%m-%d %H:%M:%S");
     if (outFile.is_open())
     {
-        wxLog::SetActiveTarget(logTarget.get());
+        wxLog::SetActiveTarget(&logTarget);
     }
     else
     {
