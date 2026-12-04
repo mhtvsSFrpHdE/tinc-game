@@ -59,38 +59,38 @@ void MainFrame::API_UI_ReportUpdateResult(ReturnValue<UpdateResult> result)
 
     std::wstringstream errorMessageStream;
     if (result.returnBody.messageEnum == UpdateResult::Enum::UnknownVersion) {
-        errorMessageStream << "Unknown version " << result.returnBody.messageString
+        errorMessageStream << _("Unknown version") << ss::space << result.returnBody.messageString
             << ss::newLine << ss::newLine
-            << "Your installation seems corrupted"
+            << _("Your installation seems corrupted")
             << ss::newLine
-            << "Or you may trying to install old version on exist new version";
+            << _("Or you may trying to install old version on exist new version");
     }
     if (result.returnBody.messageEnum == UpdateResult::Enum::NoLogFile) {
-        errorMessageStream << "Failed to create log file";
+        errorMessageStream << _("Failed to create log file");
     }
     bool fileOperationFailed = result.returnBody.messageEnum == UpdateResult::Enum::Copy
         || result.returnBody.messageEnum == UpdateResult::Enum::Rename
         || result.returnBody.messageEnum == UpdateResult::Enum::Remove;
     if (fileOperationFailed) {
         if (result.returnBody.messageEnum == UpdateResult::Enum::Copy) {
-            errorMessageStream << "Failed to copy"
+            errorMessageStream << _("Failed to copy")
                 << ss::space << result.returnBody.messageString;
         }
         if (result.returnBody.messageEnum == UpdateResult::Enum::Rename) {
-            errorMessageStream << "Failed to rename"
+            errorMessageStream << _("Failed to rename")
                 << ss::space << result.returnBody.messageString;
         }
         if (result.returnBody.messageEnum == UpdateResult::Enum::Remove) {
-            errorMessageStream << "Failed to remove"
+            errorMessageStream << _("Failed to remove")
                 << ss::space << result.returnBody.messageString;
         }
         errorMessageStream << ss::newLine
             << ss::newLine
-            << "Your installation seems corrupted" << ss::newLine
-            << "Move all files in install folder to somewhere else" << ss::newLine
-            << "then try to install from scratch" << ss::newLine
+            << _("Your installation seems corrupted") << ss::newLine
+            << _("Backup all files in install folder to somewhere else") << ss::newLine
+            << _("then reboot and try run installer again") << ss::newLine
             << ss::newLine
-            << "Do not delete them before your restored critical data to new installation";
+            << _("Do not delete backup before your restored critical data to new installation");
     }
     if (result.returnBody.messageEnum == UpdateResult::Enum::Other) {
         errorMessageStream << _("Unknown error")
@@ -120,31 +120,31 @@ void MainFrame::API_UI_ReportPrepareUpdateResult(ReturnValue<PrepareUpdateResult
 
     std::wstringstream errorMessageStream;
     if (result.returnBody.messageEnum == PrepareUpdateResult::Enum::NoLogFile) {
-        errorMessageStream << "Failed to create log file";
+        errorMessageStream << _("Failed to create log file");
     }
     bool fileOperationFailed = result.returnBody.messageEnum == PrepareUpdateResult::Enum::Copy
         || result.returnBody.messageEnum == PrepareUpdateResult::Enum::Rename
         || result.returnBody.messageEnum == PrepareUpdateResult::Enum::Remove;
     if (fileOperationFailed) {
         if (result.returnBody.messageEnum == PrepareUpdateResult::Enum::Copy) {
-            errorMessageStream << "Failed to copy"
+            errorMessageStream << _("Failed to copy")
                 << ss::space << result.returnBody.messageString;
         }
         if (result.returnBody.messageEnum == PrepareUpdateResult::Enum::Rename) {
-            errorMessageStream << "Failed to rename"
+            errorMessageStream << _("Failed to rename")
                 << ss::space << result.returnBody.messageString;
         }
         if (result.returnBody.messageEnum == PrepareUpdateResult::Enum::Remove) {
-            errorMessageStream << "Failed to remove"
+            errorMessageStream << _("Failed to remove")
                 << ss::space << result.returnBody.messageString;
         }
         errorMessageStream << ss::newLine
             << ss::newLine
-            << "Your installation seems corrupted" << ss::newLine
-            << "Move all files in install folder to somewhere else" << ss::newLine
-            << "then try to install from scratch" << ss::newLine
+            << _("Your installation seems corrupted") << ss::newLine
+            << _("Backup all files in install folder to somewhere else") << ss::newLine
+            << _("then reboot and try run installer again") << ss::newLine
             << ss::newLine
-            << "Do not delete them before your restored critical data to new installation";
+            << _("Do not delete backup before your restored critical data to new installation");
     }
 
     auto errorMessage = errorMessageStream.str();
