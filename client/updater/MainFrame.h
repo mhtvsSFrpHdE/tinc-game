@@ -17,6 +17,7 @@ struct UpdateResult {
         Copy,
         Rename,
         Remove,
+        FileLocked,
         Other
     };
     Enum messageEnum = Enum::Other;

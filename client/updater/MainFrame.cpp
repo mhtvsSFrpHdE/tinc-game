@@ -46,6 +46,12 @@ void MainFrame::API_UI_ReportUpdateResult(ReturnValue<UpdateResult> result)
     if (result.success) {
         return;
     }
+    bool slientlyExitWithErrorCode = result.returnBody.messageEnum == UpdateResult::Enum::FileLocked;
+    if (slientlyExitWithErrorCode) {
+        returnCode = 1;
+        Close();
+        return;
+    }
 
     namespace bp = boost::process;
     namespace rs = Resource_SRV;
