@@ -18,7 +18,11 @@ namespace Resource_SRV
         protected:
             void DoLogText(const wxString& msg) override {
                 if (m_ostr && m_ostr->is_open()) {
-                    wxScopedCharBuffer utf8Buf = (msg + wxS('\n')).ToUTF8();
+                    // Line must be a named variable, not `(msg + wxS('\n')).ToUTF8()` in one expression
+                    // ToUTF8 may answer a buffer borrowed from the temporary wxString
+                    // The temporary is destroyed at end of statement and DEBUG fill that memory with 0xDD
+                    const wxString line = msg + wxS('\n');
+                    const wxScopedCharBuffer utf8Buf = line.ToUTF8();
                     m_ostr->write(utf8Buf.data(), utf8Buf.length());
                     m_ostr->flush();
                 }
