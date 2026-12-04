@@ -2,6 +2,7 @@
 #include "MainFrame.h"
 #include "Settings_SRV.h"
 #include <wx/cmdline.h>
+#include <resource/Resource_SRV_Program.h>
 
 wxIMPLEMENT_APP(App);
 
@@ -18,6 +19,21 @@ bool App::OnInit() {
 
     // Config file
     ss::LoadConfigFile();
+
+    // Language
+    locale = std::shared_ptr<wxLocale>(new wxLocale(wxLANGUAGE_UNKNOWN, wxLOCALE_LOAD_DEFAULT));
+    auto programDir = Resource_SRV::Program::GetTranslateDir().GetPath();
+    locale->AddCatalogLookupPathPrefix(programDir);
+
+    bool localeAllOk = true;
+    localeAllOk = localeAllOk && locale->AddCatalog(wxT("updater"));
+
+    localeAllOk = localeAllOk && locale->IsOk();
+    if (localeAllOk == false)
+    {
+        locale.reset();
+        locale = std::shared_ptr<wxLocale>(new wxLocale(wxLANGUAGE_ENGLISH_US));
+    }
 
     MainFrame::command_prepareUpdate = command_prepareUpdate;
     MainFrame::command_uninstall = command_uninstall;
