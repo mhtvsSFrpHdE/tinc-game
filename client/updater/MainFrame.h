@@ -54,6 +54,8 @@ private:
     void API_UI_ReportUpdateResult(ReturnValue<UpdateResult> result);
     void API_UI_ReportPrepareUpdateResult(ReturnValue<PrepareUpdateResult> result);
 
+    bool API_SRV_AskUserRetry(wxString& message);
+
     void API_SRV_Update_EndLogToFile();
     void API_SRV_Update_OnCopyFail(ReturnValue<UpdateResult>& result, wxFileName& srcfile, wxFileName& destfile);
     void API_SRV_Update_OnRenameFail(ReturnValue<UpdateResult>& result, wxFileName& srcfile, wxFileName& destfile);

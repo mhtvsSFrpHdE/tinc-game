@@ -7,6 +7,20 @@
 #include "resource/Resource_SRV_Program.h"
 #include "resource/Resource_SRV_Bat.h"
 
+bool MainFrame::API_SRV_AskUserRetry(wxString& message)
+{
+    bool askRetryResult = false;
+    CallAfter([this, &message, &askRetryResult]() {
+        wxMessageDialog dialog(this, message, _("Tinc Game"), wxYES_NO | wxICON_WARNING);
+        dialog.SetYesNoLabels(_("Retry"), _("Cancel"));
+        askRetryResult = dialog.ShowModal() == wxID_YES;
+        Lock_SRV::Notify(uiMutex, uiCb);
+        });
+    Lock_SRV::Wait(uiMutex, uiCb);
+
+    return askRetryResult;
+}
+
 void MainFrame::API_SRV_PrepareUpdate_EndLogToFile()
 {
     CallAfter([this]() {
