@@ -8,8 +8,8 @@
 /// </summary>
 namespace Lock_SRV
 {
-    void Notify(std::mutex& mutex, std::condition_variable& cb);
-    void Wait(std::mutex& mutex, std::condition_variable& cb);
+    void Notify(std::mutex& mutex, std::condition_variable& cb, bool& unlocked);
+    void Wait(std::mutex& mutex, std::condition_variable& cb, bool& unlocked);
 
     class ByReferenceTest {
     public:

@@ -57,6 +57,7 @@ public:
 private:
     std::mutex uiMutex;
     std::condition_variable uiCb;
+    bool unlocked = false;
 
     void API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData);
     ReturnValue<std::wstring> API_SRV_DisconnectNetwork(PerNetworkData* perNetworkData);

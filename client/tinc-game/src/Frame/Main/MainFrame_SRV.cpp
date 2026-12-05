@@ -205,9 +205,9 @@ void MainFrame::API_SRV_PostLayout()
                     currentNetwork_ComboBox->SendSelectionChangedEvent(wxEVT_COMBOBOX);
                     });
                 CallAfter([this] {
-                    Lock_SRV::Notify(uiMutex, uiCb);
+                    Lock_SRV::Notify(uiMutex, uiCb, unlocked);
                     });
-                Lock_SRV::Wait(uiMutex, uiCb);
+                Lock_SRV::Wait(uiMutex, uiCb, unlocked);
 
                 auto tapSelection = currentTap_ComboBox->GetSelection();
                 if (tapSelection == wxNOT_FOUND) {

@@ -47,6 +47,7 @@ public:
 private:
     std::mutex uiMutex;
     std::condition_variable uiCb;
+    bool uiUnlocked = false;
 
     wxPanel* rootPanel;
     wxStaticText* text;

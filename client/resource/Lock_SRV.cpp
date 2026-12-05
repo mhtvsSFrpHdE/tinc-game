@@ -3,16 +3,20 @@
 #include "pch.h"
 #include "Lock_SRV.h"
 
-void Lock_SRV::Notify(std::mutex& mutex, std::condition_variable& cb)
+void Lock_SRV::Notify(std::mutex& mutex, std::condition_variable& cb, bool& unlocked)
 {
-    std::lock_guard<std::mutex> lockGuard(mutex);
+    {
+        std::lock_guard<std::mutex> lockGuard(mutex);
+        unlocked = true;
+    }
     cb.notify_all();
 }
 
-void Lock_SRV::Wait(std::mutex& mutex, std::condition_variable& cb)
+void Lock_SRV::Wait(std::mutex& mutex, std::condition_variable& cb, bool& unlocked)
 {
     std::unique_lock<std::mutex> ulock(mutex);
-    cb.wait(ulock);
+    cb.wait(ulock, [&] { return unlocked; });
+    unlocked = false;
 }
 
 Lock_SRV::ByReferenceTest::ByReferenceTest()

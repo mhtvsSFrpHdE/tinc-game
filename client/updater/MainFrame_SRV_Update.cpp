@@ -19,9 +19,9 @@ void MainFrame::API_SRV_Update_EndLogToFile()
     CallAfter([this]() {
         wxLog::FlushActive();
         wxLog::SetActiveTarget(nullptr);
-        Lock_SRV::Notify(uiMutex, uiCb);
+        Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
         });
-    Lock_SRV::Wait(uiMutex, uiCb);
+    Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
 }
 
 void MainFrame::API_SRV_Update_OnCopyFail(ReturnValue<UpdateResult>& result, wxFileName& srcfile, wxFileName& destfile)
@@ -100,11 +100,11 @@ void MainFrame::API_SRV_Update()
         CallAfter([this, result]() {
             wxLog::FlushActive();
             wxLog::SetActiveTarget(nullptr);
-            Lock_SRV::Notify(uiMutex, uiCb);
+            Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
 
             API_UI_ReportUpdateResult(result);
             });
-        Lock_SRV::Wait(uiMutex, uiCb);
+        Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
         return;
     }
 
@@ -121,11 +121,11 @@ void MainFrame::API_SRV_Update()
         CallAfter([this, result]() {
             wxLog::FlushActive();
             wxLog::SetActiveTarget(nullptr);
-            Lock_SRV::Notify(uiMutex, uiCb);
+            Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
 
             API_UI_ReportUpdateResult(result);
             });
-        Lock_SRV::Wait(uiMutex, uiCb);
+        Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
         return;
     }
 
@@ -231,11 +231,11 @@ void MainFrame::API_SRV_Update()
     CallAfter([this, result]() {
         wxLog::FlushActive();
         wxLog::SetActiveTarget(nullptr);
-        Lock_SRV::Notify(uiMutex, uiCb);
 
         API_UI_ReportUpdateResult(result);
+        Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
         });
-    Lock_SRV::Wait(uiMutex, uiCb);
+    Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
 
     std::thread t1(&MainFrame::API_SRV_ProcessAdditionalArgument, this);
     t1.detach();
