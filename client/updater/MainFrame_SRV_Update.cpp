@@ -228,9 +228,10 @@ void MainFrame::API_SRV_Update()
     wxLogMessage("End Update");
 
     result.success = true;
-    CallAfter([this, result]() {
+    CallAfter([this, &result, &outFile]() {
         wxLog::FlushActive();
         wxLog::SetActiveTarget(nullptr);
+        outFile.close();
 
         API_UI_ReportUpdateResult(result);
         Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
