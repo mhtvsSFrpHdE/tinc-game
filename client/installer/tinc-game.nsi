@@ -142,9 +142,10 @@ Section "uninstall"
     # run prepare update command and store exit code
     ExecWait '"$InstDir\updater.exe" -p -u' $updaterResult
     Goto has_result
-    # dummy result if updater not exist
+    # if updater not exist, set dummy result allow uninstall and open install dir with file explorer
     updater_not_exist:
-    StrCpy $updaterResult -1
+    StrCpy $updaterResult 0
+    ExecShell "open" "$InstDir"
 
     has_result:
     # restore the original $OUTDIR
