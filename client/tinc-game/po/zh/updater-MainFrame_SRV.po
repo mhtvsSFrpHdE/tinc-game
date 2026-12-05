@@ -1,0 +1,51 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 18:39+0800\n"
+"PO-Revision-Date: 2026-12-05 21:37+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+#: ../updater/MainFrame_SRV.cpp:15
+msgid "Cancel"
+msgstr "取消"
+
+#: ../updater/MainFrame_SRV.cpp:209
+msgid ""
+"Click OK to open user data directory\n"
+"You can delete tinc-game directory after you're done with your data"
+msgstr ""
+"点击确定按钮打开用户数据文件夹\n"
+"当你处理完你的数据之后就可以删除tinc-game安装文件夹"
+
+#: ../updater/MainFrame_SRV.cpp:271
+msgid "Close them and click on Retry"
+msgstr "关闭这些然后点击重试"
+
+#: ../updater/MainFrame_SRV.cpp:272
+msgid "Or reboot and run installer again"
+msgstr "或重启然后再运行安装程序"
+
+#: ../updater/MainFrame_SRV.cpp:15
+msgid "Retry"
+msgstr "重试"
+
+#: ../updater/MainFrame_SRV.cpp:267
+msgid "The following program is still running"
+msgstr "以下程序仍在运行中"
+
+#: ../updater/MainFrame_SRV.cpp:14
+msgid "Tinc Game updater"
+msgstr "Tinc 虚拟局域网安装程序"
