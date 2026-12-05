@@ -45,9 +45,7 @@ public:
     static int returnCode;
 
 private:
-    std::mutex uiMutex;
-    std::condition_variable uiCb;
-    bool uiUnlocked = false;
+    Lock_SRV::UiThreadScheduler uiLock;
 
     wxPanel* rootPanel;
     wxStaticText* text;

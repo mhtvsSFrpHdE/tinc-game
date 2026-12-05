@@ -3,19 +3,19 @@
 #include "pch.h"
 #include "Lock_SRV.h"
 
-void Lock_SRV::Notify(std::mutex& mutex, std::condition_variable& cb, bool& unlocked)
+void Lock_SRV::UiThreadScheduler::BackToPreviousThread()
 {
     {
         std::lock_guard<std::mutex> lockGuard(mutex);
         unlocked = true;
     }
-    cb.notify_all();
+    cv.notify_one();
 }
 
-void Lock_SRV::Wait(std::mutex& mutex, std::condition_variable& cb, bool& unlocked)
+void Lock_SRV::UiThreadScheduler::Wait()
 {
     std::unique_lock<std::mutex> ulock(mutex);
-    cb.wait(ulock, [&] { return unlocked; });
+    cv.wait(ulock, [this] { return unlocked; });
     unlocked = false;
 }
 

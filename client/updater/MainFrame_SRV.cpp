@@ -14,9 +14,9 @@ bool MainFrame::API_SRV_AskUserRetry(wxString& message)
         wxMessageDialog dialog(this, message, _("Tinc Game updater"), wxYES_NO | wxICON_WARNING);
         dialog.SetYesNoLabels(_("Retry"), _("Cancel"));
         askRetryResult = dialog.ShowModal() == wxID_YES;
-        Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
+        uiLock.BackToPreviousThread();
         });
-    Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
+    uiLock.Wait();
 
     return askRetryResult;
 }
@@ -26,9 +26,9 @@ void MainFrame::API_SRV_PrepareUpdate_EndLogToFile()
     CallAfter([this]() {
         wxLog::FlushActive();
         wxLog::SetActiveTarget(nullptr);
-        Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
+        uiLock.BackToPreviousThread();
         });
-    Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
+    uiLock.Wait();
 }
 
 void MainFrame::API_SRV_PrepareUpdate_OnCopyFail(ReturnValue<PrepareUpdateResult>& result, wxFileName& srcfile, wxFileName& destfile)

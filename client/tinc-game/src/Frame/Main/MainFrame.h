@@ -12,6 +12,7 @@
 #include "../../Widget/tincTextCtrl.h"
 #include "boost/optional.hpp"
 #include "resource/ReturnValue.h"
+#include "resource/Lock_SRV.h"
 
 struct ConnectToNetworkResult {
     enum class Enum {
@@ -55,9 +56,7 @@ public:
     MainFrame();
 
 private:
-    std::mutex uiMutex;
-    std::condition_variable uiCb;
-    bool unlocked = false;
+    Lock_SRV::UiThreadScheduler uiLock;
 
     void API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData);
     ReturnValue<std::wstring> API_SRV_DisconnectNetwork(PerNetworkData* perNetworkData);

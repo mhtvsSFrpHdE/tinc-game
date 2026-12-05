@@ -19,9 +19,9 @@ void MainFrame::API_SRV_Update_EndLogToFile()
     CallAfter([this]() {
         wxLog::FlushActive();
         wxLog::SetActiveTarget(nullptr);
-        Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
+        uiLock.BackToPreviousThread();
         });
-    Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
+    uiLock.Wait();
 }
 
 void MainFrame::API_SRV_Update_OnCopyFail(ReturnValue<UpdateResult>& result, wxFileName& srcfile, wxFileName& destfile)
@@ -100,11 +100,11 @@ void MainFrame::API_SRV_Update()
         CallAfter([this, result]() {
             wxLog::FlushActive();
             wxLog::SetActiveTarget(nullptr);
-            Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
+            uiLock.BackToPreviousThread();
 
             API_UI_ReportUpdateResult(result);
             });
-        Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
+        uiLock.Wait();
         return;
     }
 
@@ -121,11 +121,11 @@ void MainFrame::API_SRV_Update()
         CallAfter([this, result]() {
             wxLog::FlushActive();
             wxLog::SetActiveTarget(nullptr);
-            Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
+            uiLock.BackToPreviousThread();
 
             API_UI_ReportUpdateResult(result);
             });
-        Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
+        uiLock.Wait();
         return;
     }
 
@@ -234,9 +234,9 @@ void MainFrame::API_SRV_Update()
         outFile.close();
 
         API_UI_ReportUpdateResult(result);
-        Lock_SRV::Notify(uiMutex, uiCb, uiUnlocked);
+        uiLock.BackToPreviousThread();
         });
-    Lock_SRV::Wait(uiMutex, uiCb, uiUnlocked);
+    uiLock.Wait();
 
     std::thread t1(&MainFrame::API_SRV_ProcessAdditionalArgument, this);
     t1.detach();

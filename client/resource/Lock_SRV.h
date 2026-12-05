@@ -2,14 +2,29 @@
 #include <mutex>
 #include <condition_variable>
 
-/// <summary>
-/// Cross thread unlock mutex, which is normally undefined behavior
-/// by using condition_variable
-/// </summary>
 namespace Lock_SRV
 {
-    void Notify(std::mutex& mutex, std::condition_variable& cb, bool& unlocked);
-    void Wait(std::mutex& mutex, std::condition_variable& cb, bool& unlocked);
+    /// <summary>
+    /// Ask UI thread do things and wait for done
+    /// 
+    /// "Unlock mutex from another thread", which is normally undefined behavior
+    /// by using condition_variable
+    /// </summary>
+    class UiThreadScheduler
+    {
+    public:
+        UiThreadScheduler() {}
+        UiThreadScheduler(const UiThreadScheduler&) = delete;
+        UiThreadScheduler& operator=(const UiThreadScheduler&) = delete;
+
+        void BackToPreviousThread();
+        void Wait();
+
+    private:
+        std::mutex mutex;
+        std::condition_variable cv;
+        bool unlocked = false;
+    };
 
     class ByReferenceTest {
     public:
