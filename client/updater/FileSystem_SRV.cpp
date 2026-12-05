@@ -89,7 +89,6 @@ bool FileSystem_SRV::tRemoveDir(wxFileName& dir)
 std::vector<wxString> FileSystem_SRV::tFindExecutable(wxFileName rootDirFileName, const std::vector<wxString>& excludeBy, const wxFileName& relativeToDirFileName)
 {
     std::vector<wxString> result;
-
     wxDir rootDir(rootDirFileName.GetFullPath());
     if (rootDir.IsOpened() == false) {
         return result;
@@ -114,7 +113,7 @@ std::vector<wxString> FileSystem_SRV::tFindExecutable(wxFileName rootDirFileName
         }
         bool isExcluded = false;
         for (auto& excludeCondition : excludeBy) {
-            isExcluded = boost::algorithm::iends_with(fileOrDirName, excludeCondition);
+            isExcluded = fileOrDirName.Lower().EndsWith(excludeCondition);
             if (isExcluded) {
                 break;
             }
@@ -155,7 +154,7 @@ ReturnValue<FileSystem_SRV::FilterRunningExecutableResult> FileSystem_SRV::tFilt
     {
         for (auto& filterCondition : filterBy)
         {
-            bool isRunning = boost::algorithm::iends_with(processPath, filterCondition);
+            bool isRunning = boost::algorithm::iends_with(processPath, filterCondition.ToStdWstring());
             if (isRunning) {
                 result.returnBody.runningExecutable.push_back(filterCondition);
                 break;
