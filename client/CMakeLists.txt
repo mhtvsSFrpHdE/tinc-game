@@ -120,6 +120,7 @@ target_link_libraries("updater" PRIVATE
     Boost::headers
     Boost::filesystem
     ${wxWidgets_LIBRARIES}
+    psapi
 )
 if(MSVC)
     # Target Windows 7 (SP1 not required)

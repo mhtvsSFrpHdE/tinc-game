@@ -6,13 +6,21 @@
 #include <cwctype>
 #include <memory>
 
+#define STRINGIFY(x) #x
+#define TO_STRING(x) STRINGIFY(x)
+#define PRINT_VAL(name, val) _Pragma(STRINGIFY(message (name " = " TO_STRING(val))))
 namespace
 {
-#if defined(PROCESS_QUERY_LIMITED_INFORMATION)
+    // PROCESS_QUERY_LIMITED_INFORMATION (0x1000) only exists since Windows Vista (0x0600).
+    // Windows XP rejects the unknown mask with ERROR_ACCESS_DENIED.
+    PRINT_VAL("_WIN32_WINNT", _WIN32_WINNT)
+#if _WIN32_WINNT >= 0x0600
     const DWORD processQueryRight = PROCESS_QUERY_LIMITED_INFORMATION;
+    PRINT_VAL("processQueryRight", PROCESS_QUERY_LIMITED_INFORMATION)
 #else
-    // PROCESS_QUERY_LIMITED_INFORMATION does not exist on Windows XP
+    // Windows XP and earlier: 0x1000 is not a valid access right there
     const DWORD processQueryRight = PROCESS_QUERY_INFORMATION;
+    PRINT_VAL("processQueryRight", PROCESS_QUERY_INFORMATION)
 #endif
 
     // RAII for any Windows handle, so CloseHandle never missed on early return
@@ -51,6 +59,7 @@ namespace
     // DOS path of process image by handle, "C:\..." form, empty when it is not a file on disk
     std::wstring QueryDosPathOfProcess(HANDLE process)
     {
+#if _WIN32_WINNT >= 0x0600
         const DWORD pathCanUse = FILE_NAME_NORMALIZED | VOLUME_NAME_DOS;
 
         // Read the whole answer at once
@@ -68,6 +77,13 @@ namespace
             result.erase(0, 4);
         }
         return result;
+#else
+        // GetFinalPathNameByHandleW only exist since Windows Vista (_WIN32_WINNT 0x0600)
+        // MinGW build target Windows XP, this fallback is simply not available there
+        // Caller still have NT device path from QueryDevicePathOfProcess
+        (void)process;
+        return std::wstring();
+#endif
     }
 }
 
