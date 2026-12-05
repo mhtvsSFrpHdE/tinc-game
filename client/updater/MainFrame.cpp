@@ -88,7 +88,7 @@ void MainFrame::API_UI_ReportUpdateResult(ReturnValue<UpdateResult> result)
             << ss::newLine
             << _("Your installation seems corrupted") << ss::newLine
             << _("Backup all files in install folder to somewhere else") << ss::newLine
-            << _("then reboot and try run installer again") << ss::newLine
+            << _("then reboot, delete updater.exe and try uninstall then install again") << ss::newLine
             << ss::newLine
             << _("Do not delete backup before your restored critical data to new installation");
     }
@@ -142,7 +142,7 @@ void MainFrame::API_UI_ReportPrepareUpdateResult(ReturnValue<PrepareUpdateResult
             << ss::newLine
             << _("Your installation seems corrupted") << ss::newLine
             << _("Backup all files in install folder to somewhere else") << ss::newLine
-            << _("then reboot and try run installer again") << ss::newLine
+            << _("then reboot, delete updater.exe and try uninstall then install again") << ss::newLine
             << ss::newLine
             << _("Do not delete backup before your restored critical data to new installation");
     }
@@ -153,6 +153,7 @@ void MainFrame::API_UI_ReportPrepareUpdateResult(ReturnValue<PrepareUpdateResult
     auto programDir = rs::Program::GetProgramDir();
     bp::system(bp::shell(), bp::args({ rs::Bat::cmdRumCommand, L"explorer.exe", programDir.GetFullPath().ToStdWstring() }), bp::windows::hide);
 
+    returnCode = 1;
     Close();
 }
 
