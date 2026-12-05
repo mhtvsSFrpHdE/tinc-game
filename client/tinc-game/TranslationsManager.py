@@ -6,7 +6,8 @@ import sys
 #   -Prepare   generate .pot from source (GenerateTranslatePot.bat), then merge it
 #              into existing .po by msgmerge
 #   -Publish   after .po was translated and saved by poedit, drop obsolete entry
-#              by msgattrib, then merge every .po into one .po and compile .mo
+#              by msgattrib, then merge every .po group into its own .po and
+#              compile one .mo per group (tinc-game.mo, updater.mo)
 
 poDirectory = 'po'
 prepareStageScript = 'GenerateTranslatePot.bat'
@@ -53,8 +54,8 @@ def prepare():
 def publish():
     for file in find_files(poDirectory, '.po'):
         run_delete_obsolete(file)
-    # This import is for run `python MergeTranslatePo.py`
     import MergeTranslatePo
+    MergeTranslatePo.main()
     return 0
 
 

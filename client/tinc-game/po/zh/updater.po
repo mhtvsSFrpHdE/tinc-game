@@ -1,0 +1,97 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 21:20+0800\n"
+"PO-Revision-Date: 2026-12-05 21:33+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+#: ../updater/MainFrame.cpp:90 ../updater/MainFrame.cpp:144
+msgid "Backup all files in install folder to somewhere else"
+msgstr "将安装目录中的所有文件复制到别处备份"
+
+#: ../updater/MainFrame.cpp:93 ../updater/MainFrame.cpp:147
+msgid ""
+"Do not delete backup before your restored critical data to new installation"
+msgstr "在你完成重要数据恢复之前不要删除备份文件"
+
+#: ../updater/MainFrame.cpp:76 ../updater/MainFrame.cpp:130
+msgid "Failed to copy"
+msgstr "复制失败"
+
+#: ../updater/MainFrame.cpp:69 ../updater/MainFrame.cpp:123
+msgid "Failed to create log file"
+msgstr "创建进度记录文件失败"
+
+#: ../updater/MainFrame.cpp:84 ../updater/MainFrame.cpp:138
+msgid "Failed to remove"
+msgstr "删除失败"
+
+#: ../updater/MainFrame.cpp:80 ../updater/MainFrame.cpp:134
+msgid "Failed to rename"
+msgstr "重命名失败"
+
+#: ../updater/MainFrame.cpp:66
+msgid "Or you may trying to install old version on exist new version"
+msgstr "或是你可能正在尝试安装旧版本到新版本上"
+
+#: ../updater/MainFrame.cpp:10 ../updater/MainFrame_SRV.cpp:14
+msgid "Tinc Game updater"
+msgstr "Tinc 虚拟局域网安装程序"
+
+#: ../updater/MainFrame.cpp:96
+msgid "Unknown error"
+msgstr "未知错误"
+
+#: ../updater/MainFrame.cpp:62
+msgid "Unknown version"
+msgstr "未知版本"
+
+#: ../updater/MainFrame.cpp:64 ../updater/MainFrame.cpp:89
+#: ../updater/MainFrame.cpp:143
+msgid "Your installation seems corrupted"
+msgstr "你的程序文件似乎已损坏"
+
+#: ../updater/MainFrame.cpp:91 ../updater/MainFrame.cpp:145
+msgid "then reboot, delete updater.exe and try uninstall then install again"
+msgstr "然后重启，删除updater.exe，尝试卸载，再运行安装程序"
+
+#: ../updater/MainFrame_SRV.cpp:15
+msgid "Cancel"
+msgstr "取消"
+
+#: ../updater/MainFrame_SRV.cpp:209
+msgid ""
+"Click OK to open user data directory\n"
+"You can delete tinc-game directory after you're done with your data"
+msgstr ""
+"点击确定按钮打开用户数据文件夹\n"
+"当你处理完你的数据之后就可以删除tinc-game安装文件夹"
+
+#: ../updater/MainFrame_SRV.cpp:271
+msgid "Close them and click on Retry"
+msgstr "关闭这些然后点击重试"
+
+#: ../updater/MainFrame_SRV.cpp:272
+msgid "Or reboot and run installer again"
+msgstr "或重启然后再运行安装程序"
+
+#: ../updater/MainFrame_SRV.cpp:15
+msgid "Retry"
+msgstr "重试"
+
+#: ../updater/MainFrame_SRV.cpp:267
+msgid "The following program is still running"
+msgstr "以下程序仍在运行中"

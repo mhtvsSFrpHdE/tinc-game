@@ -23,7 +23,8 @@ msgid "Backup all files in install folder to somewhere else"
 msgstr "将安装目录中的所有文件复制到别处备份"
 
 #: ../updater/MainFrame.cpp:93 ../updater/MainFrame.cpp:147
-msgid "Do not delete backup before your restored critical data to new installation"
+msgid ""
+"Do not delete backup before your restored critical data to new installation"
 msgstr "在你完成重要数据恢复之前不要删除备份文件"
 
 #: ../updater/MainFrame.cpp:76 ../updater/MainFrame.cpp:130
