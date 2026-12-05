@@ -1,10 +1,10 @@
 #include <sstream>
-#include <wx/dir.h>
-#include <wx/msgdlg.h>
 #include <boost/algorithm/string/predicate.hpp>
+#include <wx/dir.h>
+#include "wx/log.h"
+#include "resource/String_SRV.h"
 #include "FileSystem_SRV.h"
 #include "WindowsAPI_SRV.h"
-#include "resource/Resource_SRV_Program.h"
 
 std::string FileSystem_SRV::tActionResult(bool result) {
     if (result) {

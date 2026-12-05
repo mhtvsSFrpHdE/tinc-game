@@ -1,13 +1,13 @@
 #include <functional>
+#include <sstream>
 #include <boost/process.hpp>
 #include <boost/process/windows.hpp>
-#include "ManageTapFrame.h"
-#include "../../Service/TapDevice_SRV.h"
 #include "resource/Layout_SRV.h"
 #include "resource/String_SRV.h"
 #include "resource/Resource_SRV_Bat.h"
+#include "ManageTapFrame.h"
+#include "../../Service/TapDevice_SRV.h"
 #include "../../Service/Style_SRV.h"
-#include <sstream>
 #include "../Help/HelpFrame.h"
 
 ManageTapFrame::ManageTapFrame(wxFrame* parentFrame, std::function<void()> onCloseCallback) : wxFrame(parentFrame, wxID_ANY, _("Manage virtual network adapter"))

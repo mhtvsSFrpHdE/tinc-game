@@ -1,11 +1,11 @@
+#include <sstream>
+#include <thread>
 #include <boost/process.hpp>
 #include <boost/process/windows.hpp>
+#include "resource/Resource_SRV_Program.h"
+#include "resource/Resource_SRV_Bat.h"
+#include "resource/String_SRV.h"
 #include "MainFrame.h"
-#include <thread>
-#include "../resource/Resource_SRV_Program.h"
-#include "../resource/Resource_SRV_Bat.h"
-#include "../resource/String_SRV.h"
-#include <sstream>
 
 MainFrame::MainFrame() : wxFrame(nullptr, wxID_ANY, _("Tinc Game updater")) {
     Enable(false);

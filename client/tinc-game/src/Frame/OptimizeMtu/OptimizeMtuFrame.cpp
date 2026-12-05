@@ -1,15 +1,14 @@
 #include <functional>
-#include "OptimizeMtuFrame.h"
-#include <wx/spinctrl.h>
-#include <wx/stattext.h>
-#include <wx/wx.h>
-#include <wx/combobox.h>
 #include <thread>
+#include <sstream>
+#include <wx/wx.h>
+#include <wx/stattext.h>
+#include <wx/combobox.h>
+#include "OptimizeMtuFrame.h"
 #include "../ApplyMtu/ApplyMtuFrame.h"
 #include "resource/Layout_SRV.h"
 #include "resource/String_SRV.h"
 #include "../Help/HelpFrame.h"
-#include <sstream>
 #include "../../Service/Settings_SRV.h"
 
 OptimizeMtuFrame::OptimizeMtuFrame(wxFrame* parentFrame, std::function<void()> onCloseCallback) : wxFrame(parentFrame, wxID_ANY, _("Optimize MTU")) {

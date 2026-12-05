@@ -1,12 +1,10 @@
-﻿#include "MainFrame.h"
-#include <chrono>
+﻿#include <chrono>
 #include <memory>
 #include <thread>
 #include <vector>
-#include <wx/spinctrl.h>
-#include <wx/dialog.h>
 #include <sstream>
-#include "resource/String_SRV.h"
+#include <wx/spinctrl.h>
+#include "MainFrame.h"
 #include "../../Service/Settings_SRV.h"
 #include "../../Service/Networks_SRV.h"
 #include "../../Service/TapDevice_SRV.h"

@@ -1,15 +1,13 @@
 #include <memory>
-#include "pch.h"
+#include <sstream>
+#include "boost/optional.hpp"
+#include <wx/stdpaths.h>
 #include "Resource_SRV.h"
 #include "Resource_SRV_Bat.h"
 #include "Resource_SRV_Networks.h"
 #include "Resource_SRV_Program.h"
 #include "Resource_SRV_TincBin.h"
-#include "Resource_SRV_wxWidgets.h"
 #include "String_SRV.h"
-#include <sstream>
-#include "boost/optional.hpp"
-#include <wx/stdpaths.h>
 
 void IntegrityCheck_DirExist(std::wostringstream& helpText, wxFileName& file, int& failedCount) {
     namespace ss = String_SRV;
@@ -299,14 +297,4 @@ wxFileName Resource_SRV::Program::GetProgramDir()
 wxFileName Resource_SRV::Program::GetIniDir()
 {
     return GetProgramDir();
-}
-
-void Resource_SRV::wxWidgets::wxButtonDeleter(wxButton* obj)
-{
-    obj->Destroy();
-}
-
-void Resource_SRV::wxWidgets::wxTextCtrlDeleter(wxTextCtrl* obj)
-{
-    obj->Destroy();
 }

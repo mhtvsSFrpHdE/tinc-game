@@ -1,12 +1,10 @@
+#include <sstream>
+#include <string>
 #include <boost/process.hpp>
 #include <boost/process/windows.hpp>
 #include "ApplyMtuFrame.h"
 #include "resource/String_SRV.h"
 #include "resource/Resource_SRV_Bat.h"
-#include <sstream>
-#include <thread>
-#include <vector>
-#include <string>
 
 ReturnValue<ApplyMtuResult> ApplyMtuFrame::API_SRV_ApplyMtu(long mtu_IPv4, long mtu_IPv6, std::wstring adapterName)
 {

@@ -1,8 +1,6 @@
 ﻿#pragma once
 #include <functional>
 #include <wx/wx.h>
-#include <thread>
-#include "resource/ReturnValue.h"
 
 class OptimizeMtuFrame : public wxFrame
 {

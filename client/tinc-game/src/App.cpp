@@ -1,11 +1,7 @@
-#include <memory>
 #include "Frame/Main/MainFrame.h"
-#include "App.h"
-#include <wx/stdpaths.h>
-#include <wx/fileconf.h>
-#include <wx/config.h>
-#include "Service/Settings_SRV.h"
 #include <resource/Resource_SRV_Program.h>
+#include "App.h"
+#include "Service/Settings_SRV.h"
 
 wxIMPLEMENT_APP(App);
 

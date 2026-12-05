@@ -1,7 +1,7 @@
-﻿#include "Settings_SRV.h"
-#include <memory>
+﻿#include <memory>
 #include "resource/Resource_SRV_Program.h"
 #include "resource/Resource_SRV_Networks.h"
+#include "Settings_SRV.h"
 
 wxString Settings_SRV::GetIniFilePath(GetIniFilePathBy by)
 {

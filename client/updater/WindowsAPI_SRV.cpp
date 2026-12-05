@@ -1,10 +1,8 @@
-#include "WindowsAPI_SRV.h"
+#include <memory>
 #include <windows.h>
 #include <Psapi.h>
 #include <tlhelp32.h>
-#include <cwchar>
-#include <cwctype>
-#include <memory>
+#include "WindowsAPI_SRV.h"
 
 #define STRINGIFY(x) #x
 #define TO_STRING(x) STRINGIFY(x)

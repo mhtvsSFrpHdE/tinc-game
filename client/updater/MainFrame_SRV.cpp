@@ -2,10 +2,12 @@
 #include <boost/process.hpp>
 #include <boost/process/windows.hpp>
 #include <boost/filesystem/fstream.hpp>
-#include "MainFrame.h"
-#include "FileSystem_SRV.h"
 #include "resource/Resource_SRV_Program.h"
 #include "resource/Resource_SRV_Bat.h"
+#include "resource/Resource_SRV_wxWidgets.h"
+#include "resource/String_SRV.h"
+#include "MainFrame.h"
+#include "FileSystem_SRV.h"
 
 bool MainFrame::API_SRV_AskUserRetry(wxString& message)
 {

@@ -1,8 +1,7 @@
 #pragma once
 #include <memory>
-#include <wx/wx.h>
 #include <wx/fileconf.h>
-#include "../resource/ReturnValue.h"
+#include "resource/ReturnValue.h"
 
 enum class GetIniFilePathBy {
     Updater,

@@ -1,8 +1,8 @@
+#include <wx/cmdline.h>
+#include <resource/Resource_SRV_Program.h>
 #include "App.h"
 #include "MainFrame.h"
 #include "Settings_SRV.h"
-#include <wx/cmdline.h>
-#include <resource/Resource_SRV_Program.h>
 
 wxIMPLEMENT_APP(App);
 

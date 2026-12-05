@@ -1,9 +1,8 @@
 #include <chrono>
+#include <thread>
 #include <boost/process.hpp>
 #include <boost/process/windows.hpp>
 #include "OptimizeMtuFrame.h"
-#include <sstream>
-#include <thread>
 #include "resource/String_SRV.h"
 #include "resource/Resource_SRV_Bat.h"
 

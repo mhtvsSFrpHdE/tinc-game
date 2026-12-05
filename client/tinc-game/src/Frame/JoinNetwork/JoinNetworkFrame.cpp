@@ -1,10 +1,10 @@
 #include <functional>
+#include <thread>
 #include "JoinNetworkFrame.h"
 #include "resource/Layout_SRV.h"
 #include "resource/String_SRV.h"
 #include "resource/Resource_SRV.h"
 #include "resource/Resource_SRV_Networks.h"
-#include <thread>
 #include "../../Service/Settings_SRV.h"
 
 JoinNetworkFrame::JoinNetworkFrame(wxFrame* parentFrame, std::function<void()> onCloseCallback) : wxFrame(parentFrame, wxID_ANY, _("Join network"))

@@ -1,6 +1,6 @@
 #pragma once
-#include <wx/dir.h>
 #include <memory>
+#include <wx/dir.h>
 #include <wx/filename.h>
 
 namespace Resource_SRV

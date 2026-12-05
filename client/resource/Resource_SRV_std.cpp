@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "Resource_SRV_std.h"
 
 std::size_t std::hash<wxString>::operator()(const wxString& key) const

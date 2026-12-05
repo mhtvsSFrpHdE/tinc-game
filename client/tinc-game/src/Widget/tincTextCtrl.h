@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
-#include <wx/wx.h>
 #include <boost/circular_buffer.hpp>
+#include <wx/wx.h>
 
 /// <summary>
 /// wxTextCtrl with max lines limit

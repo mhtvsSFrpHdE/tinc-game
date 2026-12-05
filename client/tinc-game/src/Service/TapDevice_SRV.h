@@ -1,9 +1,8 @@
 #pragma once
-#include "wx/wx.h"
 #include <vector>
+#include "wx/wx.h"
 #include "WindowsAPI_SRV.h"
 #include "resource/ReturnValue.h"
-#include <string>
 
 namespace TapDevice_SRV
 {

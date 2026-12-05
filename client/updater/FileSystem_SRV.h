@@ -1,9 +1,6 @@
 #pragma once
-#include "wx/filename.h"
-#include "../resource/String_SRV.h"
-#include <sstream>
 #include <vector>
-#include "wx/log.h"
+#include "wx/filename.h"
 #include "resource/ReturnValue.h"
 
 /// <summary>

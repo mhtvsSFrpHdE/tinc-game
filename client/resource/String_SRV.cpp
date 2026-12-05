@@ -1,6 +1,5 @@
-#include "pch.h"
-#include "String_SRV.h"
 #include <boost/locale/encoding.hpp>
+#include "String_SRV.h"
 #include "windows.h"
 
 std::wstring String_SRV::ForceToStdWstring(std::string input)

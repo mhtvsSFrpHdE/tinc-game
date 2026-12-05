@@ -1,10 +1,11 @@
 #include <memory>
 #include <thread>
+#include <boost/filesystem/fstream.hpp>
+#include "resource/Resource_SRV_Program.h"
+#include "resource/Resource_SRV_wxWidgets.h"
 #include "MainFrame.h"
 #include "Settings_SRV.h"
-#include "../resource/Resource_SRV_Program.h"
 #include "FileSystem_SRV.h"
-#include <boost/filesystem/fstream.hpp>
 
 long GetInstalledVersion() {
     namespace ss = Settings_SRV;

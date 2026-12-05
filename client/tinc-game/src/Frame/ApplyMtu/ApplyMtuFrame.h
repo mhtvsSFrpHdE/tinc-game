@@ -1,11 +1,10 @@
 #pragma once
+#include <unordered_map>
+#include <string>
 #include <wx/wx.h>
 #include "resource/ReturnValue.h"
-#include <vector>
 #include "../OptimizeMtu/OptimizeMtuFrame.h"
-#include <unordered_map>
 #include "../../Service/WindowsAPI_SRV.h"
-#include <string>
 
 struct ApplyMtuResult {
     enum class Enum {

@@ -1,9 +1,9 @@
 #pragma once
+#include <functional>
+#include <unordered_map>
 #include <wx/wx.h>
 #include "resource/ReturnValue.h"
 #include "resource/Resource_SRV_std.h"
-#include <unordered_map>
-#include <functional>
 
 struct JoinNetworkResult {
     enum class Enum {

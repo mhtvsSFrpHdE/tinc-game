@@ -1,16 +1,16 @@
 #include <chrono>
 #include <thread>
+#include <sstream>
+#include <boost/json/src.hpp>
 #include <boost/process.hpp>
 #include <boost/process/windows.hpp>
+#include <cpr/cpr.h>
 #include "../JoinNetwork/JoinNetworkFrame.h"
 #include "resource/String_SRV.h"
 #include "resource/Resource_SRV_Bat.h"
 #include "resource/Resource_SRV_Networks.h"
 #include "resource/Resource_SRV_TincBin.h"
 #include "../../Service/Settings_SRV.h"
-#include <sstream>
-#include <cpr/cpr.h>
-#include <boost/json/src.hpp>
 
 void JoinTimeout(boost::process::child* c, int timeoutSec) {
     namespace bp = boost::process;

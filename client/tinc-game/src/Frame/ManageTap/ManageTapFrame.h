@@ -1,10 +1,10 @@
 #pragma once
-#include <wx/wx.h>
 #include <unordered_map>
-#include "resource/ReturnValue.h"
-#include "../../Service/WindowsAPI_SRV.h"
 #include <string>
 #include <functional>
+#include <wx/wx.h>
+#include "resource/ReturnValue.h"
+#include "../../Service/WindowsAPI_SRV.h"
 
 struct InstallTapResult {
     enum class Enum {

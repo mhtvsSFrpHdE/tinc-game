@@ -1,9 +1,9 @@
 #include <functional>
+#include <sstream>
 #include "EditNetworkFrame.h"
 #include "resource/String_SRV.h"
 #include "resource/Layout_SRV.h"
 #include "../../Service/Settings_SRV.h"
-#include <sstream>
 #include "../Help/HelpFrame.h"
 
 EditNetworkFrame::EditNetworkFrame(wxFrame* parentFrame, Networks_SRV::GetNetworksResult* network) : wxFrame(parentFrame, wxID_ANY, _("Edit:") + String_SRV::space + network->networkName)

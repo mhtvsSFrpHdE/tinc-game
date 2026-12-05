@@ -1,7 +1,13 @@
 #pragma once
+
 #include <wx/hashmap.h>
 
 /// <summary>
+/// Usage:
+///     #ifdef __MINGW32__
+///     #include "resource/Resource_SRV_std.h"
+///     #endif
+/// 
 /// Patch for standard library difference between compilers.
 ///
 /// MinGW 4.8.2 (libstdc++) only forward declares std::hash, there is no

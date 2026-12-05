@@ -1,6 +1,7 @@
 #pragma once
 
-#if defined(__GNUC__)
+#ifdef __MINGW32__
+
 namespace std
 {
     /// <summary>
@@ -15,5 +16,5 @@ namespace std
         }
     };
 }
-#endif
 
+#endif

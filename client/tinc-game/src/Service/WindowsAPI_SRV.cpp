@@ -1,21 +1,16 @@
-// winsock2.h first: iphlpapi.h need it, and it refuse to load after windows.h
-#include <winsock2.h>
-#include <iphlpapi.h>
-// Link with Iphlpapi.lib
-#pragma comment(lib, "IPHLPAPI.lib")
-
 #include <vector>
-#include "WindowsAPI_SRV.h"
 
+#include <winsock2.h>
+#include <windows.h>
+#include <iphlpapi.h>
+#include <guiddef.h>
 #include <setupapi.h>
-#include <initguid.h>
 #include <devguid.h>
 #include <cwctype>
-
-// Link with Setupapi.lib
+#pragma comment(lib, "IPHLPAPI.lib")
 #pragma comment(lib, "Setupapi.lib")
 
-#include "wx/wx.h"
+#include "WindowsAPI_SRV.h"
 
 #define MALLOC(x) HeapAlloc(GetProcessHeap(), 0, (x))
 #define FREE(x) HeapFree(GetProcessHeap(), 0, (x))
@@ -23,7 +18,7 @@
 // Device setup class "Net" of network adapter, documented in
 // https://learn.microsoft.com/en-us/windows-hardware/drivers/install/system-defined-device-setup-classes-available-to-vendors
 // It is not localized, the GUID is the same on Windows XP and Windows 11
-const GUID WindowsAPI_SRV::netDeviceClassGuid = GUID_DEVCLASS_NET;
+const GUID netDeviceClassGuid = GUID_DEVCLASS_NET;
 
 namespace
 {

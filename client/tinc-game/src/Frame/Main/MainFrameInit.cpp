@@ -2,6 +2,7 @@
 #include <thread>
 #include "MainFrame.h"
 #include "../../Service/Settings_SRV.h"
+#include "../../Service/TapDevice_SRV.h"
 #include "resource/Layout_SRV.h"
 #include "resource/Resource_SRV_wxWidgets.h"
 

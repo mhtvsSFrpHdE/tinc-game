@@ -1,12 +1,9 @@
 ﻿#include <wx/wx.h>
-#include "SettingsFrame.h"
-#include <wx/spinctrl.h>
-#include <wx/stdpaths.h>
 #include <wx/fileconf.h>
-#include <wx/config.h>
-#include "../../Service/Settings_SRV.h"
 #include "resource/Layout_SRV.h"
 #include "resource/String_SRV.h"
+#include "SettingsFrame.h"
+#include "../../Service/Settings_SRV.h"
 
 SettingsFrame::SettingsFrame(wxFrame* parentFrame) : wxFrame(parentFrame, wxID_ANY, _("Settings"))
 {

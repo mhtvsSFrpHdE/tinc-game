@@ -1,8 +1,7 @@
 #pragma once
-#include "resource/ReturnValue.h"
 #include <vector>
-#include "WindowsAPI_SRV.h"
 #include <string>
+#include "resource/ReturnValue.h"
 
 namespace Networks_SRV
 {

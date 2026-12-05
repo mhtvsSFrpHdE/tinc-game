@@ -1,6 +1,5 @@
 #pragma once
 #include "ReturnValue.h"
-#include "wx/wx.h"
 
 /// <summary>
 /// If something is reused many times, make it Resource_SRV to

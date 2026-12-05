@@ -1,16 +1,12 @@
 #pragma once
 #include <memory>
 #include <vector>
-#include <thread>
-#include <mutex>
-#include <condition_variable>
+#include <unordered_map>
 #include <boost/process.hpp>
 #include <wx/wx.h>
-#include <unordered_map>
-#include "../../Service/TapDevice_SRV.h"
 #include "../../Service/Networks_SRV.h"
+#include "../../Service/WindowsAPI_SRV.h"
 #include "../../Widget/tincTextCtrl.h"
-#include "boost/optional.hpp"
 #include "resource/ReturnValue.h"
 #include "resource/Lock_SRV.h"
 

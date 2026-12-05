@@ -1,13 +1,13 @@
 #include <memory>
+#include <sstream>
 #include <boost/process.hpp>
 #include <boost/process/windows.hpp>
+#include <boost/circular_buffer.hpp>
 #include "MainFrame.h"
 #include "resource/String_SRV.h"
 #include "resource/Resource_SRV_TincBin.h"
 #include "resource/Resource_SRV_Bat.h"
 #include "resource/Lock_SRV.h"
-#include <sstream>
-#include <boost/circular_buffer.hpp>
 #include "../../Service/Settings_SRV.h"
 
 void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
