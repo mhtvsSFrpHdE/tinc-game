@@ -20,8 +20,6 @@ struct ConnectToNetworkResult {
     };
     Enum messageEnum = Enum::Other;
     std::wstring messageString;
-    Networks_SRV::GetNetworksResult network;
-    WindowsAPI_SRV::GetAdaptersAddressesResult tap;
 };
 
 struct PerNetworkData {

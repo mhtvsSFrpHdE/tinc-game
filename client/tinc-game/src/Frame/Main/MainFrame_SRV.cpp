@@ -126,7 +126,6 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
             if (runServerAuthorizedCheck && serverAuthorized == false && line.find("auth") != std::wstring::npos) {
                 result.success = false;
                 result.returnBody.messageEnum = ConnectToNetworkResult::Enum::RefusedByTincServer;
-                result.returnBody.network.networkName = perNetworkData->network.networkName;
                 result.returnBody.messageString = sr::wstringFromAnsi(line);
                 perNetworkData->tincProcess->terminate();
                 break;
@@ -283,11 +282,11 @@ void MainFrame::API_UI_EndConnectToNetwork(ReturnValue<ConnectToNetworkResult> r
 {
     if (result.success == false) {
         std::wstringstream errorMessage;
-        errorMessage << _("Failed to connect to network:") << String_SRV::space << result.returnBody.network.networkName
+        errorMessage << _("Failed to connect to network:") << String_SRV::space << perNetworkData->network.networkName
             << std::endl << std::endl;
 
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TapUnavailable) {
-            errorMessage << _("Virtual network adapter ") << result.returnBody.tap.friendlyName << _(" Unavailable");
+            errorMessage << _("Virtual network adapter ") << perNetworkData->tap->friendlyName << _(" Unavailable");
         }
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::RefusedByTincServer) {
             errorMessage << _("Connect request refused by Tinc Game server")
