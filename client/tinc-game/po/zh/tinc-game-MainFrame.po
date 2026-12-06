@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:19+0800\n"
+"POT-Creation-Date: 2026-12-07 04:50+0800\n"
 "PO-Revision-Date: 2026-06-05 08:31+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,23 +18,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
 
-#: src/Frame/Main/MainFrame.cpp:106
+#: src/Frame/Main/MainFrame.cpp:103
 msgid "Available"
 msgstr "可用"
 
-#: src/Frame/Main/MainFrame.cpp:106
+#: src/Frame/Main/MainFrame.cpp:103
 msgid "Connected"
 msgstr "已连接"
 
-#: src/Frame/Main/MainFrame.cpp:199
+#: src/Frame/Main/MainFrame.cpp:192
 msgid "Failed to disconnect, tinc.exe may not exist"
 msgstr "断开连接失败，tinc.exe可能不存在"
 
-#: src/Frame/Main/MainFrame.cpp:177
+#: src/Frame/Main/MainFrame.cpp:174
 msgid "Selected virtual network adapter already connected to another network"
 msgstr "选择的虚拟网卡已被其他网络使用"
 
-#: src/Frame/Main/MainFrame.cpp:124
+#: src/Frame/Main/MainFrame.cpp:121
 msgid ""
 "You need a virtual network adapter to connect network\n"
 "Open Tools - Manage virtual network adapter to install one"

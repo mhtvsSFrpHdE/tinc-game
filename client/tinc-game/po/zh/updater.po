@@ -47,7 +47,7 @@ msgstr "重命名失败"
 msgid "Or you may trying to install old version on exist new version"
 msgstr "或是你可能正在尝试安装旧版本到新版本上"
 
-#: ../updater/MainFrame.cpp:10 ../updater/MainFrame_SRV.cpp:14
+#: ../updater/MainFrame.cpp:10 ../updater/MainFrame_SRV.cpp:16
 msgid "Tinc Game updater"
 msgstr "Tinc 虚拟局域网安装程序"
 
@@ -68,11 +68,11 @@ msgstr "你的程序文件似乎已损坏"
 msgid "then reboot, delete updater.exe and try uninstall then install again"
 msgstr "然后重启，删除updater.exe，尝试卸载，再运行安装程序"
 
-#: ../updater/MainFrame_SRV.cpp:15
+#: ../updater/MainFrame_SRV.cpp:17
 msgid "Cancel"
 msgstr "取消"
 
-#: ../updater/MainFrame_SRV.cpp:209
+#: ../updater/MainFrame_SRV.cpp:211
 msgid ""
 "Click OK to open user data directory\n"
 "You can delete tinc-game directory after you're done with your data"
@@ -80,18 +80,18 @@ msgstr ""
 "点击确定按钮打开用户数据文件夹\n"
 "当你处理完你的数据之后就可以删除tinc-game安装文件夹"
 
-#: ../updater/MainFrame_SRV.cpp:271
+#: ../updater/MainFrame_SRV.cpp:273
 msgid "Close them and click on Retry"
 msgstr "关闭这些然后点击重试"
 
-#: ../updater/MainFrame_SRV.cpp:272
+#: ../updater/MainFrame_SRV.cpp:274
 msgid "Or reboot and run installer again"
 msgstr "或重启然后再运行安装程序"
 
-#: ../updater/MainFrame_SRV.cpp:15
+#: ../updater/MainFrame_SRV.cpp:17
 msgid "Retry"
 msgstr "重试"
 
-#: ../updater/MainFrame_SRV.cpp:267
+#: ../updater/MainFrame_SRV.cpp:269
 msgid "The following program is still running"
 msgstr "以下程序仍在运行中"

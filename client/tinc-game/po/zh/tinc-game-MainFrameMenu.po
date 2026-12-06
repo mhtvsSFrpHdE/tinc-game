@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:19+0800\n"
+"POT-Creation-Date: 2026-12-07 04:50+0800\n"
 "PO-Revision-Date: 2026-06-05 08:36+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
 
-#: src/Frame/Main/MainFrameMenu.cpp:239
+#: src/Frame/Main/MainFrameMenu.cpp:233
 msgid "Close all windows before enter setting interface"
 msgstr "进入设置界面前请关闭所有窗口"
 
-#: src/Frame/Main/MainFrameMenu.cpp:184 src/Frame/Main/MainFrameMenu.cpp:191
+#: src/Frame/Main/MainFrameMenu.cpp:180 src/Frame/Main/MainFrameMenu.cpp:187
 msgid "Confirm delete network?"
 msgstr "确认删除网络？"
 
@@ -34,7 +34,7 @@ msgstr "进行修改前必须断开所有网络"
 msgid "Disconnect network before edit: "
 msgstr "修改前需要断开网络： "
 
-#: src/Frame/Main/MainFrameMenu.cpp:181
+#: src/Frame/Main/MainFrameMenu.cpp:177
 msgid "No way to help you recover any of your data"
 msgstr "没有办法帮助你恢复任何数据"
 
@@ -46,18 +46,18 @@ msgstr "未选择网络"
 msgid "Run Networks - Reload after you are done"
 msgstr "完成之后，运行 网络 - 重新加载"
 
-#: src/Frame/Main/MainFrameMenu.cpp:182
+#: src/Frame/Main/MainFrameMenu.cpp:178
 msgid "To join the network again, you may need another invite code"
 msgstr "要再次加入这个网络，你也许需要另一个邀请码"
 
-#: src/Frame/Main/MainFrameMenu.cpp:272
+#: src/Frame/Main/MainFrameMenu.cpp:266
 msgid "Troubleshoot"
 msgstr "排查故障"
 
-#: src/Frame/Main/MainFrameMenu.cpp:185 src/Frame/Main/MainFrameMenu.cpp:192
+#: src/Frame/Main/MainFrameMenu.cpp:181 src/Frame/Main/MainFrameMenu.cpp:188
 msgid "WARNING"
 msgstr "警告"
 
-#: src/Frame/Main/MainFrameMenu.cpp:179
+#: src/Frame/Main/MainFrameMenu.cpp:175
 msgid "Your network password (identity) only stored on your local computer"
 msgstr "你的网络密码（凭据）仅保存在你自己的电脑上"

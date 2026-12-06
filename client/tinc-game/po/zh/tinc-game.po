@@ -19,7 +19,7 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:50
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:86
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:85
 msgid "Apply"
 msgstr "应用"
 
@@ -34,7 +34,7 @@ msgstr "应用MTU成功"
 #: src/Frame/ApplyMtu/ApplyMtuFrame.cpp:52
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:87
 #: src/Frame/JoinNetwork/JoinNetworkFrame.cpp:297
-#: src/Frame/Settings/SettingsFrame.cpp:60
+#: src/Frame/Settings/SettingsFrame.cpp:57
 msgid "Cancel"
 msgstr "取消"
 
@@ -151,7 +151,7 @@ msgstr "特殊的游戏像Garry's Mod是例外，他们能从服务器下载数�
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:85
 #: src/Frame/RenameNetwork/RenameNetworkFrame.cpp:27
-#: src/Frame/Settings/SettingsFrame.cpp:58
+#: src/Frame/Settings/SettingsFrame.cpp:55
 msgid "Confirm"
 msgstr "确定"
 
@@ -180,7 +180,7 @@ msgstr "游戏模式已激活"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:26
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:170
-#: src/Frame/Settings/SettingsFrame.cpp:46
+#: src/Frame/Settings/SettingsFrame.cpp:43
 msgid "Game mode"
 msgstr "游戏模式"
 
@@ -190,7 +190,7 @@ msgstr "游戏通常每小时消耗少于100MB流量"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:24
 #: src/Frame/ManageTap/ManageTapFrame.cpp:27
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:72
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:71
 msgid "Help"
 msgstr "帮助"
 
@@ -298,7 +298,7 @@ msgid "Tinc Game won't check address valid or not for you"
 msgstr "Tinc 虚拟局域网不会替你检查地址是否有效"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:226
-#: src/Frame/Main/MainFrameMenu.cpp:185 src/Frame/Main/MainFrameMenu.cpp:192
+#: src/Frame/Main/MainFrameMenu.cpp:181 src/Frame/Main/MainFrameMenu.cpp:188
 msgid "WARNING"
 msgstr "警告"
 
@@ -413,7 +413,7 @@ msgstr "未知的api版本： "
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: src/Frame/JoinNetwork/JoinNetworkFrame_SRV.cpp:267
+#: src/Frame/JoinNetwork/JoinNetworkFrame_SRV.cpp:265
 msgid "Failed to parse response json"
 msgstr "解析json响应结果失败"
 
@@ -429,23 +429,23 @@ msgstr "简体中文"
 msgid "English (United States)"
 msgstr ""
 
-#: src/Frame/Main/MainFrame.cpp:106
+#: src/Frame/Main/MainFrame.cpp:103
 msgid "Available"
 msgstr "可用"
 
-#: src/Frame/Main/MainFrame.cpp:106
+#: src/Frame/Main/MainFrame.cpp:103
 msgid "Connected"
 msgstr "已连接"
 
-#: src/Frame/Main/MainFrame.cpp:199
+#: src/Frame/Main/MainFrame.cpp:192
 msgid "Failed to disconnect, tinc.exe may not exist"
 msgstr "断开连接失败，tinc.exe可能不存在"
 
-#: src/Frame/Main/MainFrame.cpp:177
+#: src/Frame/Main/MainFrame.cpp:174
 msgid "Selected virtual network adapter already connected to another network"
 msgstr "选择的虚拟网卡已被其他网络使用"
 
-#: src/Frame/Main/MainFrame.cpp:124
+#: src/Frame/Main/MainFrame.cpp:121
 msgid ""
 "You need a virtual network adapter to connect network\n"
 "Open Tools - Manage virtual network adapter to install one"
@@ -453,35 +453,39 @@ msgstr ""
 "连接到网络前需要安装虚拟网卡\n"
 "到工具 - 管理虚拟网卡处安装虚拟网卡"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:262
+#: src/Frame/Main/MainFrame_SRV.cpp:290
 msgid " Unavailable"
 msgstr " 不可用"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:214
+#: src/Frame/Main/MainFrame_SRV.cpp:241
 msgid " was set to auto connect on start"
 msgstr " 已设置为启动时自动连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:265
-msgid "Connect request refused by tinc:"
-msgstr "连接请求被tinc拒绝："
+#: src/Frame/Main/MainFrame_SRV.cpp:293
+msgid "Connect request refused by Tinc Game server"
+msgstr "连接请求被Tinc虚拟局域网服务器拒绝"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:259
-msgid "Failed to connect to network "
-msgstr "断开连接失败 "
+#: src/Frame/Main/MainFrame_SRV.cpp:286
+msgid "Failed to connect to network:"
+msgstr "连接失败，网络名："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:269
+#: src/Frame/Main/MainFrame_SRV.cpp:299
 msgid "Installation corroupted, tinc.exe or tincd.exe may not exist"
 msgstr "软件文件损坏，tinc.exe或tincd.exe可能不存在"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:214
+#: src/Frame/Main/MainFrame_SRV.cpp:241
 msgid "Network "
 msgstr "网络 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:235
+#: src/Frame/Main/MainFrame_SRV.cpp:262
 msgid "Not all auto connect network submitted"
 msgstr "不是所有设为自动连接的网络都连接成功"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:276
+#: src/Frame/Main/MainFrame_SRV.cpp:295
+msgid "Or if account has expired, try join network again"
+msgstr "或如果帐号已过期，尝试重新加入网络"
+
+#: src/Frame/Main/MainFrame_SRV.cpp:306
 msgid ""
 "Selected virtual network adapter not exist, may be rename or uninstalled\n"
 "Run Networks - Reload to update virtual network adapter list"
@@ -489,109 +493,113 @@ msgstr ""
 "连接到网络前需要安装虚拟网卡\n"
 "到工具 - 管理虚拟网卡处安装虚拟网卡"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:235
+#: src/Frame/Main/MainFrame_SRV.cpp:262
 msgid ""
 "The following network successfully submitted to auto connect, you may want "
 "to disconnect them before edit settings"
 msgstr "以下网络已经提交到自动连接，你也许想在修改之前断开这些网络的连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:272
+#: src/Frame/Main/MainFrame_SRV.cpp:302
 msgid "Unknown error:"
 msgstr "未知错误："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:262
+#: src/Frame/Main/MainFrame_SRV.cpp:290
 msgid "Virtual network adapter "
 msgstr "虚拟网卡 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:215
+#: src/Frame/Main/MainFrame_SRV.cpp:294
+msgid "Your network maybe unstable"
+msgstr "网络可能不稳定"
+
+#: src/Frame/Main/MainFrame_SRV.cpp:242
 msgid "but there is no available virtual network adapter"
 msgstr "但没有可用的虚拟网卡"
 
-#: src/Frame/Main/MainFrameInit.cpp:182 src/Frame/Main/MainFrameInit.cpp:201
+#: src/Frame/Main/MainFrameInit.cpp:183 src/Frame/Main/MainFrameInit.cpp:202
 msgid "&Advanced"
 msgstr "&高级"
 
-#: src/Frame/Main/MainFrameInit.cpp:180
+#: src/Frame/Main/MainFrameInit.cpp:181
 msgid "&Delete"
 msgstr "&删除"
 
-#: src/Frame/Main/MainFrameInit.cpp:166
+#: src/Frame/Main/MainFrameInit.cpp:167
 msgid "&Edit"
 msgstr "&修改"
 
-#: src/Frame/Main/MainFrameInit.cpp:172
+#: src/Frame/Main/MainFrameInit.cpp:173
 msgid "&Import and Export"
 msgstr "&导入和导出"
 
-#: src/Frame/Main/MainFrameInit.cpp:170
+#: src/Frame/Main/MainFrameInit.cpp:171
 msgid "&Join network"
 msgstr "&加入网络"
 
-#: src/Frame/Main/MainFrameInit.cpp:189
+#: src/Frame/Main/MainFrameInit.cpp:190
 msgid "&Manage virtual network adapter"
 msgstr "&管理虚拟网卡"
 
-#: src/Frame/Main/MainFrameInit.cpp:184
+#: src/Frame/Main/MainFrameInit.cpp:185
 msgid "&Networks"
 msgstr "&网络"
 
-#: src/Frame/Main/MainFrameInit.cpp:197
+#: src/Frame/Main/MainFrameInit.cpp:198
 msgid "&Optimize MTU"
 msgstr "&优化MTU"
 
-#: src/Frame/Main/MainFrameInit.cpp:174
+#: src/Frame/Main/MainFrameInit.cpp:175
 msgid "&Reload"
 msgstr "&重新加载"
 
-#: src/Frame/Main/MainFrameInit.cpp:168
+#: src/Frame/Main/MainFrameInit.cpp:169
 msgid "&Rename"
 msgstr "&重命名"
 
-#: src/Frame/Main/MainFrameInit.cpp:191
+#: src/Frame/Main/MainFrameInit.cpp:192
 msgid "&Settings"
 msgstr "&设置"
 
-#: src/Frame/Main/MainFrameInit.cpp:203
+#: src/Frame/Main/MainFrameInit.cpp:204
 msgid "&Tools"
 msgstr "&工具"
 
-#: src/Frame/Main/MainFrameInit.cpp:199
+#: src/Frame/Main/MainFrameInit.cpp:200
 msgid "&Troubleshoot"
 msgstr "&排查故障"
 
-#: src/Frame/Main/MainFrameInit.cpp:211
+#: src/Frame/Main/MainFrameInit.cpp:212
 msgid "Assigned IP"
 msgstr "分配的IP"
 
-#: src/Frame/Main/MainFrameInit.cpp:20 src/Frame/Main/MainFrameInit.cpp:84
+#: src/Frame/Main/MainFrameInit.cpp:21 src/Frame/Main/MainFrameInit.cpp:85
 msgid "Connect"
 msgstr "连接"
 
-#: src/Frame/Main/MainFrameInit.cpp:216
+#: src/Frame/Main/MainFrameInit.cpp:217
 msgid "Connect with"
 msgstr "虚拟网卡"
 
-#: src/Frame/Main/MainFrameInit.cpp:53 src/Frame/Main/MainFrameInit.cpp:99
+#: src/Frame/Main/MainFrameInit.cpp:54 src/Frame/Main/MainFrameInit.cpp:100
 msgid "Copy Refresh"
 msgstr "复制 刷新"
 
-#: src/Frame/Main/MainFrameInit.cpp:27 src/Frame/Main/MainFrameInit.cpp:87
+#: src/Frame/Main/MainFrameInit.cpp:28 src/Frame/Main/MainFrameInit.cpp:88
 msgid "Disconnect"
 msgstr "断开"
 
-#: src/Frame/Main/MainFrameInit.cpp:220
+#: src/Frame/Main/MainFrameInit.cpp:221
 msgid "Network name"
 msgstr "网络名"
 
-#: src/Frame/Main/MainFrameInit.cpp:8
+#: src/Frame/Main/MainFrameInit.cpp:9
 msgid "Tinc Game"
 msgstr "Tinc 虚拟局域网"
 
-#: src/Frame/Main/MainFrameMenu.cpp:239
+#: src/Frame/Main/MainFrameMenu.cpp:233
 msgid "Close all windows before enter setting interface"
 msgstr "进入设置界面前请关闭所有窗口"
 
-#: src/Frame/Main/MainFrameMenu.cpp:184 src/Frame/Main/MainFrameMenu.cpp:191
+#: src/Frame/Main/MainFrameMenu.cpp:180 src/Frame/Main/MainFrameMenu.cpp:187
 msgid "Confirm delete network?"
 msgstr "确认删除网络？"
 
@@ -603,7 +611,7 @@ msgstr "进行修改前必须断开所有网络"
 msgid "Disconnect network before edit: "
 msgstr "修改前需要断开网络： "
 
-#: src/Frame/Main/MainFrameMenu.cpp:181
+#: src/Frame/Main/MainFrameMenu.cpp:177
 msgid "No way to help you recover any of your data"
 msgstr "没有办法帮助你恢复任何数据"
 
@@ -615,15 +623,15 @@ msgstr "未选择网络"
 msgid "Run Networks - Reload after you are done"
 msgstr "完成之后，运行 网络 - 重新加载"
 
-#: src/Frame/Main/MainFrameMenu.cpp:182
+#: src/Frame/Main/MainFrameMenu.cpp:178
 msgid "To join the network again, you may need another invite code"
 msgstr "要再次加入这个网络，你也许需要另一个邀请码"
 
-#: src/Frame/Main/MainFrameMenu.cpp:272
+#: src/Frame/Main/MainFrameMenu.cpp:266
 msgid "Troubleshoot"
 msgstr "排查故障"
 
-#: src/Frame/Main/MainFrameMenu.cpp:179
+#: src/Frame/Main/MainFrameMenu.cpp:175
 msgid "Your network password (identity) only stored on your local computer"
 msgstr "你的网络密码（凭据）仅保存在你自己的电脑上"
 
@@ -689,7 +697,7 @@ msgid "Can't confirm what happened, the raw error message is"
 msgstr "不能确认发生了什么，原始错误信息是"
 
 #: src/Frame/ManageTap/ManageTapFrame.cpp:50
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:94
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:93
 msgid "Close"
 msgstr "关闭"
 
@@ -838,11 +846,11 @@ msgstr "文件未找到"
 msgid "or you need to run as admin if launched with debugger"
 msgstr "或当使用调试器时你需要以管理员权限运行"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:180
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:179
 msgid "About MTU"
 msgstr "关于MTU"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:175
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:174
 msgid ""
 "All modern network program will determe TCP and UDP MTU size for themselfs "
 "even if there is \"Path MTU Blackhole\", so it's ok to have default MTU "
@@ -851,11 +859,11 @@ msgstr ""
 "即使网络中存在“路径MTU黑洞（Path MTU Blackhole）”所有现代网络程序也能自动为"
 "TCP和UDP协议探测MTU尺寸，在网卡上使用默认MTU值1500不会有什么问题"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:71
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:70
 msgid "IPv4 address, or domain name that resolves to IPv4 only"
 msgstr "IPv4地址，或仅解析到IPv4地址的域名"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:177
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:176
 msgid ""
 "In theory, path mtu discovey is not an optional feature of IPv6 protocol "
 "compare to IPv4 DF flag, either applications and internet service provider "
@@ -873,11 +881,11 @@ msgstr ""
 "问题在于当路径MTU发现无法执行，可能导致部分IPv6应用直接使用1280作为MTU值"
 "（RFC 2460），导致网络性能下降"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:51
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:50
 msgid "MTU measure fail"
 msgstr "MTU测量失败"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:173
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:172
 msgid ""
 "On Windows, your IPv4 MTU value is measured by using IPv4 DF flag, IPv6 MTU "
 "is minus 20 from this value. There is no easy way to measure IPv6 MTU "
@@ -886,11 +894,11 @@ msgstr ""
 "在Windows系统上，IPv4的MTU值通过IPv4 DF标记（DF flag）检测，IPv6的MTU值在此基"
 "础上减去20。在Windows系统上没有简单的方法来直接检测IPv6的MTU值"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:15
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:14
 msgid "Optimize MTU"
 msgstr "优化MTU"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:171
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:170
 msgid ""
 "Optimize MTU function only meaningful if there is \"Path MTU Blackhole\" or "
 "tinc can't perform IPv4 Path MTU Discovery automatically on your system"
@@ -898,11 +906,11 @@ msgstr ""
 "优化MTU功能仅在存在“路径MTU黑洞（Path MTU Blackhole）”时，或是tinc无法在你的"
 "系统上自动执行IPv4 路径MTU发现（Path MTU Discovery）时有意义"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:84
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:83
 msgid "Start"
 msgstr "开始"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.h:35
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.h:33
 msgid "Waiting for value..."
 msgstr "等待中…"
 
@@ -918,18 +926,18 @@ msgstr "重命名为："
 msgid "Rename:"
 msgstr "重命名："
 
-#: src/Frame/Settings/SettingsFrame.cpp:108
+#: src/Frame/Settings/SettingsFrame.cpp:105
 msgid "Game mode must be a valid .exe file"
 msgstr "游戏模式值必须是有效的“.exe”文件名"
 
-#: src/Frame/Settings/SettingsFrame.cpp:24
+#: src/Frame/Settings/SettingsFrame.cpp:21
 msgid "Language"
 msgstr "语言"
 
-#: src/Frame/Settings/SettingsFrame.cpp:11
+#: src/Frame/Settings/SettingsFrame.cpp:8
 msgid "Settings"
 msgstr "设置"
 
-#: src/Frame/Settings/SettingsFrame.cpp:109
+#: src/Frame/Settings/SettingsFrame.cpp:106
 msgid "You may select one from the list"
 msgstr "你也许可以从列表中选择一个"

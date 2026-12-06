@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:40+0800\n"
+"POT-Creation-Date: 2026-12-06 04:34+0800\n"
 "PO-Revision-Date: 2026-12-03 22:58+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:180
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:179
 msgid "About MTU"
 msgstr "关于MTU"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:175
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:174
 msgid ""
 "All modern network program will determe TCP and UDP MTU size for themselfs "
 "even if there is \"Path MTU Blackhole\", so it's ok to have default MTU "
@@ -31,23 +31,23 @@ msgstr ""
 "即使网络中存在“路径MTU黑洞（Path MTU Blackhole）”所有现代网络程序也能自动为"
 "TCP和UDP协议探测MTU尺寸，在网卡上使用默认MTU值1500不会有什么问题"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:86
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:85
 msgid "Apply"
 msgstr "应用"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:94
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:93
 msgid "Close"
 msgstr "关闭"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:72
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:71
 msgid "Help"
 msgstr "帮助"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:71
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:70
 msgid "IPv4 address, or domain name that resolves to IPv4 only"
 msgstr "IPv4地址，或仅解析到IPv4地址的域名"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:177
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:176
 msgid ""
 "In theory, path mtu discovey is not an optional feature of IPv6 protocol "
 "compare to IPv4 DF flag, either applications and internet service provider "
@@ -65,11 +65,11 @@ msgstr ""
 "问题在于当路径MTU发现无法执行，可能导致部分IPv6应用直接使用1280作为MTU值"
 "（RFC 2460），导致网络性能下降"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:51
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:50
 msgid "MTU measure fail"
 msgstr "MTU测量失败"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:173
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:172
 msgid ""
 "On Windows, your IPv4 MTU value is measured by using IPv4 DF flag, IPv6 MTU "
 "is minus 20 from this value. There is no easy way to measure IPv6 MTU "
@@ -78,11 +78,11 @@ msgstr ""
 "在Windows系统上，IPv4的MTU值通过IPv4 DF标记（DF flag）检测，IPv6的MTU值在此基"
 "础上减去20。在Windows系统上没有简单的方法来直接检测IPv6的MTU值"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:15
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:14
 msgid "Optimize MTU"
 msgstr "优化MTU"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:171
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:170
 msgid ""
 "Optimize MTU function only meaningful if there is \"Path MTU Blackhole\" or "
 "tinc can't perform IPv4 Path MTU Discovery automatically on your system"
@@ -90,10 +90,10 @@ msgstr ""
 "优化MTU功能仅在存在“路径MTU黑洞（Path MTU Blackhole）”时，或是tinc无法在你的"
 "系统上自动执行IPv4 路径MTU发现（Path MTU Discovery）时有意义"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:84
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.cpp:83
 msgid "Start"
 msgstr "开始"
 
-#: src/Frame/OptimizeMtu/OptimizeMtuFrame.h:35
+#: src/Frame/OptimizeMtu/OptimizeMtuFrame.h:33
 msgid "Waiting for value..."
 msgstr "等待中…"
