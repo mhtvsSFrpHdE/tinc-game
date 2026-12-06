@@ -167,7 +167,7 @@ ReturnValue<std::wstring> MainFrame::API_SRV_DisconnectNetwork(PerNetworkData* p
         << ss::space << L"stop";
     auto command = commandStringStream.str();
 
-    std::wostringstream lines;
+    std::ostringstream lines;
     try {
         bp::ipstream is;
         std::string line;
@@ -177,7 +177,7 @@ ReturnValue<std::wstring> MainFrame::API_SRV_DisconnectNetwork(PerNetworkData* p
         }
         c.wait();
 
-        auto collectOutput = lines.str();
+        auto collectOutput = ss::wstringFromAnsi(lines.str());
         result.returnBody = collectOutput;
         CallAfter(&MainFrame::API_UI_ReportStatus, collectOutput, perNetworkData->liveLog.get());
     }

@@ -19,7 +19,7 @@ ReturnValue<ApplyMtuResult> ApplyMtuFrame::API_SRV_ApplyMtu(long mtu_IPv4, long 
         bp::child c(bp::shell(), bp::args({ rsb::cmdRumCommand, rsb::netsh437, rsb::netshArgV4, adapterName, std::to_wstring(mtu_IPv4) }), bp::std_out > is, bp::windows::hide);
 
         std::string line;
-        std::wostringstream lines;
+        std::ostringstream lines;
         while (std::getline(is, line)) {
             lines << line;
 
@@ -39,7 +39,7 @@ ReturnValue<ApplyMtuResult> ApplyMtuFrame::API_SRV_ApplyMtu(long mtu_IPv4, long 
 
         if (result.success == false) {
             result.returnBody.messageEnum = ApplyMtuResult::Enum::Other;
-            result.returnBody.messageString = lines.str();
+            result.returnBody.messageString = sr::wstringFromAnsi(lines.str());
             return result;
         }
     }
@@ -49,7 +49,7 @@ ReturnValue<ApplyMtuResult> ApplyMtuFrame::API_SRV_ApplyMtu(long mtu_IPv4, long 
         bp::child c(bp::shell(), bp::args({ rsb::cmdRumCommand, rsb::netsh437, rsb::netshArgV6, adapterName, std::to_wstring(mtu_IPv6) }), bp::std_out > is, bp::windows::hide);
 
         std::string line;
-        std::wostringstream lines;
+        std::ostringstream lines;
         while (std::getline(is, line)) {
             lines << line;
 
@@ -62,7 +62,7 @@ ReturnValue<ApplyMtuResult> ApplyMtuFrame::API_SRV_ApplyMtu(long mtu_IPv4, long 
 
         if (result.success == false) {
             result.returnBody.messageEnum = ApplyMtuResult::Enum::Failed_IPv6;
-            result.returnBody.messageString = lines.str();
+            result.returnBody.messageString = sr::wstringFromAnsi(lines.str());
             return result;
         }
     }

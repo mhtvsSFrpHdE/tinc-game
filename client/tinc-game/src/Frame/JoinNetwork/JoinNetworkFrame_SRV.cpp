@@ -47,7 +47,7 @@ ReturnValue<JoinNetworkResult> JoinByInviteCode(std::wstring& tincBin, std::wstr
 
     auto result = ReturnValue<JoinNetworkResult>();
 
-    std::wostringstream lines;
+    std::ostringstream lines;
     bool connected = false;
     try {
         bp::ipstream is;
@@ -57,8 +57,7 @@ ReturnValue<JoinNetworkResult> JoinByInviteCode(std::wstring& tincBin, std::wstr
 
         std::string line;
         while (std::getline(is, line)) {
-            auto wline = sr::ForceToStdWstring(line);
-            lines << wline;
+            lines << line;
 
             // Invalid invitation URL.
             if (line.find(std::string("Invalid i")) != std::wstring::npos) {
@@ -102,7 +101,7 @@ ReturnValue<JoinNetworkResult> JoinByInviteCode(std::wstring& tincBin, std::wstr
     }
 
     if (result.success == false) {
-        result.returnBody.messageString = lines.str();
+        result.returnBody.messageString = sr::wstringFromAnsi(lines.str());
 
         if (connected) {
             result.returnBody.messageEnum = JoinNetworkResult::Enum::AuthenticateFailed;
@@ -131,14 +130,13 @@ ReturnValue<JoinNetworkResult> SetSwitchMode(std::wstring& tincBin, std::wstring
 
     auto result = ReturnValue<JoinNetworkResult>();
 
-    std::wostringstream lines;
+    std::ostringstream lines;
     bp::ipstream is;
     bp::child c(bp::shell(), bp::args({ rsb::cmdRumCommand, tincBin, std::wstring(L"--config=") + saveAs, L"set", L"Mode", L"switch" }), bp::std_err > is, bp::windows::hide);
 
     std::string line;
     while (std::getline(is, line)) {
-        auto wline = sr::ForceToStdWstring(line);
-        lines << wline;
+        lines << line;
 
         // On success program prints nothing
 
@@ -146,7 +144,7 @@ ReturnValue<JoinNetworkResult> SetSwitchMode(std::wstring& tincBin, std::wstring
     }
     c.wait();
 
-    result.returnBody.messageString = lines.str();
+    result.returnBody.messageString = sr::wstringFromAnsi(lines.str());
     if (result.returnBody.messageString.length() == 0) {
         result.success = true;
     }

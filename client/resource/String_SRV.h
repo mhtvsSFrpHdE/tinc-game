@@ -7,20 +7,32 @@
 namespace String_SRV
 {
     /// <summary>
-    /// Convert std::string in local ANSI format to std::wstring
+    /// Deprecated, use wstringFromAnsi
+    /// Original implementation listed below
+    /// 
+    /// Cast std::string in local ANSI format to std::wstring
     /// Characters not encoded in local ANSI will lose
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    std::wstring ForceToStdWstring(std::string input);
+    std::wstring ForceToStdWstring(std::string input) = delete;
+#ifdef MISTAKE_STDSTR_CAST_BETWEEN_ANSI_UNICODE
+    std::wstring ForceToStdWstring();
+#endif
 
     /// <summary>
-    /// Convert std::wstring to local ANSI format std::string
+    /// Deprecated
+    /// Original implementation listed below
+    /// 
+    /// Cast std::wstring to local ANSI format std::string
     /// Characters not encoded in local ANSI will lose
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    std::string ForceToStdString(std::wstring input);
+    std::string ForceToStdString(std::wstring input) = delete;
+#ifdef MISTAKE_STDSTR_CAST_BETWEEN_ANSI_UNICODE
+    std::string ForceToStdString();
+#endif
 
     /// <summary>
     /// Convert between UTF-8 std::string and UTF-16 std::wstring

@@ -2,15 +2,21 @@
 #include "String_SRV.h"
 #include "windows.h"
 
-std::wstring String_SRV::ForceToStdWstring(std::string input)
+#ifdef MISTAKE_STDSTR_CAST_BETWEEN_ANSI_UNICODE
+
+std::wstring String_SRV::ForceToStdWstring()
 {
+    std::string input;
     return std::wstring(input.begin(), input.end());
 }
 
-std::string String_SRV::ForceToStdString(std::wstring input)
+std::string String_SRV::ForceToStdString()
 {
+    std::wstring input;
     return std::string(input.begin(), input.end());
 }
+
+#endif
 
 std::wstring String_SRV::wstringFromUtf8(const std::string& utf8String)
 {

@@ -90,7 +90,7 @@ ReturnValue<InstallTapResult> ManageTapFrame::API_SRV_InstallTap()
         }
         if (deviceNodeCreated == false && installerFailed) {
             result.returnBody.messageEnum = InstallTapResult::Enum::InstallerFailed;
-            result.returnBody.messageString = ss::ForceToStdWstring(stdoutSstream.str());
+            result.returnBody.messageString = ss::wstringFromAnsi(stdoutSstream.str());
             return result;
         }
     }
@@ -101,7 +101,7 @@ ReturnValue<InstallTapResult> ManageTapFrame::API_SRV_InstallTap()
     }
 
     result.returnBody.messageEnum = InstallTapResult::Enum::Other;
-    result.returnBody.messageString = ss::ForceToStdWstring(stdoutSstream.str());
+    result.returnBody.messageString = ss::wstringFromAnsi(stdoutSstream.str());
     return result;
 }
 
@@ -166,7 +166,7 @@ ReturnValue<UninstallTapResult> ManageTapFrame::API_SRV_UninstallTap(WindowsAPI_
 
         if (uninstallFailed) {
             result.returnBody.messageEnum = UninstallTapResult::Enum::UninstallerFailed;
-            result.returnBody.messageString = ss::ForceToStdWstring(stdoutSstream.str());
+            result.returnBody.messageString = ss::wstringFromAnsi(stdoutSstream.str());
             return result;
         }
         if (noDeviceRemoved) {
@@ -181,6 +181,6 @@ ReturnValue<UninstallTapResult> ManageTapFrame::API_SRV_UninstallTap(WindowsAPI_
     }
 
     result.returnBody.messageEnum = UninstallTapResult::Enum::Other;
-    result.returnBody.messageString = ss::ForceToStdWstring(stdoutSstream.str());
+    result.returnBody.messageString = ss::wstringFromAnsi(stdoutSstream.str());
     return result;
 }
