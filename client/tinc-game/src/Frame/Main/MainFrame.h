@@ -13,7 +13,7 @@
 struct ConnectToNetworkResult {
     enum class Enum {
         TapUnavailable,
-        RefusedByTinc,
+        RefusedByTincServer,
         TincNotExist,
         TapNotFound,
         Other

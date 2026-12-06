@@ -102,6 +102,11 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
         CallAfter(&MainFrame::API_UI_SetDisconnectStatus, true, perNetworkData);
 
         std::string line;
+        bool runServerAuthorizedCheck = false;
+        bool serverAuthorized = true;
+        if (verbose) {
+            serverAuthorized = false;
+        }
         while (std::getline(is, line)) {
             auto wline = sr::wstringFromAnsi(line);
             cb.push_back(wline);
@@ -110,12 +115,29 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
             // {3D6DCCE4-F183-4859-9B35-129361209E5F} (Ethernet 2) is not a usable Windows tap device: (31) A device attached to the system is not functioning.
 
             // Ready
-            if (wline == "Ready\r") {
+            if (line == "Ready\r") {
                 result.success = true;
             }
-
+            // Connected to server (...)
+            if (serverAuthorized == false && line.find("Connected to server (") != std::wstring::npos) {
+                runServerAuthorizedCheck = true;
+            }
+            // Timeout from server ... during authentication
+            if (runServerAuthorizedCheck && serverAuthorized == false && line.find("auth") != std::wstring::npos) {
+                result.success = false;
+                result.returnBody.messageEnum = ConnectToNetworkResult::Enum::RefusedByTincServer;
+                result.returnBody.messageString = _("Network name:") + sr::space + perNetworkData->network.networkName
+                    + sr::newLine + sr::wstringFromAnsi(line);
+                perNetworkData->tincProcess->terminate();
+                break;
+            }
+            // Connection with server (...) activated
+            if (runServerAuthorizedCheck && serverAuthorized == false && line.find(" server (") != std::wstring::npos && line.find(") a") != std::wstring::npos) {
+                serverAuthorized = true;
+                runServerAuthorizedCheck = false;
+            }
             // No Windows tap device found!
-            if (wline.find(L"No Windows tap") != std::wstring::npos) {
+            if (line.find("No Windows tap") != std::wstring::npos) {
                 result.returnBody.messageEnum = ConnectToNetworkResult::Enum::TapNotFound;
             }
         }
@@ -133,6 +155,10 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
 
     if (result.success == false) {
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TapNotFound) {
+            CallAfter(&MainFrame::API_UI_EndConnectToNetwork, result, perNetworkData);
+            return;
+        }
+        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::RefusedByTincServer) {
             CallAfter(&MainFrame::API_UI_EndConnectToNetwork, result, perNetworkData);
             return;
         }
@@ -261,9 +287,11 @@ void MainFrame::API_UI_EndConnectToNetwork(ReturnValue<ConnectToNetworkResult> r
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TapUnavailable) {
             errorMessage << _("Virtual network adapter ") << result.returnBody.tap.friendlyName << _(" Unavailable");
         }
-        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::RefusedByTinc) {
-            errorMessage << _("Connect request refused by tinc:") << std::endl
-                << result.returnBody.messageString;
+        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::RefusedByTincServer) {
+            errorMessage << _("Connect request refused by Tinc Game server")
+                << std::endl << _("Your network maybe unstable")
+                << std::endl << _("Or if account has expired, try join network again")
+                << std::endl << std::endl << result.returnBody.messageString;
         }
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TincNotExist) {
             errorMessage << _("Installation corroupted, tinc.exe or tincd.exe may not exist") << std::endl;
