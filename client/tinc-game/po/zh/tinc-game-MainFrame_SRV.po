@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 04:50+0800\n"
+"POT-Creation-Date: 2026-12-07 07:41+0800\n"
 "PO-Revision-Date: 2026-12-07 05:26+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,39 +18,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:290
+#: src/Frame/Main/MainFrame_SRV.cpp:289
 msgid " Unavailable"
 msgstr " 不可用"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:241
+#: src/Frame/Main/MainFrame_SRV.cpp:240
 msgid " was set to auto connect on start"
 msgstr " 已设置为启动时自动连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:293
+#: src/Frame/Main/MainFrame_SRV.cpp:292
 msgid "Connect request refused by Tinc Game server"
 msgstr "连接请求被Tinc虚拟局域网服务器拒绝"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:286
+#: src/Frame/Main/MainFrame_SRV.cpp:285
 msgid "Failed to connect to network:"
 msgstr "连接失败，网络名："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:299
+#: src/Frame/Main/MainFrame_SRV.cpp:298
 msgid "Installation corroupted, tinc.exe or tincd.exe may not exist"
 msgstr "软件文件损坏，tinc.exe或tincd.exe可能不存在"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:241
+#: src/Frame/Main/MainFrame_SRV.cpp:240
 msgid "Network "
 msgstr "网络 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:262
+#: src/Frame/Main/MainFrame_SRV.cpp:261
 msgid "Not all auto connect network submitted"
 msgstr "不是所有设为自动连接的网络都连接成功"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:295
+#: src/Frame/Main/MainFrame_SRV.cpp:294
 msgid "Or if account has expired, try join network again"
 msgstr "或如果帐号已过期，尝试重新加入网络"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:306
+#: src/Frame/Main/MainFrame_SRV.cpp:305
 msgid ""
 "Selected virtual network adapter not exist, may be rename or uninstalled\n"
 "Run Networks - Reload to update virtual network adapter list"
@@ -58,24 +58,24 @@ msgstr ""
 "连接到网络前需要安装虚拟网卡\n"
 "到工具 - 管理虚拟网卡处安装虚拟网卡"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:262
+#: src/Frame/Main/MainFrame_SRV.cpp:261
 msgid ""
 "The following network successfully submitted to auto connect, you may want "
 "to disconnect them before edit settings"
 msgstr "以下网络已经提交到自动连接，你也许想在修改之前断开这些网络的连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:302
+#: src/Frame/Main/MainFrame_SRV.cpp:301
 msgid "Unknown error:"
 msgstr "未知错误："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:290
+#: src/Frame/Main/MainFrame_SRV.cpp:289
 msgid "Virtual network adapter "
 msgstr "虚拟网卡 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:294
+#: src/Frame/Main/MainFrame_SRV.cpp:293
 msgid "Your network maybe unstable"
 msgstr "网络可能不稳定"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:242
+#: src/Frame/Main/MainFrame_SRV.cpp:241
 msgid "but there is no available virtual network adapter"
 msgstr "但没有可用的虚拟网卡"
