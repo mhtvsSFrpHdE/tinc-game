@@ -43,6 +43,18 @@ struct PerNetworkData {
 
     bool requestIpReportThreadStop = false;
     void IpReportThread();
+    /// <summary>
+    /// This function only for reuse piece of code
+    /// Don't count on it in multiple thread
+    /// 
+    /// 1. Get a weak reference to shared_ptr<thread>
+    /// 2. Lock weak_ptr/shared_ptr lifecycle
+    /// 3. Request thread to stop
+    /// 4. Check nullptr, joinable by first, then join
+    /// 5. Reset request thread to stop variable
+    /// 6. Reset shared_ptr to make it store nullptr
+    /// </summary>
+    void JoinAndResetIpReportThread();
     std::shared_ptr<std::thread> ipReportThread;
 };
 
@@ -147,6 +159,6 @@ private:
     void Init_Layout();
     void Init_PostLayout();
 
-    bool allowCloseFrame = true;
+    bool AllowCloseFrame();
     void OnClose(wxCloseEvent& event);
 };

@@ -142,6 +142,7 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
             }
         }
         perNetworkData->tincProcess->wait();
+        perNetworkData->requestIpReportThreadStop = true;
     }
     catch (...) {
         CallAfter(&MainFrame::API_UI_SetDisconnectStatus, false, perNetworkData);

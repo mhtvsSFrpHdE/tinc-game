@@ -7,7 +7,6 @@
 #include "MainFrame.h"
 #include "../../Service/Settings_SRV.h"
 #include "../../Service/Networks_SRV.h"
-#include "../../Service/TapDevice_SRV.h"
 
 void MainFrame::API_UI_SetDisconnectStatus(bool enable, PerNetworkData* perNetworkData)
 {
@@ -184,10 +183,6 @@ void MainFrame::OnConnectButtonClick(wxCommandEvent& evt)
 
 void MainFrame::OnDisconnectButtonClick_Internal()
 {
-    // Beware, part of disconnect GUI logic are threaded
-    // API_UI_EndConnectToNetwork
-    // Disconect button only tell disconnect, but will not handle result
-
     auto networkSelection = currentNetwork_ComboBox->GetSelection();
     auto& networkRawData = currentNetwork_ComboBox_RawData[networkSelection];
 
@@ -196,9 +191,9 @@ void MainFrame::OnDisconnectButtonClick_Internal()
     if (disconnectResult.success == false) {
         wxMessageDialog(this, _("Failed to disconnect, tinc.exe may not exist")).ShowModal();
         networkRawData->disconnectButton->Enable(true);
-        allowCloseFrame = true;
         return;
     }
+    networkRawData->JoinAndResetIpReportThread();
 }
 
 void MainFrame::OnDisconnectButtonClick(wxCommandEvent& evt)
@@ -215,50 +210,40 @@ void MainFrame::OnIpCopyAndRefreshButtonClick(wxCommandEvent& evt)
     networkRawData->ipTextCtrl->Copy();
     networkRawData->ipTextCtrl->SelectNone();
 
-    auto ipReportThreadW = std::weak_ptr<std::thread>(networkRawData->ipReportThread);
-    if (auto ipReportThreadL = ipReportThreadW.lock()) {
-        networkRawData->requestIpReportThreadStop = true;
-        ipReportThreadL->join();
-        networkRawData->requestIpReportThreadStop = false;
-        networkRawData->ipReportThread.reset();
-    }
+    networkRawData->JoinAndResetIpReportThread();
     networkRawData->ipReportThread = std::shared_ptr<std::thread>(new std::thread(&PerNetworkData::IpReportThread, networkRawData));
 }
 
 void MainFrame::OnNetworkConnected(PerNetworkData* perNetworkData)
 {
-    allowCloseFrame = false;
     perNetworkData->connectButton->Enable(false);
     perNetworkData->connected = true;
 
-    auto ipReportThreadW = std::weak_ptr<std::thread>(perNetworkData->ipReportThread);
-    if (auto ipReportThreadL = ipReportThreadW.lock()) {
-        perNetworkData->requestIpReportThreadStop = true;
-        ipReportThreadL->join();
-        perNetworkData->requestIpReportThreadStop = false;
-        perNetworkData->ipReportThread.reset();
-    }
+    perNetworkData->JoinAndResetIpReportThread();
     perNetworkData->ipReportThread = std::shared_ptr<std::thread>(new std::thread(&PerNetworkData::IpReportThread, perNetworkData));
 }
 
 void MainFrame::OnNetworkDisconnected(PerNetworkData* perNetworkData)
 {
-    auto ipReportThreadW = std::weak_ptr<std::thread>(perNetworkData->ipReportThread);
-    if (auto ipReportThreadL = ipReportThreadW.lock()) {
-        perNetworkData->requestIpReportThreadStop = true;
-        ipReportThreadL->join();
-        perNetworkData->requestIpReportThreadStop = false;
-        perNetworkData->ipReportThread.reset();
-    }
+    perNetworkData->JoinAndResetIpReportThread();
 
     perNetworkData->connectButton->Enable(true);
     perNetworkData->connected = false;
-    allowCloseFrame = true;
+}
+
+bool MainFrame::AllowCloseFrame()
+{
+    for (const auto& rawDataPair : currentNetwork_ComboBox_RawData) {
+        if (rawDataPair.second->connected) {
+            return false;
+        }
+    }
+    return true;
 }
 
 void MainFrame::OnClose(wxCloseEvent& event)
 {
-    if (allowCloseFrame == false) {
+    if (AllowCloseFrame() == false) {
         auto selectionSnapshot = currentNetwork_ComboBox->GetSelection();
         std::vector<int> connectedNetworkRawDataIndex;
         for (auto& rawDataPair : currentNetwork_ComboBox_RawData) {
@@ -327,6 +312,19 @@ void PerNetworkData::IpReportThread()
                 ipTextCtrlL->SetInsertionPointEnd();
             }
             });
+    }
+}
+
+void PerNetworkData::JoinAndResetIpReportThread()
+{
+    auto ipReportThreadW = std::weak_ptr<std::thread>(ipReportThread);
+    if (auto ipReportThreadL = ipReportThreadW.lock()) {
+        requestIpReportThreadStop = true;
+        if (ipReportThreadL && ipReportThreadL->joinable()) {
+            ipReportThreadL->join();
+        }
+        requestIpReportThreadStop = false;
+        ipReportThread.reset();
     }
 }
 
