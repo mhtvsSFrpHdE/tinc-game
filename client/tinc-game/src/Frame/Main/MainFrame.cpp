@@ -148,7 +148,7 @@ void MainFrame::OnConnectButtonClick_Internal()
             ss::networksConfig->Write(gameModeSettingsKey, sdn::gameMode);
         }
         auto autoStartSettingsKey = SettingKeys_Networks::network_autoStart(networkRawData->network.networkName);
-        auto autoStartExists = ss::networksConfig->HasEntry(gameModeSettingsKey);
+        auto autoStartExists = ss::networksConfig->HasEntry(autoStartSettingsKey);
         if (autoStartExists == false) {
             ss::networksConfig->Write(autoStartSettingsKey, sdn::autoStart);
         }
