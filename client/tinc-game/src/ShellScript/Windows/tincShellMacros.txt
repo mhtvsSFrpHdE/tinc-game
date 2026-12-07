@@ -1,0 +1,8 @@
+t=%tincWithNetworkConfig% $*
+n=%tincCommandDumpReachableNodes% $*
+nn=%tincCommandDumpNodes% $*
+e=%tincCommandDumpEdges% $*
+c=%tincCommandDumpConnections% $*
+s=%tincCommandDumpSubnets% $*
+a=%arpCommandByInterface% $*
+h=%tincShellHelpText%
