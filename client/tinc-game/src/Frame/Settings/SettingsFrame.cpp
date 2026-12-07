@@ -1,4 +1,4 @@
-﻿#include <wx/wx.h>
+#include <wx/wx.h>
 #include <wx/fileconf.h>
 #include "resource/Layout_SRV.h"
 #include "resource/String_SRV.h"
