@@ -87,6 +87,8 @@ Section
     File "..\tinc-game\src\ShellScript\Windows\ping437.bat"
     File "..\tinc-game\src\ShellScript\Windows\ping437_start.bat"
     File "..\tinc-game\src\ShellScript\Windows\tincShell.bat"
+    File "..\tinc-game\src\ShellScript\Windows\tincShellHelpText.bat"
+    File "..\tinc-game\src\ShellScript\Windows\tincShellMacros.txt"
     File "..\tinc-game\src\ShellScript\Windows\uninstallTap.bat"
     # install translate file, exclude po and pot files
     File /r /x *.po /x *.pot "..\tinc-game\po"

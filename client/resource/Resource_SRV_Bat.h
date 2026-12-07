@@ -20,6 +20,8 @@ namespace Resource_SRV
         const std::wstring ping437Start = L"ping437_start.bat";
         const std::wstring ping437Result = L"ping437_result.txt";
         const std::wstring tincShell = L"tincShell.bat";
+        const std::wstring tincShellHelpText = L"tincShellHelpText.bat";
+        const std::wstring tincShellMacros = L"tincShellMacros.txt";
         const std::wstring controlPanel = L"control.exe ncpa.cpl";
         const std::wstring deviceManager = L"start devmgmt.msc";
     }

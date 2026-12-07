@@ -218,6 +218,24 @@ bool MainFrame::API_SRV_PrepareUpdate()
         }
     }
     {
+        auto batTincShellHelpText = programDir;
+        batTincShellHelpText.SetName(rs::Bat::tincShellHelpText);
+        bool removeResult = fs::tRemoveFile(batTincShellHelpText);
+        if (removeResult == false) {
+            API_SRV_PrepareUpdate_OnRemoveFail(result, batTincShellHelpText);
+            return false;
+        }
+    }
+    {
+        auto batTincShellMacros = programDir;
+        batTincShellMacros.SetName(rs::Bat::tincShellMacros);
+        bool removeResult = fs::tRemoveFile(batTincShellMacros);
+        if (removeResult == false) {
+            API_SRV_PrepareUpdate_OnRemoveFail(result, batTincShellMacros);
+            return false;
+        }
+    }
+    {
         auto batUninstallTap = programDir;
         batUninstallTap.SetName(rs::Bat::uninstallTap);
         bool removeResult = fs::tRemoveFile(batUninstallTap);
