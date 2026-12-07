@@ -108,55 +108,6 @@ void MainFrame::API_UI_ReportUpdateResult(ReturnValue<UpdateResult> result)
     Close();
 }
 
-void MainFrame::API_UI_ReportPrepareUpdateResult(ReturnValue<PrepareUpdateResult> result)
-{
-    if (result.success) {
-        return;
-    }
-
-    namespace bp = boost::process;
-    namespace rs = Resource_SRV;
-    namespace ss = String_SRV;
-
-    std::wstringstream errorMessageStream;
-    if (result.returnBody.messageEnum == PrepareUpdateResult::Enum::NoLogFile) {
-        errorMessageStream << _("Failed to create log file");
-    }
-    bool fileOperationFailed = result.returnBody.messageEnum == PrepareUpdateResult::Enum::Copy
-        || result.returnBody.messageEnum == PrepareUpdateResult::Enum::Rename
-        || result.returnBody.messageEnum == PrepareUpdateResult::Enum::Remove;
-    if (fileOperationFailed) {
-        if (result.returnBody.messageEnum == PrepareUpdateResult::Enum::Copy) {
-            errorMessageStream << _("Failed to copy")
-                << ss::space << result.returnBody.messageString;
-        }
-        if (result.returnBody.messageEnum == PrepareUpdateResult::Enum::Rename) {
-            errorMessageStream << _("Failed to rename")
-                << ss::space << result.returnBody.messageString;
-        }
-        if (result.returnBody.messageEnum == PrepareUpdateResult::Enum::Remove) {
-            errorMessageStream << _("Failed to remove")
-                << ss::space << result.returnBody.messageString;
-        }
-        errorMessageStream << ss::newLine
-            << ss::newLine
-            << _("Your installation seems corrupted") << ss::newLine
-            << _("Backup all files in install folder to somewhere else") << ss::newLine
-            << _("then reboot, delete updater.exe and try uninstall then install again") << ss::newLine
-            << ss::newLine
-            << _("Do not delete backup before your restored critical data to new installation");
-    }
-
-    auto errorMessage = errorMessageStream.str();
-    wxMessageDialog(this, errorMessage).ShowModal();
-
-    auto programDir = rs::Program::GetProgramDir();
-    bp::system(bp::shell(), bp::args({ rs::Bat::cmdRumCommand, L"explorer.exe", programDir.GetFullPath().ToStdWstring() }), bp::windows::hide);
-
-    returnCode = 1;
-    Close();
-}
-
 bool MainFrame::command_prepareUpdate;
 bool MainFrame::command_uninstall;
 int MainFrame::returnCode = 0;
