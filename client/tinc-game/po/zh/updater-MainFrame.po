@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:20+0800\n"
+"POT-Creation-Date: 2026-12-08 07:08+0800\n"
 "PO-Revision-Date: 2026-12-05 21:33+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,28 +18,28 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
 
-#: ../updater/MainFrame.cpp:90 ../updater/MainFrame.cpp:144
+#: ../updater/MainFrame.cpp:90
 msgid "Backup all files in install folder to somewhere else"
 msgstr "将安装目录中的所有文件复制到别处备份"
 
-#: ../updater/MainFrame.cpp:93 ../updater/MainFrame.cpp:147
+#: ../updater/MainFrame.cpp:93
 msgid ""
 "Do not delete backup before your restored critical data to new installation"
 msgstr "在你完成重要数据恢复之前不要删除备份文件"
 
-#: ../updater/MainFrame.cpp:76 ../updater/MainFrame.cpp:130
+#: ../updater/MainFrame.cpp:76
 msgid "Failed to copy"
 msgstr "复制失败"
 
-#: ../updater/MainFrame.cpp:69 ../updater/MainFrame.cpp:123
+#: ../updater/MainFrame.cpp:69
 msgid "Failed to create log file"
 msgstr "创建进度记录文件失败"
 
-#: ../updater/MainFrame.cpp:84 ../updater/MainFrame.cpp:138
+#: ../updater/MainFrame.cpp:84
 msgid "Failed to remove"
 msgstr "删除失败"
 
-#: ../updater/MainFrame.cpp:80 ../updater/MainFrame.cpp:134
+#: ../updater/MainFrame.cpp:80
 msgid "Failed to rename"
 msgstr "重命名失败"
 
@@ -60,10 +60,9 @@ msgid "Unknown version"
 msgstr "未知版本"
 
 #: ../updater/MainFrame.cpp:64 ../updater/MainFrame.cpp:89
-#: ../updater/MainFrame.cpp:143
 msgid "Your installation seems corrupted"
 msgstr "你的程序文件似乎已损坏"
 
-#: ../updater/MainFrame.cpp:91 ../updater/MainFrame.cpp:145
+#: ../updater/MainFrame.cpp:91
 msgid "then reboot, delete updater.exe and try uninstall then install again"
 msgstr "然后重启，删除updater.exe，尝试卸载，再运行安装程序"

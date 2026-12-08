@@ -298,7 +298,7 @@ msgid "Tinc Game won't check address valid or not for you"
 msgstr "Tinc 虚拟局域网不会替你检查地址是否有效"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:226
-#: src/Frame/Main/MainFrameMenu.cpp:181 src/Frame/Main/MainFrameMenu.cpp:188
+#: src/Frame/Main/MainFrameMenu.cpp:212 src/Frame/Main/MainFrameMenu.cpp:219
 msgid "WARNING"
 msgstr "警告"
 
@@ -515,11 +515,11 @@ msgstr "网络可能不稳定"
 msgid "but there is no available virtual network adapter"
 msgstr "但没有可用的虚拟网卡"
 
-#: src/Frame/Main/MainFrameInit.cpp:183 src/Frame/Main/MainFrameInit.cpp:202
+#: src/Frame/Main/MainFrameInit.cpp:185 src/Frame/Main/MainFrameInit.cpp:204
 msgid "&Advanced"
 msgstr "&高级"
 
-#: src/Frame/Main/MainFrameInit.cpp:181
+#: src/Frame/Main/MainFrameInit.cpp:183
 msgid "&Delete"
 msgstr "&删除"
 
@@ -535,15 +535,15 @@ msgstr "&导入和导出"
 msgid "&Join network"
 msgstr "&加入网络"
 
-#: src/Frame/Main/MainFrameInit.cpp:190
+#: src/Frame/Main/MainFrameInit.cpp:192
 msgid "&Manage virtual network adapter"
 msgstr "&管理虚拟网卡"
 
-#: src/Frame/Main/MainFrameInit.cpp:185
+#: src/Frame/Main/MainFrameInit.cpp:187
 msgid "&Networks"
 msgstr "&网络"
 
-#: src/Frame/Main/MainFrameInit.cpp:198
+#: src/Frame/Main/MainFrameInit.cpp:200
 msgid "&Optimize MTU"
 msgstr "&优化MTU"
 
@@ -555,19 +555,23 @@ msgstr "&重新加载"
 msgid "&Rename"
 msgstr "&重命名"
 
-#: src/Frame/Main/MainFrameInit.cpp:192
+#: src/Frame/Main/MainFrameInit.cpp:194
 msgid "&Settings"
 msgstr "&设置"
 
-#: src/Frame/Main/MainFrameInit.cpp:204
+#: src/Frame/Main/MainFrameInit.cpp:177
+msgid "&Tinc shell"
+msgstr "&Tinc命令提示符"
+
+#: src/Frame/Main/MainFrameInit.cpp:206
 msgid "&Tools"
 msgstr "&工具"
 
-#: src/Frame/Main/MainFrameInit.cpp:200
+#: src/Frame/Main/MainFrameInit.cpp:202
 msgid "&Troubleshoot"
 msgstr "&排查故障"
 
-#: src/Frame/Main/MainFrameInit.cpp:212
+#: src/Frame/Main/MainFrameInit.cpp:214
 msgid "Assigned IP"
 msgstr "分配的IP"
 
@@ -575,7 +579,7 @@ msgstr "分配的IP"
 msgid "Connect"
 msgstr "连接"
 
-#: src/Frame/Main/MainFrameInit.cpp:217
+#: src/Frame/Main/MainFrameInit.cpp:219
 msgid "Connect with"
 msgstr "虚拟网卡"
 
@@ -587,7 +591,7 @@ msgstr "复制 刷新"
 msgid "Disconnect"
 msgstr "断开"
 
-#: src/Frame/Main/MainFrameInit.cpp:221
+#: src/Frame/Main/MainFrameInit.cpp:223
 msgid "Network name"
 msgstr "网络名"
 
@@ -595,11 +599,11 @@ msgstr "网络名"
 msgid "Tinc Game"
 msgstr "Tinc 虚拟局域网"
 
-#: src/Frame/Main/MainFrameMenu.cpp:233
+#: src/Frame/Main/MainFrameMenu.cpp:264
 msgid "Close all windows before enter setting interface"
 msgstr "进入设置界面前请关闭所有窗口"
 
-#: src/Frame/Main/MainFrameMenu.cpp:180 src/Frame/Main/MainFrameMenu.cpp:187
+#: src/Frame/Main/MainFrameMenu.cpp:211 src/Frame/Main/MainFrameMenu.cpp:218
 msgid "Confirm delete network?"
 msgstr "确认删除网络？"
 
@@ -611,11 +615,12 @@ msgstr "进行修改前必须断开所有网络"
 msgid "Disconnect network before edit: "
 msgstr "修改前需要断开网络： "
 
-#: src/Frame/Main/MainFrameMenu.cpp:177
+#: src/Frame/Main/MainFrameMenu.cpp:208
 msgid "No way to help you recover any of your data"
 msgstr "没有办法帮助你恢复任何数据"
 
 #: src/Frame/Main/MainFrameMenu.cpp:38 src/Frame/Main/MainFrameMenu.cpp:86
+#: src/Frame/Main/MainFrameMenu.cpp:173
 msgid "Not select network"
 msgstr "未选择网络"
 
@@ -623,15 +628,19 @@ msgstr "未选择网络"
 msgid "Run Networks - Reload after you are done"
 msgstr "完成之后，运行 网络 - 重新加载"
 
-#: src/Frame/Main/MainFrameMenu.cpp:178
+#: src/Frame/Main/MainFrameMenu.cpp:209
 msgid "To join the network again, you may need another invite code"
 msgstr "要再次加入这个网络，你也许需要另一个邀请码"
 
-#: src/Frame/Main/MainFrameMenu.cpp:266
+#: src/Frame/Main/MainFrameMenu.cpp:297
 msgid "Troubleshoot"
 msgstr "排查故障"
 
-#: src/Frame/Main/MainFrameMenu.cpp:175
+#: src/Frame/Main/MainFrameMenu.cpp:179
+msgid "Use Tinc shell after connected to network"
+msgstr "连接到网络后再使用Tinc命令提示符"
+
+#: src/Frame/Main/MainFrameMenu.cpp:206
 msgid "Your network password (identity) only stored on your local computer"
 msgstr "你的网络密码（凭据）仅保存在你自己的电脑上"
 

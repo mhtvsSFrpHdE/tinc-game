@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 04:34+0800\n"
-"PO-Revision-Date: 2026-11-29 17:47+0800\n"
+"POT-Creation-Date: 2026-12-08 08:36+0800\n"
+"PO-Revision-Date: 2026-12-08 08:40+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
 
-#: src/Frame/Main/MainFrameInit.cpp:183 src/Frame/Main/MainFrameInit.cpp:202
+#: src/Frame/Main/MainFrameInit.cpp:185 src/Frame/Main/MainFrameInit.cpp:204
 msgid "&Advanced"
 msgstr "&高级"
 
-#: src/Frame/Main/MainFrameInit.cpp:181
+#: src/Frame/Main/MainFrameInit.cpp:183
 msgid "&Delete"
 msgstr "&删除"
 
@@ -38,15 +38,15 @@ msgstr "&导入和导出"
 msgid "&Join network"
 msgstr "&加入网络"
 
-#: src/Frame/Main/MainFrameInit.cpp:190
+#: src/Frame/Main/MainFrameInit.cpp:192
 msgid "&Manage virtual network adapter"
 msgstr "&管理虚拟网卡"
 
-#: src/Frame/Main/MainFrameInit.cpp:185
+#: src/Frame/Main/MainFrameInit.cpp:187
 msgid "&Networks"
 msgstr "&网络"
 
-#: src/Frame/Main/MainFrameInit.cpp:198
+#: src/Frame/Main/MainFrameInit.cpp:200
 msgid "&Optimize MTU"
 msgstr "&优化MTU"
 
@@ -58,19 +58,23 @@ msgstr "&重新加载"
 msgid "&Rename"
 msgstr "&重命名"
 
-#: src/Frame/Main/MainFrameInit.cpp:192
+#: src/Frame/Main/MainFrameInit.cpp:194
 msgid "&Settings"
 msgstr "&设置"
 
-#: src/Frame/Main/MainFrameInit.cpp:204
+#: src/Frame/Main/MainFrameInit.cpp:177
+msgid "&Tinc shell"
+msgstr "&Tinc命令提示符"
+
+#: src/Frame/Main/MainFrameInit.cpp:206
 msgid "&Tools"
 msgstr "&工具"
 
-#: src/Frame/Main/MainFrameInit.cpp:200
+#: src/Frame/Main/MainFrameInit.cpp:202
 msgid "&Troubleshoot"
 msgstr "&排查故障"
 
-#: src/Frame/Main/MainFrameInit.cpp:212
+#: src/Frame/Main/MainFrameInit.cpp:214
 msgid "Assigned IP"
 msgstr "分配的IP"
 
@@ -78,7 +82,7 @@ msgstr "分配的IP"
 msgid "Connect"
 msgstr "连接"
 
-#: src/Frame/Main/MainFrameInit.cpp:217
+#: src/Frame/Main/MainFrameInit.cpp:219
 msgid "Connect with"
 msgstr "虚拟网卡"
 
@@ -90,7 +94,7 @@ msgstr "复制 刷新"
 msgid "Disconnect"
 msgstr "断开"
 
-#: src/Frame/Main/MainFrameInit.cpp:221
+#: src/Frame/Main/MainFrameInit.cpp:223
 msgid "Network name"
 msgstr "网络名"
 
