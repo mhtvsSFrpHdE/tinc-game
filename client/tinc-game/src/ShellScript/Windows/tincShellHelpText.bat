@@ -1,5 +1,6 @@
 @echo tinc-game shell
-@echo network : %networkName%
+@echo network: %networkName%
+@echo ip: %arpInterface%
 @echo type command
 @echo    t as  tinc -n %networkName%
 @echo    n as  tinc ... dump reachable nodes

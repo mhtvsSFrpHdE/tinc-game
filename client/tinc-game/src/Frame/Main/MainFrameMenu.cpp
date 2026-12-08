@@ -163,6 +163,37 @@ void MainFrame::OnMenuNetworksReload(wxCommandEvent& event)
     OnMenuNetworksReload_Internal();
 }
 
+void MainFrame::OnMenuNetworksTincShell(wxCommandEvent& event)
+{
+    namespace bp = boost::process;
+    namespace rsb = Resource_SRV::Bat;
+
+    auto networkSelection = currentNetwork_ComboBox->GetSelection();
+    if (networkSelection == wxNOT_FOUND) {
+        wxMessageDialog(this, _("Not select network")).ShowModal();
+        return;
+    }
+
+    auto& networkRawData = currentNetwork_ComboBox_RawData[networkSelection];
+    if (networkRawData->connected == false) {
+        wxMessageDialog(this, _("Use Tinc shell after connected to network")).ShowModal();
+        return;
+    }
+
+    auto networkName = networkRawData->network.networkName;
+    auto dhcpAssignedAddress = networkRawData->ipTextCtrl->GetValue();
+    if (dhcpAssignedAddress.IsEmpty()) {
+        dhcpAssignedAddress = wxT("Not available yet");
+    }
+
+    bp::spawn(bp::shell(), bp::args({
+        rsb::cmdKeepWindowCommand,
+        rsb::tincShell,
+        networkName,
+        dhcpAssignedAddress.ToStdWstring() }
+        ));
+}
+
 void MainFrame::OnMenuNetworksAdvancedDelete(wxCommandEvent& event)
 {
     namespace ss = String_SRV;

@@ -6,6 +6,7 @@ namespace Resource_SRV
 {
     namespace Bat {
         const std::wstring cmdRumCommand = L"/c";
+        const std::wstring cmdKeepWindowCommand = L"/k";
         const std::wstring installTap = L"installTap.bat";
         const std::wstring uninstallTap = L"uninstallTap.bat";
         const std::wstring installTapWithInstallerDir = installTap + L" " + TincBin::tapInstallerDir;

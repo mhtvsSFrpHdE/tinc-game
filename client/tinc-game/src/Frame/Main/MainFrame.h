@@ -131,6 +131,8 @@ private:
     const int wxIdMenuNetworksReload = wxWindow::NewControlId();
     void OnMenuNetworksReload_Internal();
     void OnMenuNetworksReload(wxCommandEvent& event);
+    const int wxIdMenuNetworksTincShell = wxWindow::NewControlId();
+    void OnMenuNetworksTincShell(wxCommandEvent& event);
     bool AllowMakeChange(bool showDialog = true);
 
     wxMenu* networksAdvancedMenu;

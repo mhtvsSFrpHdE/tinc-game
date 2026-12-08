@@ -174,6 +174,8 @@ void MainFrame::Init_CreateControls()
         Bind(wxEVT_MENU, &MainFrame::OnMenuNetworksImportAndExport, this, wxIdMenuNetworksImportAndExport);
         networksMenu->Append(wxIdMenuNetworksReload, _("&Reload"));
         Bind(wxEVT_MENU, &MainFrame::OnMenuNetworksReload, this, wxIdMenuNetworksReload);
+        networksMenu->Append(wxIdMenuNetworksTincShell, _("&Tinc shell"));
+        Bind(wxEVT_MENU, &MainFrame::OnMenuNetworksTincShell, this, wxIdMenuNetworksTincShell);
 
         networksMenu->AppendSeparator();
 
