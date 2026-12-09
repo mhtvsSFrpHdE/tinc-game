@@ -171,11 +171,6 @@ wxString API_SRV_JoinNetworkByInviteCode_PrepareBin() {
     auto tincGameModeBin = rst::GetTincdGameModeBin(gameModeValue);
     auto tincGameModeBinPath = tincGameModeBin.GetFullPath();
 
-    bool gameModeFileExists = wxFileExists(tincGameModeBinPath);
-    if (gameModeFileExists) {
-        return tincGameModeBinPath;
-    }
-
     auto srcTincPath = rst::GetTincBinAsWxStr();
     auto dstTincPath = tincGameModeBin.GetFullPath();
     wxCopyFile(srcTincPath, dstTincPath);
