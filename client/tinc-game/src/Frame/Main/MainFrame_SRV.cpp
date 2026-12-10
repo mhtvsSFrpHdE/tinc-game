@@ -270,7 +270,7 @@ void MainFrame::API_UI_EndConnectToNetwork(ReturnValue<ConnectToNetworkResult> r
 {
     if (result.success == false) {
         std::wstringstream errorMessage;
-        errorMessage << _("Failed to connect to network:") << String_SRV::space << perNetworkData->network.networkName
+        errorMessage << _("Failed to connect network:") << String_SRV::space << perNetworkData->network.networkName
             << std::endl << std::endl;
 
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TapUnavailable) {
@@ -283,10 +283,11 @@ void MainFrame::API_UI_EndConnectToNetwork(ReturnValue<ConnectToNetworkResult> r
                 << std::endl << std::endl << result.returnBody.messageString;
         }
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TincNotExist) {
-            errorMessage << _("Installation corroupted, tinc.exe or tincd.exe may not exist") << std::endl;
+            errorMessage << _("Installation corroupted, tinc.exe or tincd.exe may not exist");
         }
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TapNotFound) {
-            errorMessage << _("Selected virtual network adapter not exist, may be rename or uninstalled\nRun Networks - Reload to update virtual network adapter list") << std::endl;
+            errorMessage << _("Selected virtual network adapter not exist, may be rename or uninstalled")
+                << std::endl << _("Run Networks - Reload to update virtual network adapter list");
         }
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::Cyberattack) {
             errorMessage << _("Cyberattack is happening in this network")
@@ -295,11 +296,17 @@ void MainFrame::API_UI_EndConnectToNetwork(ReturnValue<ConnectToNetworkResult> r
                 << std::endl << _("Or contact your network administrator");
         }
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::Other) {
-            errorMessage << _("Unknown error:") << std::endl
-                << result.returnBody.messageString;
+            errorMessage << _("Unknown error:")
+                << std::endl << result.returnBody.messageString;
         }
 
-        wxMessageDialog(this, errorMessage.str()).ShowModal();
+        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::Cyberattack) {
+            wxMessageDialog cyberattackDialog(this, errorMessage.str(), _("Cyberattack"), wxOK | wxICON_ERROR);
+            cyberattackDialog.ShowModal();
+        }
+        else {
+            wxMessageDialog(this, errorMessage.str()).ShowModal();
+        }
     }
 
     perNetworkData->tap->Disconnect();

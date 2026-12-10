@@ -413,7 +413,7 @@ msgstr "未知的api版本： "
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: src/Frame/JoinNetwork/JoinNetworkFrame_SRV.cpp:265
+#: src/Frame/JoinNetwork/JoinNetworkFrame_SRV.cpp:260
 msgid "Failed to parse response json"
 msgstr "解析json响应结果失败"
 
@@ -453,65 +453,86 @@ msgstr ""
 "连接到网络前需要安装虚拟网卡\n"
 "到工具 - 管理虚拟网卡处安装虚拟网卡"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:289
+#: src/Frame/Main/MainFrame_SRV.cpp:277
 msgid " Unavailable"
 msgstr " 不可用"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:240
+#: src/Frame/Main/MainFrame_SRV.cpp:228
 msgid " was set to auto connect on start"
 msgstr " 已设置为启动时自动连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:292
+#: src/Frame/Main/MainFrame_SRV.cpp:280
 msgid "Connect request refused by Tinc Game server"
 msgstr "连接请求被Tinc虚拟局域网服务器拒绝"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:285
-msgid "Failed to connect to network:"
+#: src/Frame/Main/MainFrame_SRV.cpp:304
+msgid "Cyberattack"
+msgstr "黑客攻击"
+
+#: src/Frame/Main/MainFrame_SRV.cpp:293
+msgid "Cyberattack is happening in this network"
+msgstr "网络中正在发生黑客攻击"
+
+#: src/Frame/Main/MainFrame_SRV.cpp:273
+msgid "Failed to connect network:"
 msgstr "连接失败，网络名："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:298
+#: src/Frame/Main/MainFrame_SRV.cpp:286
 msgid "Installation corroupted, tinc.exe or tincd.exe may not exist"
 msgstr "软件文件损坏，tinc.exe或tincd.exe可能不存在"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:240
+#: src/Frame/Main/MainFrame_SRV.cpp:228
 msgid "Network "
 msgstr "网络 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:261
+#: src/Frame/Main/MainFrame_SRV.cpp:249
 msgid "Not all auto connect network submitted"
 msgstr "不是所有设为自动连接的网络都连接成功"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:294
+#: src/Frame/Main/MainFrame_SRV.cpp:296
+msgid "Or contact your network administrator"
+msgstr "或联系你的网络管理员"
+
+#: src/Frame/Main/MainFrame_SRV.cpp:282
 msgid "Or if account has expired, try join network again"
 msgstr "或如果帐号已过期，尝试重新加入网络"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:305
-msgid ""
-"Selected virtual network adapter not exist, may be rename or uninstalled\n"
-"Run Networks - Reload to update virtual network adapter list"
-msgstr ""
-"连接到网络前需要安装虚拟网卡\n"
-"到工具 - 管理虚拟网卡处安装虚拟网卡"
+#: src/Frame/Main/MainFrame_SRV.cpp:290
+msgid "Run Networks - Reload to update virtual network adapter list"
+msgstr "到工具 - 管理虚拟网卡处安装虚拟网卡"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:261
+#: src/Frame/Main/MainFrame_SRV.cpp:289
+msgid ""
+"Selected virtual network adapter not exist, may be rename or uninstalled"
+msgstr "连接到网络前需要安装虚拟网卡"
+
+#: src/Frame/Main/MainFrame_SRV.cpp:294
+msgid "Somebody is trying to steal your money and bank password"
+msgstr "有人正在尝试偷你的钱和银行卡密码"
+
+#: src/Frame/Main/MainFrame_SRV.cpp:249
 msgid ""
 "The following network successfully submitted to auto connect, you may want "
 "to disconnect them before edit settings"
 msgstr "以下网络已经提交到自动连接，你也许想在修改之前断开这些网络的连接"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:301
+#: src/Frame/Main/MainFrame_SRV.cpp:299
 msgid "Unknown error:"
 msgstr "未知错误："
 
-#: src/Frame/Main/MainFrame_SRV.cpp:289
+#: src/Frame/Main/MainFrame_SRV.cpp:277
 msgid "Virtual network adapter "
 msgstr "虚拟网卡 "
 
-#: src/Frame/Main/MainFrame_SRV.cpp:293
+#: src/Frame/Main/MainFrame_SRV.cpp:295
+msgid "Wait for a while and connect again to see if hacker is leaved"
+msgstr "等一段时间再尝试连接网络看黑客是否已经离开"
+
+#: src/Frame/Main/MainFrame_SRV.cpp:281
 msgid "Your network maybe unstable"
 msgstr "网络可能不稳定"
 
-#: src/Frame/Main/MainFrame_SRV.cpp:241
+#: src/Frame/Main/MainFrame_SRV.cpp:229
 msgid "but there is no available virtual network adapter"
 msgstr "但没有可用的虚拟网卡"
 

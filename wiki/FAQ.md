@@ -45,3 +45,17 @@ XP is just act like that, nothing Tinc Game can do.
   will just lost IP configuration on that network adapter
 5. Install new virtual network adapter, Rename,  
   back to Tinc Game, Refresh and it should work now
+
+### Cyberattack hint
+Tinc Game assume there is no gateway on virtual network adapter  
+if so, DHCP server must be hijacked and distributing fake gateways  
+cause packets that not belong to tinc network being sent to tinc network  
+and visible to hackers in the end
+
+What can be tolerated to be visible are regular LAN game traffic and online P2P game traffic  
+these basically are just character 3D axias and no means to hackers
+
+Details: `link to wiki page ARP attack`
+
+If you really want to have gateway on virtual network adapter  
+and you sure what you're doing, go to `link to wiki page How to use tinc`
