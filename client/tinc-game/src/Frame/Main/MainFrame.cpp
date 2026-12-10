@@ -285,6 +285,8 @@ void PerNetworkData::IpReportThread()
         if (sleeped % secondInMs != 0) {
             continue;
         }
+        bool what = tap->HasGateway();
+
 
         std::vector<std::string> result;
         WindowsAPI_SRV::GetAdaptersInfo(tap->windows_LUID, &result);

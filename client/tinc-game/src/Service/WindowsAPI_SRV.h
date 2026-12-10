@@ -11,6 +11,7 @@ namespace WindowsAPI_SRV
         std::string windows_LUID;
         bool IsLoopback();
         bool IsTap();
+        bool HasGateway();
         bool Available();
         bool Connect();
         void Disconnect();

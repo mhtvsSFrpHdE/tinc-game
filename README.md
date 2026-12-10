@@ -1,8 +1,6 @@
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/2cfda298-c6e0-4a42-ab74-aabc68184fdf" />
 
-Proud of it, version 3.0 alpha made it to run on XP 2001  
-You can found 3.0 alpha installer on 2.0 release page and report bugs  
-On Windows XP, HTTPS API won't work and will not fix.
+Proud of it, version 3.0 made it to run on XP 2001
 
 ## What is this?
 https://www.tinc-vpn.org/  
@@ -101,5 +99,3 @@ https://github.com/mhtvsSFrpHdE/tinc-game/tree/main/wiki
 Currently there is no contributors host "public server" for everybody to use.  
 And we don't know how to prevent contributors from DDOS attack.  
 A public network also for sure is full of hackers that do MAC Address Spoofing to steal your money and password.
-
-Client (GUI) still need time to support old system like Windows XP.

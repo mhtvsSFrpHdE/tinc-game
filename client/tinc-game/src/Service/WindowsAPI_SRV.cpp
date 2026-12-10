@@ -411,6 +411,147 @@ bool WindowsAPI_SRV::GetAdaptersAddressesResult::Available()
     return !connected;
 }
 
+// Windows major version of the running system, read once before WinMain.
+// 5 is Windows XP / Server 2003, 6 or above is Vista and later.
+// GetVersionExW exists on every platform this program targets, including XP RTM,
+// so this is safe to evaluate during static initialisation.
+// Do not modify: every later call reads this same value.
+static const DWORD osMajorVersion = []
+    {
+        OSVERSIONINFOEXW info = {};
+        info.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEXW);
+        // Using GetVersionExW instead of IsWindows* is intended
+        //     this application is target Windows XP RTM and not 8 or later
+        GetVersionExW(reinterpret_cast<LPOSVERSIONINFOW>(&info));
+        return info.dwMajorVersion;
+    }();
+
+// Windows XP and Server 2003 do not recognise GAA_FLAG_INCLUDE_GATEWAYS, and
+// IP_ADAPTER_ADDRESSES there cannot carry gateway entries at all.
+// IP_ADAPTER_INFO::GatewayList is the only IPv4 gateway source on those systems.
+bool HasGateway_Legacy(std::string windows_LUID)
+{
+    IP_ADAPTER_INFO* pAdapterInfo = (IP_ADAPTER_INFO*)malloc(sizeof(IP_ADAPTER_INFO));
+    if (pAdapterInfo == nullptr) {
+        return false;
+    }
+
+    ULONG ulOutBufLen = sizeof(IP_ADAPTER_INFO);
+    if (GetAdaptersInfo(pAdapterInfo, &ulOutBufLen) != ERROR_SUCCESS) {
+        free(pAdapterInfo);
+        pAdapterInfo = (IP_ADAPTER_INFO*)malloc(ulOutBufLen);
+        if (pAdapterInfo == nullptr) {
+            return false;
+        }
+    }
+
+    DWORD dwRetVal = GetAdaptersInfo(pAdapterInfo, &ulOutBufLen);
+    if (dwRetVal != ERROR_SUCCESS) {
+        free(pAdapterInfo);
+        return false;
+    }
+
+    bool hasGateway = false;
+    PIP_ADAPTER_INFO pAdapter = pAdapterInfo;
+    while (pAdapter) {
+        if (windows_LUID == pAdapter->AdapterName) {
+            // GatewayList is a linked list of IPv4 gateways.
+            //
+            // "No gateway" is not always an empty list, and its spelling differs:
+            //   Windows XP / Server 2003 : one entry holding "0.0.0.0"  (verified on XP RTM)
+            //   Windows Vista and later   : one entry holding ""        (verified on Windows 11)
+            // Modern Windows can also report "0.0.0.0" for virtual adapters, VPNs
+            // or an on-link default route, so both spellings are filtered on every
+            // version instead of trusting the OS age to decide which one appears.
+            PIP_ADDR_STRING pGateway = &(pAdapter->GatewayList);
+            while (pGateway) {
+                const char* address = pGateway->IpAddress.String;
+                if (address[0] != '\0' && std::string(address) != "0.0.0.0") {
+                    hasGateway = true;
+                    break;
+                }
+                pGateway = pGateway->Next;
+            }
+            break;
+        }
+        pAdapter = pAdapter->Next;
+    }
+
+    free(pAdapterInfo);
+    return hasGateway;
+}
+
+// Vista and later, IPv4 and IPv6 in one query.
+// AF_UNSPEC is used on purpose: the gateway list carries SOCKET_ADDRESS entries
+// whose sa_family distinguishes IPv4 from IPv6, so a Router Advertisement that
+// installed an IPv6 default route shows up here as well.
+//
+// The "_LH" (Vista layout) struct is named explicitly. When _WIN32_WINNT is below
+// 0x0600, as it is for the Windows XP build, IP_ADAPTER_ADDRESSES aliases the XP
+// layout, which has no FirstGatewayAddress member. Only Windows Vista and later
+// reach this function, so the Vista layout is the correct one to read.
+bool HasGateway_Modern(std::string windows_LUID)
+{
+    const ULONG flags = GAA_FLAG_INCLUDE_PREFIX | GAA_FLAG_INCLUDE_GATEWAYS;
+    const ULONG family = AF_UNSPEC;
+
+    ULONG outBufLen = 15000;
+    const int MAX_TRIES = 3;
+    PIP_ADAPTER_ADDRESSES_LH pAddresses = nullptr;
+    DWORD dwRetVal = ERROR_BUFFER_OVERFLOW;
+
+    for (int iteration = 0; iteration < MAX_TRIES; iteration++) {
+        pAddresses = (PIP_ADAPTER_ADDRESSES_LH)MALLOC(outBufLen);
+        if (pAddresses == nullptr) {
+            return false;
+        }
+
+        dwRetVal = GetAdaptersAddresses(family, flags, nullptr, (PIP_ADAPTER_ADDRESSES)pAddresses, &outBufLen);
+        if (dwRetVal != ERROR_BUFFER_OVERFLOW) {
+            break;
+        }
+
+        FREE(pAddresses);
+        pAddresses = nullptr;
+    }
+
+    if (dwRetVal != NO_ERROR) {
+        if (pAddresses) {
+            FREE(pAddresses);
+        }
+        return false;
+    }
+
+    bool hasGateway = false;
+    PIP_ADAPTER_ADDRESSES_LH pCurrAddresses = pAddresses;
+    while (pCurrAddresses) {
+        if (windows_LUID == pCurrAddresses->AdapterName) {
+            // Any entry here means this adapter owns a default route,
+            // whether it came from DHCP, a manual setting or an RA.
+            hasGateway = pCurrAddresses->FirstGatewayAddress != nullptr;
+            break;
+        }
+        pCurrAddresses = pCurrAddresses->Next;
+    }
+
+    FREE(pAddresses);
+    return hasGateway;
+}
+
+bool WindowsAPI_SRV::GetAdaptersAddressesResult::HasGateway()
+{
+    // True only when this adapter is confirmed to have a default gateway.
+    // Every other outcome answers false: no gateway, adapter not found,
+    // query failure, unsupported platform.
+    if (osMajorVersion < 6) {
+        bool result = HasGateway_Legacy(this->windows_LUID);
+        return result;
+    }
+
+    bool result = HasGateway_Modern(this->windows_LUID);
+    return result;
+}
+
 bool WindowsAPI_SRV::GetAdaptersAddressesResult::Connect()
 {
     if (connected) {
