@@ -55,7 +55,7 @@ and visible to hackers in the end
 What can be tolerated to be visible are regular LAN game traffic and online P2P game traffic  
 these basically are just character 3D axias and no means to hackers
 
-Details: `link to wiki page ARP attack`
+Details: [ARP attack experiment](https://github.com/mhtvsSFrpHdE/tinc-game/blob/main/wiki/ARP%20attack%20experiment.md)
 
 If you really want to have gateway on virtual network adapter  
-and you sure what you're doing, go to `link to wiki page How to use tinc`
+and you sure what you're doing, go to [How to use tinc directly](https://github.com/mhtvsSFrpHdE/tinc-game/blob/main/wiki/How%20to%20use%20tinc%20directly.md)
