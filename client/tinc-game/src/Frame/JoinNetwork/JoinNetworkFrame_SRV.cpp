@@ -229,7 +229,11 @@ void JoinNetworkFrame::API_SRV_JoinNetworkByRegister(std::wstring networkName, R
     }
 
     auto cprRequestUrl = ss::wstringToUtf8(urlBegin + wRegisterRequestUrl);
-    cpr::Response response = cpr::Get(cpr::Url{ cprRequestUrl });
+    // When ping to server is 572 ms, cpr::Get cost 5.09 seconds to return
+    // 10 second should fit most situations
+    cpr::Response response = cpr::Get(
+        cpr::Url{ cprRequestUrl },
+        cpr::Timeout{ std::chrono::milliseconds(10000) });
     if (response.error) {
         auto result = ReturnValue<JoinNetworkResult>();
         result.returnBody.messageEnum = JoinNetworkResult::Enum::RegisterFailed;

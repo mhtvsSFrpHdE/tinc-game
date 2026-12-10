@@ -263,7 +263,6 @@ void MainFrame::OnClose(wxCloseEvent& event)
     event.Skip();
 }
 
-#include "resource/DebugLog_SRV.h"
 void PerNetworkData::IpReportThread()
 {
     // First 20 seconds

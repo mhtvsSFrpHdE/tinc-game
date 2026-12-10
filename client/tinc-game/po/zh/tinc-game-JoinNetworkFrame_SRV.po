@@ -18,6 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
 
-#: src/Frame/JoinNetwork/JoinNetworkFrame_SRV.cpp:260
+#: src/Frame/JoinNetwork/JoinNetworkFrame_SRV.cpp:264
 msgid "Failed to parse response json"
 msgstr "解析json响应结果失败"
