@@ -16,6 +16,31 @@ void Lock_SRV::UiThreadScheduler::Wait()
     unlocked = false;
 }
 
+void Lock_SRV::Semaphore::Notify(std::mutex& mutex, std::condition_variable& cb, bool& unlocked)
+{
+    {
+        std::lock_guard<std::mutex> lockGuard(mutex);
+        unlocked = true;
+    }
+    cb.notify_all();
+}
+
+void Lock_SRV::Semaphore::Wait(std::mutex& mutex, std::condition_variable& cb, bool& unlocked)
+{
+    std::unique_lock<std::mutex> ulock(mutex);
+    cb.wait(ulock, [&] { return unlocked; });
+    unlocked = false;
+}
+
+bool Lock_SRV::Semaphore::WaitFor(std::mutex& mutex, std::condition_variable& cb, bool& unlocked,
+    std::chrono::milliseconds timeout)
+{
+    std::unique_lock<std::mutex> ulock(mutex);
+    bool notified = cb.wait_for(ulock, timeout, [&] { return unlocked; });
+    unlocked = false;
+    return notified;
+}
+
 Lock_SRV::ByReferenceTest::ByReferenceTest()
 {
 }

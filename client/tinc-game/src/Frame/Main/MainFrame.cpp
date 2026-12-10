@@ -263,34 +263,45 @@ void MainFrame::OnClose(wxCloseEvent& event)
     event.Skip();
 }
 
+#include "resource/DebugLog_SRV.h"
 void PerNetworkData::IpReportThread()
 {
-    const long long sleepStepMs = 200;
-    const long long secondInMs = sleepStepMs * 5;
-    const long long totalSleepTimeSec = secondInMs * 20;
-    long long sleeped = 0;
+    // First 20 seconds
+    //     Every 1 second, check gateway and report IP to TextCtrl 
+    // After 20 seconds
+    //     Every 5 seconds, only check gateway
+
+    const std::chrono::milliseconds fastInterval(1000);
+    const std::chrono::milliseconds slowInterval(5000);
+    const int fastPhasePasses = 20;
+    int fastPhaseElapsed = 0;
+    std::chrono::milliseconds interval = fastInterval;
 
     while (connected) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(sleepStepMs));
-        sleeped = sleeped + sleepStepMs;
+        if (requestIpReportThreadStop) {
+            return;
+        }
+
+        (void)Lock_SRV::Semaphore::WaitFor(ipReportMutex, ipReportCv, ipReportUnlocked, interval);
+
         if (requestIpReportThreadStop) {
             return;
         }
         if (connected == false) {
             return;
         }
-        if (sleeped > totalSleepTimeSec) {
-            return;
-        }
-        if (sleeped % secondInMs != 0) {
-            continue;
-        }
         if (tincProcess == nullptr) {
             continue;
         }
+
         tap->HasGateway();
         if (tap->hasGateway) {
             tincProcess->terminate();
+        }
+
+        bool fastPhase = fastPhaseElapsed < fastPhasePasses;
+        if (fastPhase == false) {
+            continue;
         }
 
         std::vector<std::string> result;
@@ -319,6 +330,11 @@ void PerNetworkData::IpReportThread()
                 ipTextCtrlL->SetInsertionPointEnd();
             }
             });
+
+        fastPhaseElapsed++;
+        if (fastPhaseElapsed >= fastPhasePasses) {
+            interval = slowInterval;
+        }
     }
 }
 
@@ -327,6 +343,10 @@ void PerNetworkData::JoinAndResetIpReportThread()
     auto ipReportThreadW = std::weak_ptr<std::thread>(ipReportThread);
     if (auto ipReportThreadL = ipReportThreadW.lock()) {
         requestIpReportThreadStop = true;
+        // Wakes the thread out of WaitFor immediately instead of letting the
+        // current interval run out. Without this a Disconnect during the slow
+        // phase would block the UI thread for up to five seconds.
+        Lock_SRV::Semaphore::Notify(ipReportMutex, ipReportCv, ipReportUnlocked);
         if (ipReportThreadL && ipReportThreadL->joinable()) {
             ipReportThreadL->join();
         }

@@ -2,6 +2,8 @@
 #include <memory>
 #include <vector>
 #include <unordered_map>
+#include <mutex>
+#include <condition_variable>
 #include <boost/process.hpp>
 #include <wx/wx.h>
 #include "../../Service/Networks_SRV.h"
@@ -41,6 +43,9 @@ struct PerNetworkData {
     PerNetworkData& operator=(const PerNetworkData&) = delete; // Delete copy assignment operator
 
     bool requestIpReportThreadStop = false;
+    std::mutex ipReportMutex;
+    std::condition_variable ipReportCv;
+    bool ipReportUnlocked = false;
     void IpReportThread();
     /// <summary>
     /// This function only for reuse piece of code
@@ -49,9 +54,10 @@ struct PerNetworkData {
     /// 1. Get a weak reference to shared_ptr<thread>
     /// 2. Lock weak_ptr/shared_ptr lifecycle
     /// 3. Request thread to stop
-    /// 4. Check nullptr, joinable by first, then join
-    /// 5. Reset request thread to stop variable
-    /// 6. Reset shared_ptr to make it store nullptr
+    /// 4. Wake it up so a long sleep ends now
+    /// 5. Check nullptr, joinable by first, then join
+    /// 6. Reset request thread to stop variable
+    /// 7. Reset shared_ptr to make it store nullptr
     /// </summary>
     void JoinAndResetIpReportThread();
     std::shared_ptr<std::thread> ipReportThread;

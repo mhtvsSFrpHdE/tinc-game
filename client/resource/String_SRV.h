@@ -62,6 +62,7 @@ namespace String_SRV
 
     const std::wstring doubleQuotes = L"\"";
     const std::wstring newLine = L"\n";
+    const std::string sNewLine = "\n";
     const std::wstring space = L" ";
     const std::wstring ellipses = L"...";
     const std::wstring emptyString = L"";
