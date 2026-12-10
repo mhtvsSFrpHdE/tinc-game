@@ -142,37 +142,25 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
         }
         perNetworkData->tincProcess->wait();
         perNetworkData->requestIpReportThreadStop = true;
+        if (perNetworkData->tap->hasGateway) {
+            result.success = false;
+            result.returnBody.messageEnum = ConnectToNetworkResult::Enum::Cyberattack;
+        }
     }
     catch (...) {
-        CallAfter(&MainFrame::API_UI_SetDisconnectStatus, false, perNetworkData);
-
         result.returnBody.messageEnum = ConnectToNetworkResult::Enum::TincNotExist;
-        CallAfter(&MainFrame::API_UI_EndConnectToNetwork, result, perNetworkData);
-
-        return;
     }
+
     CallAfter(&MainFrame::API_UI_SetDisconnectStatus, false, perNetworkData);
-
     if (result.success == false) {
-        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TapNotFound) {
-            CallAfter(&MainFrame::API_UI_EndConnectToNetwork, result, perNetworkData);
-            return;
+        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::Other) {
+            std::wstringstream messageStringStream;
+            for (auto& line : cb) {
+                messageStringStream << line;
+            }
+            result.returnBody.messageString = messageStringStream.str();
         }
-        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::RefusedByTincServer) {
-            CallAfter(&MainFrame::API_UI_EndConnectToNetwork, result, perNetworkData);
-            return;
-        }
-
-        std::wstringstream messageStringStream;
-        for (auto& line : cb) {
-            messageStringStream << line;
-        }
-        result.returnBody.messageEnum = ConnectToNetworkResult::Enum::Other;
-        result.returnBody.messageString = messageStringStream.str();
-        CallAfter(&MainFrame::API_UI_EndConnectToNetwork, result, perNetworkData);
-        return;
     }
-
     CallAfter(&MainFrame::API_UI_EndConnectToNetwork, result, perNetworkData);
     return;
 }
@@ -297,12 +285,18 @@ void MainFrame::API_UI_EndConnectToNetwork(ReturnValue<ConnectToNetworkResult> r
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TincNotExist) {
             errorMessage << _("Installation corroupted, tinc.exe or tincd.exe may not exist") << std::endl;
         }
+        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TapNotFound) {
+            errorMessage << _("Selected virtual network adapter not exist, may be rename or uninstalled\nRun Networks - Reload to update virtual network adapter list") << std::endl;
+        }
+        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::Cyberattack) {
+            errorMessage << _("Cyberattack is happening in this network")
+                << std::endl << _("Somebody is trying to steal your money and bank password")
+                << std::endl << _("Wait for a while and connect again to see if hacker is leaved")
+                << std::endl << _("Or contact your network administrator");
+        }
         if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::Other) {
             errorMessage << _("Unknown error:") << std::endl
                 << result.returnBody.messageString;
-        }
-        if (result.returnBody.messageEnum == ConnectToNetworkResult::Enum::TapNotFound) {
-            errorMessage << _("Selected virtual network adapter not exist, may be rename or uninstalled\nRun Networks - Reload to update virtual network adapter list") << std::endl;
         }
 
         wxMessageDialog(this, errorMessage.str()).ShowModal();

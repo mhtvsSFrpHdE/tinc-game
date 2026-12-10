@@ -16,6 +16,7 @@ struct ConnectToNetworkResult {
         RefusedByTincServer,
         TincNotExist,
         TapNotFound,
+        Cyberattack,
         Other
     };
     Enum messageEnum = Enum::Other;

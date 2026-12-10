@@ -538,18 +538,17 @@ bool HasGateway_Modern(std::string windows_LUID)
     return hasGateway;
 }
 
-bool WindowsAPI_SRV::GetAdaptersAddressesResult::HasGateway()
+void WindowsAPI_SRV::GetAdaptersAddressesResult::HasGateway()
 {
     // True only when this adapter is confirmed to have a default gateway.
     // Every other outcome answers false: no gateway, adapter not found,
     // query failure, unsupported platform.
     if (osMajorVersion < 6) {
-        bool result = HasGateway_Legacy(this->windows_LUID);
-        return result;
+        this->hasGateway = HasGateway_Legacy(this->windows_LUID);
+        return;
     }
 
-    bool result = HasGateway_Modern(this->windows_LUID);
-    return result;
+    this->hasGateway = HasGateway_Modern(this->windows_LUID);
 }
 
 bool WindowsAPI_SRV::GetAdaptersAddressesResult::Connect()
