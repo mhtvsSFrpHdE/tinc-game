@@ -5,6 +5,9 @@ set(CMAKE_CXX_STANDARD 11)
 
 # Solution tinc-game
 project(tinc-game)
+if(WIN32)
+    add_compile_definitions(WIN32_LEAN_AND_MEAN)
+endif()
 
 if(MSVC)
     # Static link
