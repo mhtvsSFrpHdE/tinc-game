@@ -2,6 +2,9 @@
 #include <mutex>
 #include <condition_variable>
 #include <chrono>
+#ifdef BOOST_EXPERMENTAL_SEMAPHORE
+#include <boost/interprocess/sync/interprocess_semaphore.hpp>
+#endif
 
 namespace Lock_SRV
 {
@@ -27,6 +30,19 @@ namespace Lock_SRV
         bool unlocked = false;
     };
 
+#ifdef BOOST_EXPERMENTAL_SEMAPHORE
+    class BoostUiThreadScheduler {
+        BoostUiThreadScheduler() {}
+        BoostUiThreadScheduler(const UiThreadScheduler&) = delete;
+        BoostUiThreadScheduler& operator=(const UiThreadScheduler&) = delete;
+        void NotifyOne();
+        void Wait();
+        bool WaitFor(long timeout);
+    private:
+        boost::interprocess::interprocess_semaphore semaphore{ 0 };
+    };
+#endif
+
     /// <summary>
     /// Implement <semaphore> in C++ 11
     /// Or called how to use condition_variable correctly
@@ -40,7 +56,7 @@ namespace Lock_SRV
     ///     Semaphore::Notify(featureNameMutex, featureNameCv, featureNameUnlocked)    // <- Called in another thread cause Wait to return
     /// </summary>
     namespace Semaphore {
-        void Notify(std::mutex& mutex, std::condition_variable& cb, bool& unlocked);
+        void NotifyOne(std::mutex& mutex, std::condition_variable& cb, bool& unlocked);
         void Wait(std::mutex& mutex, std::condition_variable& cb, bool& unlocked);
         bool WaitFor(std::mutex& mutex, std::condition_variable& cb, bool& unlocked,
             std::chrono::milliseconds timeout);

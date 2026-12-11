@@ -345,7 +345,7 @@ void PerNetworkData::JoinAndResetIpReportThread()
         // Wakes the thread out of WaitFor immediately instead of letting the
         // current interval run out. Without this a Disconnect during the slow
         // phase would block the UI thread for up to five seconds.
-        Lock_SRV::Semaphore::Notify(ipReportMutex, ipReportCv, ipReportUnlocked);
+        Lock_SRV::Semaphore::NotifyOne(ipReportMutex, ipReportCv, ipReportUnlocked);
         if (ipReportThreadL && ipReportThreadL->joinable()) {
             ipReportThreadL->join();
         }
