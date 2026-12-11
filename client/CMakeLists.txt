@@ -5,18 +5,25 @@ set(CMAKE_CXX_STANDARD 11)
 
 # Solution tinc-game
 project(tinc-game)
-if(WIN32)
-    add_compile_definitions(WIN32_LEAN_AND_MEAN)
-endif()
 
-if(MSVC)
-    # Static link
-    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-elseif(MINGW)
-    # Static link
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
-    # Target Windows XP 2001 (No Service Packs required)
-    set(_WIN32_WINNT 0x0501)
+if(WIN32)
+    # "windows.h"
+    add_compile_definitions(WIN32_LEAN_AND_MEAN)
+    # Unicode
+    add_compile_definitions(UNICODE _UNICODE)
+    if(MINGW)
+        # Static link
+        set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
+        # Target Windows XP 2001 (No Service Packs required)
+        set(_WIN32_WINNT 0x0501)
+    elseif(MSVC)
+        # Unicode
+        add_compile_options(/utf-8)
+        # Static link
+        set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+        # Target Windows 7 (No Service Packs required)
+        set(_WIN32_WINNT 0x0601)
+    endif()
 endif()
 
 # Boost
@@ -76,10 +83,6 @@ target_link_libraries("resource" PRIVATE
     Boost::headers
     ${wxWidgets_LIBRARIES}
 )
-if(MSVC)
-    # Target Windows 7 (SP1 not required)
-    target_compile_definitions("resource" PRIVATE _WIN32_WINNT=0x0601)
-endif()
 
 # Project tinc-game
 add_executable("tinc-game" WIN32)
@@ -102,10 +105,6 @@ target_link_libraries("tinc-game" PRIVATE
     iphlpapi
     setupapi
 )
-if(MSVC)
-    # Target Windows 7 (SP1 not required)
-    target_compile_definitions("tinc-game" PRIVATE _WIN32_WINNT=0x0601)
-endif()
 add_app_manifest("tinc-game")
 
 # Project updater
@@ -125,8 +124,4 @@ target_link_libraries("updater" PRIVATE
     ${wxWidgets_LIBRARIES}
     psapi
 )
-if(MSVC)
-    # Target Windows 7 (SP1 not required)
-    target_compile_definitions("updater" PRIVATE _WIN32_WINNT=0x0601)
-endif()
 add_app_manifest("updater")

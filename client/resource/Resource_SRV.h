@@ -1,6 +1,10 @@
 #pragma once
 #include "ReturnValue.h"
 
+#if !defined(UNICODE) || !defined(_UNICODE)
+#error "UNICODE and _UNICODE are NOT defined!"
+#endif
+
 /// <summary>
 /// If something is reused many times, make it Resource_SRV to
 /// - Avoid copy paste / type error
