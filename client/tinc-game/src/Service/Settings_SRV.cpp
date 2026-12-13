@@ -163,6 +163,7 @@ bool Settings_SRV::LoadConfigFile()
                         }
 
                         // New default value
+                        networksConfig->Write(sk::network_enableCyberattackDetect(networkName), sdn::enableCyberattackDetect);
                         networksConfig->Write(sk::network_announceExternalAddress(networkName), sdn::announceExternalAddress);
                         networksConfig->Write(sk::network_externalAddress(networkName), sdn::externalAddress);
                         networksConfig->Write(sk::network_externalPort(networkName), sdn::externalPort);
@@ -262,6 +263,15 @@ wxString SettingKeys_Networks::network_setMetric(wxString networkName)
     auto result = network(networkName) + keyName;
     return result;
 }
+
+wxString SettingKeys_Networks::network_enableCyberattackDetect(wxString networkName)
+{
+    const wxString keyName = wxT("EnableCyberattackDetect");
+
+    auto result = network(networkName) + keyName;
+    return result;
+}
+
 wxString SettingKeys_Networks::network_announceExternalAddress(wxString networkName)
 {
     const wxString keyName = wxT("AnnounceExternalAddress");

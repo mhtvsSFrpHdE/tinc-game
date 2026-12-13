@@ -48,6 +48,13 @@ void EditNetworkFrame::Init_CreateControls()
         auto setMetric = ss::networksConfig->ReadBool(setMetricSettingsKey, sdn::setMetric);
         setMetricCheckBox->SetValue(setMetric);
     }
+    enableCyberattackDetectCheckBox = new wxCheckBox(rootPanel, wxID_ANY, _("Enable cyberattack detect"));
+    enableCyberattackDetectCheckBox->Bind(wxEVT_CHECKBOX, &EditNetworkFrame::OnEnableCyberattackCheckBoxClick, this);
+    {
+        auto enableCyberattackDetectSettingsKey = SettingKeys_Networks::network_enableCyberattackDetect(_network->networkName);
+        auto enableCyberattackDetect = ss::networksConfig->ReadBool(enableCyberattackDetectSettingsKey, sdn::enableCyberattackDetect);
+        enableCyberattackDetectCheckBox->SetValue(enableCyberattackDetect);
+    }
     listenPortNumberStaticText = new wxStaticText(rootPanel, wxID_ANY, _("Listen port (0-65535):"));
     listenPortNumberComboBox = new wxComboBox(rootPanel, wxID_ANY);
     {
@@ -94,7 +101,7 @@ void EditNetworkFrame::Init_Layout()
 {
     namespace ls = Layout_SRV;
 
-    SetMinClientSize(wxSize(290, 330));
+    SetMinClientSize(wxSize(290, 340));
 
     wxBoxSizer* rootSizer = new wxBoxSizer(wxVERTICAL);
     rootPanel->SetSizer(rootSizer);
@@ -112,6 +119,8 @@ void EditNetworkFrame::Init_Layout()
     rootSizer->Add(showDetailedLiveLogCheckBox, 0, wxLEFT, ls::SpaceToFrameBorder);
     ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
     rootSizer->Add(setMetricCheckBox, 0, wxLEFT, ls::SpaceToFrameBorder);
+    ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
+    rootSizer->Add(enableCyberattackDetectCheckBox, 0, wxLEFT, ls::SpaceToFrameBorder);
     ls::AddFixedSpacer(wxTOP, ls::SpaceBetweenControl, rootSizer);
 
     wxBoxSizer* listenPortSizer = new wxBoxSizer(wxHORIZONTAL);
@@ -233,6 +242,29 @@ void EditNetworkFrame::OnGameModeCheckBoxClick(wxCommandEvent& event)
     }
 }
 
+void EditNetworkFrame::OnEnableCyberattackCheckBoxClick(wxCommandEvent& event)
+{
+    namespace ss = String_SRV;
+
+    auto value = enableCyberattackDetectCheckBox->GetValue();
+    if (value == false) {
+        auto hint = _("Layer 2 network is insecure")
+            + ss::newLine
+            + ss::newLine + _("Hackers CAN steal your money and bank password and has proved")
+            + ss::newLine + _("Only turn this off if you must have custom gateway or DNS")
+            + ss::newLine + _("And you know what you're doing")
+            + ss::newLine
+            + ss::newLine + _("Never turn this off when connecting to a public Tinc network")
+            + ss::newLine + _("Still insist disable cybetattack detect?");
+        auto askResult = wxMessageBox(hint, _("WARNING"), wxYES_NO | wxICON_ERROR, this);
+        if (askResult == wxNO)
+        {
+            enableCyberattackDetectCheckBox->SetValue(true);
+            return;
+        }
+    }
+}
+
 void EditNetworkFrame::OnAnnounceExternalAddressCheckBoxClick(wxCommandEvent& event)
 {
     namespace ss = String_SRV;
@@ -311,6 +343,10 @@ void EditNetworkFrame::OnConfirmButtonClick(wxCommandEvent& event)
     auto setMetricSettingsKey = SettingKeys_Networks::network_setMetric(_network->networkName);
     auto setMetric = setMetricCheckBox->GetValue();
     ss::networksConfig->Write(setMetricSettingsKey, setMetric);
+
+    auto enableCyberattackDetectSettingsKey = SettingKeys_Networks::network_enableCyberattackDetect(_network->networkName);
+    auto enableCyberattackDetect = enableCyberattackDetectCheckBox->GetValue();
+    ss::networksConfig->Write(enableCyberattackDetectSettingsKey, enableCyberattackDetect);
 
     auto gameModeSettingsKey = SettingKeys_Networks::network_gameMode(_network->networkName);
     ss::networksConfig->Write(gameModeSettingsKey, gameMode);

@@ -657,9 +657,6 @@ bool HasThreat_Modern(std::string windows_LUID, bool* hasGatewayResult, bool* ha
 
 void WindowsAPI_SRV::GetAdaptersAddressesResult::HasThreat()
 {
-    bool hasGateway = false;
-    bool hasDns = false;
-
     if (osMajorVersion < 6) {
         (void)HasThreat_Legacy(this->windows_LUID, &hasGateway, &hasDns);
     }

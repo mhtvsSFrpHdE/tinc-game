@@ -216,8 +216,15 @@ void MainFrame::OnIpCopyAndRefreshButtonClick(wxCommandEvent& evt)
 
 void MainFrame::OnNetworkConnected(PerNetworkData* perNetworkData)
 {
+    namespace ss = Settings_SRV;
+    namespace sdn = SettingDefaultValue_Networks;
+
     perNetworkData->connectButton->Enable(false);
     perNetworkData->connected = true;
+
+    auto enableCyberattackDetectSettingsKey = SettingKeys_Networks::network_enableCyberattackDetect(perNetworkData->network.networkName);
+    auto enableCyberattackDetect = ss::networksConfig->ReadBool(enableCyberattackDetectSettingsKey, sdn::enableCyberattackDetect);
+    perNetworkData->enableCyberattackDetect = enableCyberattackDetect;
 
     perNetworkData->JoinAndResetIpReportThread();
     perNetworkData->ipReportThread = std::shared_ptr<std::thread>(new std::thread(&PerNetworkData::IpReportThread, perNetworkData));
@@ -266,12 +273,12 @@ void MainFrame::OnClose(wxCloseEvent& event)
 void PerNetworkData::IpReportThread()
 {
     // First 20 seconds
-    //     Every 1 second, check gateway and report IP to TextCtrl 
+    //     Every 1 second, check threat and report IP to TextCtrl 
     // After 20 seconds
-    //     Every 5 seconds, only check gateway
+    //     Every 5 seconds, only check threat, DNS
 
-    const std::chrono::milliseconds fastInterval(1000);
-    const std::chrono::milliseconds slowInterval(5000);
+    const std::chrono::milliseconds fastInterval(1 * 1000);
+    const std::chrono::milliseconds slowInterval(5 * 1000);
     const int fastPhasePasses = 20;
     int fastPhaseElapsed = 0;
     std::chrono::milliseconds interval = fastInterval;
@@ -292,10 +299,11 @@ void PerNetworkData::IpReportThread()
         if (tincProcess == nullptr) {
             continue;
         }
-
-        tap->HasThreat();
-        if (tap->hasThreat) {
-            tincProcess->terminate();
+        if (enableCyberattackDetect) {
+            tap->HasThreat();
+            if (tap->hasThreat) {
+                tincProcess->terminate();
+            }
         }
 
         bool fastPhase = fastPhaseElapsed < fastPhasePasses;

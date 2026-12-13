@@ -17,6 +17,8 @@ namespace WindowsAPI_SRV
         void Disconnect();
     private:
         bool connected = false;
+        bool hasGateway = true;
+        bool hasDns = true;
     public:
         bool hasThreat = true;
     };

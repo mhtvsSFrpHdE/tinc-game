@@ -42,6 +42,7 @@ struct PerNetworkData {
     PerNetworkData(const PerNetworkData&) = delete; // Delete copy constructor
     PerNetworkData& operator=(const PerNetworkData&) = delete; // Delete copy assignment operator
 
+    bool enableCyberattackDetect = true;
     bool requestIpReportThreadStop = false;
     std::mutex ipReportMutex;
     std::condition_variable ipReportCv;

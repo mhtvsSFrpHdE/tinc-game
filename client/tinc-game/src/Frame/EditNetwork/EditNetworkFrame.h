@@ -23,6 +23,8 @@ private:
     void OnGameModeCheckBoxClick(wxCommandEvent& event);
     wxCheckBox* autoConnectOnStartCheckBox;
     wxCheckBox* showDetailedLiveLogCheckBox;
+    wxCheckBox* enableCyberattackDetectCheckBox;
+    void OnEnableCyberattackCheckBoxClick(wxCommandEvent& event);
     wxCheckBox* setMetricCheckBox;
     wxStaticText* listenPortNumberStaticText;
     wxComboBox* listenPortNumberComboBox;
