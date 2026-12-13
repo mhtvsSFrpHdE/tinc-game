@@ -24,6 +24,8 @@ if(WIN32)
         # Target Windows 7 (No Service Packs required)
         set(_WIN32_WINNT 0x0601)
     endif()
+    # Fix "sdkddkver.h" warning
+    add_compile_definitions(_WIN32_WINNT=${_WIN32_WINNT})
 endif()
 
 # Boost

@@ -293,8 +293,8 @@ void PerNetworkData::IpReportThread()
             continue;
         }
 
-        tap->HasGateway();
-        if (tap->hasGateway) {
+        tap->HasThreat();
+        if (tap->hasThreat) {
             tincProcess->terminate();
         }
 

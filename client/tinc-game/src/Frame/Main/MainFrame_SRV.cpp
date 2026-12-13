@@ -142,7 +142,7 @@ void MainFrame::API_SRV_ConnectToNetwork(PerNetworkData* perNetworkData)
         }
         perNetworkData->tincProcess->wait();
         perNetworkData->requestIpReportThreadStop = true;
-        if (perNetworkData->tap->hasGateway) {
+        if (perNetworkData->tap->hasThreat) {
             result.success = false;
             result.returnBody.messageEnum = ConnectToNetworkResult::Enum::Cyberattack;
         }

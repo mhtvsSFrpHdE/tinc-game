@@ -11,14 +11,14 @@ namespace WindowsAPI_SRV
         std::string windows_LUID;
         bool IsLoopback();
         bool IsTap();
-        void HasGateway();
+        void HasThreat();
         bool Available();
         bool Connect();
         void Disconnect();
     private:
         bool connected = false;
     public:
-        bool hasGateway = true;
+        bool hasThreat = true;
     };
 
     // Return device instance path such as "ROOT\NET\0002" (same as tapinstall hwid),

@@ -1,6 +1,8 @@
 #include <vector>
 
 #include <winsock2.h>
+// sockaddr_in6, for telling the IPv6 DNS placeholder apart from a real server
+#include <ws2tcpip.h>
 #include <windows.h>
 #include <iphlpapi.h>
 #include <guiddef.h>
@@ -426,10 +428,67 @@ static const DWORD osMajorVersion = []
         return info.dwMajorVersion;
     }();
 
+// Windows reports a placeholder DNS list instead of an empty one when an adapter has no
+// DNS server configured: fec0:0:0:ffff::1, ::2 and ::3, the site local site-locals that
+// exist for legacy reasons and are never a real resolver. Every inactive adapter reports
+// them, so counting entries without filtering makes every machine look compromised.
+// A real IPv6 DNS server can never be one of these three.
+bool IsPlaceholderDnsAddress(const SOCKET_ADDRESS& address)
+{
+    if (address.lpSockaddr == nullptr) {
+        return true;
+    }
+    if (address.lpSockaddr->sa_family != AF_INET6) {
+        // The IPv4 side has no such placeholder; an empty string is filtered by the caller
+        return false;
+    }
+
+    const sockaddr_in6* address6 = reinterpret_cast<const sockaddr_in6*>(address.lpSockaddr);
+    if (address6->sin6_addr.u.Word[0] != 0xc0fe
+        || address6->sin6_addr.u.Word[1] != 0x0000
+        || address6->sin6_addr.u.Word[2] != 0x0000
+        || address6->sin6_addr.u.Word[3] != 0xffff) {
+        return false;
+    }
+
+    // fec0:0:0:ffff:0:0:0:1 through ::3
+    for (int index = 4; index < 7; index++) {
+        if (address6->sin6_addr.u.Word[index] != 0x0000) {
+            return false;
+        }
+    }
+
+    return address6->sin6_addr.u.Word[7] >= 0x0100 && address6->sin6_addr.u.Word[7] <= 0x0300;
+}
+
+// True when any entry of this linked list is a DNS server that is not the placeholder above
+bool HasRealDnsServer(PIP_ADAPTER_DNS_SERVER_ADDRESS pFirstDnsServer)
+{
+    PIP_ADAPTER_DNS_SERVER_ADDRESS pDnsServer = pFirstDnsServer;
+    while (pDnsServer) {
+        if (IsPlaceholderDnsAddress(pDnsServer->Address) == false) {
+            return true;
+        }
+        pDnsServer = pDnsServer->Next;
+    }
+    return false;
+}
+
 // Windows XP and Server 2003 do not recognise GAA_FLAG_INCLUDE_GATEWAYS, and
 // IP_ADAPTER_ADDRESSES there cannot carry gateway entries at all.
 // IP_ADAPTER_INFO::GatewayList is the only IPv4 gateway source on those systems.
-bool HasGateway_Legacy(std::string windows_LUID)
+//
+// IP_ADAPTER_INFO has no DNS field on any version, so the legacy query cannot see DNS at
+// all. The second call below asks IP_ADAPTER_ADDRESSES instead, which does carry
+// FirstDnsServerAddress on Windows XP and later, without asking for gateways.
+//
+// The *_LH layout is used for that second call because it is the one that keeps
+// IP_ADAPTER_DNS_SERVER_ADDRESS_XP pointers and has the same shape as the XP layout for
+// everything read here. Only the XP layout can be named directly when _WIN32_WINNT is
+// below 0x0600, but naming _LH keeps this function readable next to HasThreat_Modern.
+// Both branches read the flags for the adapter they already matched by AdapterName,
+// so walking its DNS list is the only thing done with the layout.
+bool HasThreat_Legacy(std::string windows_LUID, bool* hasGatewayResult, bool* hasDnsResult)
 {
     IP_ADAPTER_INFO* pAdapterInfo = (IP_ADAPTER_INFO*)malloc(sizeof(IP_ADAPTER_INFO));
     if (pAdapterInfo == nullptr) {
@@ -478,19 +537,69 @@ bool HasGateway_Legacy(std::string windows_LUID)
     }
 
     free(pAdapterInfo);
-    return hasGateway;
+
+    *hasGatewayResult = hasGateway;
+
+    // The DNS half, from the query that actually carries DNS entries.
+    // GAA_FLAG_INCLUDE_PREFIX is kept because the Vista layout needs it to be the one
+    // picked, and AF_INET is enough: Windows XP has no IPv6 DNS server setting to read.
+    const ULONG dnsFlags = GAA_FLAG_INCLUDE_PREFIX;
+    const ULONG dnsFamily = AF_INET;
+
+    ULONG dnsBufLen = 15000;
+    const int MAX_TRIES = 3;
+    PIP_ADAPTER_ADDRESSES_LH pAddresses = nullptr;
+    DWORD dnsRetVal = ERROR_BUFFER_OVERFLOW;
+
+    for (int iteration = 0; iteration < MAX_TRIES; iteration++) {
+        pAddresses = (PIP_ADAPTER_ADDRESSES_LH)MALLOC(dnsBufLen);
+        if (pAddresses == nullptr) {
+            *hasDnsResult = false;
+            return true;
+        }
+
+        dnsRetVal = GetAdaptersAddresses(dnsFamily, dnsFlags, nullptr, (PIP_ADAPTER_ADDRESSES)pAddresses, &dnsBufLen);
+        if (dnsRetVal != ERROR_BUFFER_OVERFLOW) {
+            break;
+        }
+
+        FREE(pAddresses);
+        pAddresses = nullptr;
+    }
+
+    bool hasDns = false;
+    if (dnsRetVal == NO_ERROR) {
+        PIP_ADAPTER_ADDRESSES_LH pCurrAddresses = pAddresses;
+        while (pCurrAddresses) {
+            if (windows_LUID == pCurrAddresses->AdapterName) {
+                // Any real entry means this adapter offers a DNS server, whatever handed it
+                // over. The fec0:0:0:ffff:: placeholders are not a DNS server, see above.
+                hasDns = HasRealDnsServer(pCurrAddresses->FirstDnsServerAddress);
+                break;
+            }
+            pCurrAddresses = pCurrAddresses->Next;
+        }
+    }
+
+    if (pAddresses) {
+        FREE(pAddresses);
+    }
+
+    *hasDnsResult = hasDns;
+    return true;
 }
 
 // Vista and later, IPv4 and IPv6 in one query.
 // AF_UNSPEC is used on purpose: the gateway list carries SOCKET_ADDRESS entries
 // whose sa_family distinguishes IPv4 from IPv6, so a Router Advertisement that
-// installed an IPv6 default route shows up here as well.
+// installed an IPv6 default route shows up here as well. The DNS list works the same way,
+// which is what makes an IPv6 DNS server from a Router Advertisement or DHCPv6 visible.
 //
 // The "_LH" (Vista layout) struct is named explicitly. When _WIN32_WINNT is below
 // 0x0600, as it is for the Windows XP build, IP_ADAPTER_ADDRESSES aliases the XP
 // layout, which has no FirstGatewayAddress member. Only Windows Vista and later
 // reach this function, so the Vista layout is the correct one to read.
-bool HasGateway_Modern(std::string windows_LUID)
+bool HasThreat_Modern(std::string windows_LUID, bool* hasGatewayResult, bool* hasDnsResult)
 {
     const ULONG flags = GAA_FLAG_INCLUDE_PREFIX | GAA_FLAG_INCLUDE_GATEWAYS;
     const ULONG family = AF_UNSPEC;
@@ -523,32 +632,42 @@ bool HasGateway_Modern(std::string windows_LUID)
     }
 
     bool hasGateway = false;
+    bool hasDns = false;
     PIP_ADAPTER_ADDRESSES_LH pCurrAddresses = pAddresses;
     while (pCurrAddresses) {
         if (windows_LUID == pCurrAddresses->AdapterName) {
             // Any entry here means this adapter owns a default route,
             // whether it came from DHCP, a manual setting or an RA.
             hasGateway = pCurrAddresses->FirstGatewayAddress != nullptr;
+            // Any real entry here means this adapter offers a DNS server, again whatever
+            // handed it over: DHCP, DHCPv6, an RA, or a manual setting.
+            // The fec0:0:0:ffff:: placeholders are not a DNS server, see above.
+            hasDns = HasRealDnsServer(pCurrAddresses->FirstDnsServerAddress);
             break;
         }
         pCurrAddresses = pCurrAddresses->Next;
     }
 
     FREE(pAddresses);
-    return hasGateway;
+
+    *hasGatewayResult = hasGateway;
+    *hasDnsResult = hasDns;
+    return true;
 }
 
-void WindowsAPI_SRV::GetAdaptersAddressesResult::HasGateway()
+void WindowsAPI_SRV::GetAdaptersAddressesResult::HasThreat()
 {
-    // True only when this adapter is confirmed to have a default gateway.
-    // Every other outcome answers false: no gateway, adapter not found,
-    // query failure, unsupported platform.
+    bool hasGateway = false;
+    bool hasDns = false;
+
     if (osMajorVersion < 6) {
-        this->hasGateway = HasGateway_Legacy(this->windows_LUID);
-        return;
+        (void)HasThreat_Legacy(this->windows_LUID, &hasGateway, &hasDns);
+    }
+    else {
+        (void)HasThreat_Modern(this->windows_LUID, &hasGateway, &hasDns);
     }
 
-    this->hasGateway = HasGateway_Modern(this->windows_LUID);
+    this->hasThreat = hasGateway || hasDns;
 }
 
 bool WindowsAPI_SRV::GetAdaptersAddressesResult::Connect()
