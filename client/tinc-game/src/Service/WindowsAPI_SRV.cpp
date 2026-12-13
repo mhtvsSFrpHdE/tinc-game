@@ -14,6 +14,14 @@
 
 #include "WindowsAPI_SRV.h"
 
+// Calling this file's functions from a throwaway test program can fail for a reason that
+// has nothing to do with the functions: a program that never touched networking has not
+// loaded IPHLPAPI.dll, so GetModuleHandleW(L"IPHLPAPI.dll") answers NULL, GetProcAddress
+// on it returns NULL, and calling through that null pointer is the crash. Anything that
+// reaches for an entry point by name has to fall back to LoadLibraryW.
+// Measured with a standalone harness: the call itself looked like a bad signature until
+// logging showed the NULL module first.
+
 #define MALLOC(x) HeapAlloc(GetProcessHeap(), 0, (x))
 #define FREE(x) HeapFree(GetProcessHeap(), 0, (x))
 
@@ -412,6 +420,33 @@ bool WindowsAPI_SRV::GetAdaptersAddressesResult::Available()
 {
     return !connected;
 }
+
+// Platform trap found the hard way on this toolchain (MinGW 4.8.2):
+// neither _REENTRANT nor _MT tells the win32 thread model apart from the posix one.
+// MinGW defines _REENTRANT for both, and windows.h defines _MT by itself, so any
+// #if built on those two is dead code that looks like a working guard. The only real
+// way to find a win32-thread-built MinGW is at link time, on an undefined CreateEventW.
+// Measured, not assumed: do not add such a guard again.
+
+// Version trap, for the two adapters that always need a runtime split:
+// XPGETADAPTERSINFO / XP RTM layouts do not carry gateway entries at all, and
+// IP_ADAPTER_INFO carries no DNS field on ANY version, XP included. Do not try to
+// read DNS out of the legacy struct: the field simply is not there.
+// Everything else (DNS, gateways, adapter names) comes from GetAdaptersAddresses,
+// which exists since Windows XP, so the legacy branch still gets both by asking it.
+
+// Testing tip, measured on Windows 11 with administrator rights, because the first attempt
+// to trigger this detection concluded the opposite:
+//     route add 10.99.99.0 mask 255.255.255.0 127.0.0.1   FAILS, and says so:
+//         "The route addition failed: The parameter is incorrect."
+//     127.0.0.1 is not a valid next hop, so nothing reaches the table and HasThreat
+//     correctly reports clean. That is not the API being broken.
+//     route add 10.99.99.0 mask 255.255.255.0 172.16.1.1   works, if 172.16.1.1 is the
+//         gateway of an adapter that is actually up.
+//     route add 10.99.97.0 mask 255.255.255.0 0.0.0.0 if 24  makes an on-link route.
+// The message is easy to lose inside a test harness that redirects output, which is how
+// the first attempt ended up measured as "no notification", and then explained wrongly.
+// Check "route print -4" for the row before blaming the notification.
 
 // Windows major version of the running system, read once before WinMain.
 // 5 is Windows XP / Server 2003, 6 or above is Vista and later.
