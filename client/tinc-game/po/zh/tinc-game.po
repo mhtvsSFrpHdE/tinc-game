@@ -87,7 +87,7 @@ msgstr "未知错误： "
 msgid "Your command"
 msgstr "生成的命令"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:206
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:210
 msgid "About network settings"
 msgstr "关于网络设置"
 
@@ -106,21 +106,21 @@ msgstr ""
 "尽可能的“不用”这个功能，除非这个游戏真的对延迟敏感，或是你的运营商服务质量非"
 "常差"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:255
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:259
 msgid "And you know what you're doing"
 msgstr "并且你知道你在做什么"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:71
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:201
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:205
 msgid "Announce external address"
 msgstr "自定义外部地址"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:318
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:330
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:322
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:334
 msgid "Announce external address has enabled"
 msgstr "自定义外部地址已激活"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:310
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:314
 msgid "Announce external address must set to off"
 msgstr "自定义外部地址必须设为关闭"
 
@@ -132,7 +132,7 @@ msgstr ""
 "将“--debug=3”附加到tincd启动参数，显示更多网络活动信息，像是你正在连接到的用"
 "户，以及他们的外部IP地址"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:232
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:236
 msgid ""
 "As long as you are truly run games, data usage won't go wild, no one will be "
 "hurted"
@@ -143,11 +143,11 @@ msgstr "只要你真的在玩游戏，数据使用量不会无节制增长，不
 msgid "Auto connect on start"
 msgstr "启动时自动连接"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:228
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:232
 msgid "But high quality internet lane costs more and budget is limited"
 msgstr "但高质量互联网线路价格更贵而且预算有限"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:233
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:237
 msgid ""
 "Certain game like Garry's Mod are exception, they can cost hundureds GB "
 "instead"
@@ -164,25 +164,26 @@ msgid "Edit:"
 msgstr "修改："
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:51
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:195
 msgid "Enable cyberattack detect"
 msgstr "开启黑客攻击检测"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:227
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:231
 msgid "Enable game mode may brings lower network lantency and less packet lose"
 msgstr "激活游戏模式也许能带来更低的网络延迟和更低的丢包率"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:229
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:233
 msgid ""
 "Especally when you run too much traffic on free service may get your account "
 "banned"
 msgstr "尤其是当你在免费服务上消耗太多流量时可能导致你的帐号被封禁"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:319
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:323
 msgid "External address not filled"
 msgstr "未填写外部地址"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:304
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:309
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:308
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:313
 msgid "Game Mode has enabled"
 msgstr "游戏模式已激活"
 
@@ -192,11 +193,11 @@ msgstr "游戏模式已激活"
 msgid "Game mode"
 msgstr "游戏模式"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:231
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:235
 msgid "Games regularly cost less than 100 MB per hour"
 msgstr "游戏通常每小时消耗少于100MB流量"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:253
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:257
 msgid "Hackers CAN steal your money and bank password and has proved"
 msgstr "黑客**能够**偷走你的钱和银行卡密码，已有证据"
 
@@ -206,7 +207,7 @@ msgstr "黑客**能够**偷走你的钱和银行卡密码，已有证据"
 msgid "Help"
 msgstr "帮助"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:197
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:201
 msgid ""
 "If you don't have open port and just a regular player, set to 0 to use "
 "random port to increase UDP hole punching success rate. If you have "
@@ -228,7 +229,7 @@ msgstr ""
 "Windows系统的NetLimiter、Linux系统的nftables这样的工具来限制你的上传速度避免"
 "上传流量过大（被识别为PCDN）"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:203
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:207
 msgid ""
 "If your external address and port mismatch with listen port, most commonly "
 "because of using fatedier/frp (fast reverse proxy), you can add your "
@@ -239,23 +240,23 @@ msgstr ""
 "网穿透反向代理”时），你可以添加该外部地址和端口，从而允许其他Tinc客户端通过"
 "frp服务提供商所提供的地址，以直接路径与你建立连接"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:234
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:238
 msgid "In this case, please disable Game Mode"
 msgstr "在这种情况下，禁用游戏模式"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:331
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:335
 msgid "Invalid external port number"
 msgstr "无效的外部端口号"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:298
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:302
 msgid "Invalid listen port number"
 msgstr "无效的监听端口号"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:251
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:255
 msgid "Layer 2 network is insecure"
 msgstr "二层网络不安全"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:195
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:199
 msgid "Listen port"
 msgstr "监听端口号"
 
@@ -263,11 +264,11 @@ msgstr "监听端口号"
 msgid "Listen port (0-65535):"
 msgstr "监听端口号（0-65535）："
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:305
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:309
 msgid "Listen port must set to 0"
 msgstr "端口号必须设为0"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:274
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:278
 msgid "Make sure input valid IPv4 / IPv6 address or domain"
 msgstr "确保输入有效的IPv4、IPv6地址或域名"
 
@@ -281,11 +282,11 @@ msgstr ""
 "激活自动连接前进行一次手动连接到网络让软件知道网络和虚拟网卡之间的关系，否则"
 "每个网络将会尝试使用第一个可用的虚拟网卡"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:257
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:261
 msgid "Never turn this off when connecting to a public Tinc network"
 msgstr "连接到公共Tinc网络时永远不要关闭这项功能"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:254
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:258
 msgid "Only turn this off if you must have custom gateway or DNS"
 msgstr "只在你必须设置自定义网关或DNS时关闭检测"
 
@@ -317,21 +318,50 @@ msgstr ""
 "欢每次连接时设置，到“管理虚拟网卡”，那里有一个按钮让你可以永久设置跃点数，那"
 "么你可以在这里关闭然后以更快的速度连接到网络"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:258
-msgid "Still insist disable cybetattack detect?"
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:262
+msgid "Still insist disable cyberattack detect?"
 msgstr "仍然坚持关闭黑客攻击检测？"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:276
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:197
+msgid ""
+"Tinc Game need DHCP to automatically allocate virtual LAN IP address for you "
+"to use, and DHCP require Tinc to run in layer 2 network mode. However, DHCP "
+"is like plaintext HTTP, anyone in network can allocate fake DHCP for you, so "
+"you have a chance to got dangerous gateway and DNS server, this hijack what "
+"network request originally shoudln't passthrough Tinc network, and finally "
+"visible to hackers. Tinc Game official server never allocate you gateway or "
+"DNS server, only IP address. So once a virtual network adapter has gateway "
+"or DNS configured, Tinc Game client treat it as being attacked, then "
+"disconnect you from network. If you ensure you're connect to a private safe "
+"network and have to use custom gateway or DNS, you can turn this security "
+"check off. Tinc Game only provide very limited layer 2 security, what you "
+"send through Tinc network was still visible to hackers, but they should "
+"mostly game character axias data and no valuable to hackers. Don't use "
+"public Tinc Game network as your personal NAS or remote control solution. "
+"Don't trust anyone."
+msgstr ""
+"Tinc虚拟局域网需要DHCP来自动分配虚拟局域网IP地址供你使用，而DHCP需要Tinc以二"
+"层网络模式运行。然而，DHCP就像明文传输的HTTP，任何在网络中的人都能向你分配虚"
+"假DHCP结果，所以你有得到危险网关和DNS服务器的风险，这导致本来不应通过Tinc网络"
+"传输的网络请求被劫持，最终对黑客可见。Tinc虚拟局域网官方服务器从不向你分配网"
+"关或DNS服务器，只分配IP地址。所以一旦一个虚拟网卡上存在网关或DNS，Tinc虚拟局"
+"域网客户端就将其视为被攻击，然后从网络断开。如果你确定你正在连接到私有安全网"
+"络，并必须使用自定义网关或DNS，你可以关闭这个安全检查。Tinc虚拟局域网仅提供非"
+"常有限的二层网络安全保护，你通过Tinc网络发送的数据仍然对黑客可见，但应该只剩"
+"下游戏角色坐标这类对黑客没有价值的信息。不要使用Tinc公共网络作为你个人NAS或远"
+"程控制解决方案。不要相信任何人。"
+
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:280
 msgid "Tinc Game won't check address valid or not for you"
 msgstr "Tinc 虚拟局域网不会替你检查地址是否有效"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:235
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:259
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:239
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:263
 #: src/Frame/Main/MainFrameMenu.cpp:212 src/Frame/Main/MainFrameMenu.cpp:219
 msgid "WARNING"
 msgstr "警告"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:199
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:203
 msgid ""
 "When Game Mode is enabled, port must set to 0 to make it actually work, "
 "prevent other people from connect you via direct path"
@@ -339,11 +369,11 @@ msgstr ""
 "当游戏模式激活时，端口号必须设为0来让它实际上生效，防止其他玩家通过直接路径连"
 "接到你"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:277
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:281
 msgid "Wrong value can lead to connection fail"
 msgstr "错误的值会导致连接失败"
 
-#: src/Frame/EditNetwork/EditNetworkFrame.cpp:225
+#: src/Frame/EditNetwork/EditNetworkFrame.cpp:229
 msgid "You swear to use Game Mode only for playing games"
 msgstr "你发誓只使用游戏模式来玩游戏"
 

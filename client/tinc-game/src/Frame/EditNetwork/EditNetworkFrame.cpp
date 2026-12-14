@@ -192,6 +192,10 @@ void EditNetworkFrame::OnHelpButtonClick(wxCommandEvent& event)
         << ss::newLine
         << _("Some router push private network route table like 10.x.x.x to device connected to it for unknown reason, cause tinc virtual network inaccessible. Set metric=1 before connect can workaround this. If you don't like set each time on connect, go to \"Manage virtual network adapter\" and there is a button let you persistent set metric, so you can turn off option here and connect to network even faster")
         << ss::newLine << ss::newLine
+        << _("Enable cyberattack detect")
+        << ss::newLine
+        << _("Tinc Game need DHCP to automatically allocate virtual LAN IP address for you to use, and DHCP require Tinc to run in layer 2 network mode. However, DHCP is like plaintext HTTP, anyone in network can allocate fake DHCP for you, so you have a chance to got dangerous gateway and DNS server, this hijack what network request originally shoudln't passthrough Tinc network, and finally visible to hackers. Tinc Game official server never allocate you gateway or DNS server, only IP address. So once a virtual network adapter has gateway or DNS configured, Tinc Game client treat it as being attacked, then disconnect you from network. If you ensure you're connect to a private safe network and have to use custom gateway or DNS, you can turn this security check off. Tinc Game only provide very limited layer 2 security, what you send through Tinc network was still visible to hackers, but they should mostly game character axias data and no valuable to hackers. Don't use public Tinc Game network as your personal NAS or remote control solution. Don't trust anyone.")
+        << ss::newLine << ss::newLine
         << _("Listen port")
         << ss::newLine
         << _("If you don't have open port and just a regular player, set to 0 to use random port to increase UDP hole punching success rate. If you have dedicated public IPv4 address and open port, you can set your port forwarding information here, let other people connect to you in direct path to minimize lantancy, this WILL ALSO allow other people do UDP hole punching between each other by using your network to swap information, or even forward traffic through your network when UDP hole punching failed. tinc didn't provide an option to turn off \"help other people\", so you can't have open port but refuse to serve others at same time, consider to limit your upload speed to prevent your upload traffic goes wild by using tools like NetLimiter on Windows, nftables on Linux")
@@ -255,7 +259,7 @@ void EditNetworkFrame::OnEnableCyberattackCheckBoxClick(wxCommandEvent& event)
             + ss::newLine + _("And you know what you're doing")
             + ss::newLine
             + ss::newLine + _("Never turn this off when connecting to a public Tinc network")
-            + ss::newLine + _("Still insist disable cybetattack detect?");
+            + ss::newLine + _("Still insist disable cyberattack detect?");
         auto askResult = wxMessageBox(hint, _("WARNING"), wxYES_NO | wxICON_ERROR, this);
         if (askResult == wxNO)
         {
