@@ -1,7 +1,7 @@
 # tinc-game
 
 ## How to build
-- MinGW `i686-4.8.2-release-posix-dwarf-rt_v3-rev3`
+- MinGW `i686-4.8.2-release-posix-dwarf-rt_v3-rev3` (from Qt 4.8.7)
 - wxWidgets `3.0.5`
 - boost `1.75.0`
 - cpr `1.5.2`
