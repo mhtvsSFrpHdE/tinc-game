@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 19:51+0800\n"
+"POT-Creation-Date: 2026-12-06 04:34+0800\n"
 "PO-Revision-Date: 2026-11-29 19:10+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -74,8 +74,8 @@ msgid ""
 "\"Unknown device\""
 msgstr "即使你可以拒绝，设备仍然会添加到系统，并且显示为“未知设备”"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:295
-#: src/Frame/ManageTap/ManageTapFrame.cpp:346
+#: src/Frame/ManageTap/ManageTapFrame.cpp:300
+#: src/Frame/ManageTap/ManageTapFrame.cpp:351
 msgid "Can't confirm what happened, the raw error message is"
 msgstr "不能确认发生了什么，原始错误信息是"
 
@@ -83,11 +83,11 @@ msgstr "不能确认发生了什么，原始错误信息是"
 msgid "Close"
 msgstr "关闭"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:315
+#: src/Frame/ManageTap/ManageTapFrame.cpp:320
 msgid "Confirm?"
 msgstr "确定？"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:250
+#: src/Frame/ManageTap/ManageTapFrame.cpp:255
 msgid "Detected exist virtual network adapter"
 msgstr "检测到已安装的虚拟网卡"
 
@@ -95,12 +95,12 @@ msgstr "检测到已安装的虚拟网卡"
 msgid "Detected virtual network adapter"
 msgstr "检测到的虚拟网卡"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:290
+#: src/Frame/ManageTap/ManageTapFrame.cpp:295
 msgid "Device has configured, but you cancelled driver installation dialog"
 msgstr "设备已添加，但你拒绝了驱动安装确认对话框"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:276
-#: src/Frame/ManageTap/ManageTapFrame.cpp:341
+#: src/Frame/ManageTap/ManageTapFrame.cpp:281
+#: src/Frame/ManageTap/ManageTapFrame.cpp:346
 msgid "Driver files incomplete, "
 msgstr "驱动文件不完整， "
 
@@ -113,17 +113,17 @@ msgid ""
 "If you don't want to install driver, don't click on \"Install new\" button"
 msgstr "如果不想安装驱动，不要点击“新安装”按钮"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:291
+#: src/Frame/ManageTap/ManageTapFrame.cpp:296
 msgid ""
 "In this case, you need to uninstall redundant virtual network adapter once "
 "any other install successfully"
 msgstr "在这种情况下，你需要在任何其他安装请求成功后卸载多余的虚拟网卡"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:273
+#: src/Frame/ManageTap/ManageTapFrame.cpp:278
 msgid "Install adapter failed:"
 msgstr "虚拟网卡安装失败："
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:250
+#: src/Frame/ManageTap/ManageTapFrame.cpp:255
 msgid "Install another one?"
 msgstr "再安装另一个？"
 
@@ -140,7 +140,7 @@ msgstr "已安装的虚拟网卡可能不会立刻被检测到"
 msgid "Manage virtual network adapter"
 msgstr "管理虚拟网卡"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:240
+#: src/Frame/ManageTap/ManageTapFrame.cpp:245
 msgid "Metric has set"
 msgstr "跃点数（metric）已设置"
 
@@ -149,7 +149,7 @@ msgstr "跃点数（metric）已设置"
 msgid "Open device manager"
 msgstr "打开设备管理器"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:292
+#: src/Frame/ManageTap/ManageTapFrame.cpp:297
 msgid ""
 "Or go to device manager and uninstall \"Unknown device\" if you don't want "
 "to have a virtual network adapter"
@@ -163,7 +163,7 @@ msgstr "刷新"
 msgid "Rename"
 msgstr "重命名"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:205
+#: src/Frame/ManageTap/ManageTapFrame.cpp:210
 msgid ""
 "Select network adapter in opened window, press F2 to rename\n"
 "Click on Refresh button after you are done"
@@ -175,19 +175,19 @@ msgstr ""
 msgid "Set metric"
 msgstr "设置跃点数（metric）"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:269
+#: src/Frame/ManageTap/ManageTapFrame.cpp:274
 msgid "Successfully installed new adapter"
 msgstr "成功安装新网卡"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:326
+#: src/Frame/ManageTap/ManageTapFrame.cpp:331
 msgid "Successfully uninstalled adapter"
 msgstr "成功卸载网卡"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:259
+#: src/Frame/ManageTap/ManageTapFrame.cpp:264
 msgid "Suggest read help before install first virtual network adapter"
 msgstr "首次安装虚拟网卡前建议阅读帮助"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:338
+#: src/Frame/ManageTap/ManageTapFrame.cpp:343
 msgid "Target adapter doesn't exist on your system"
 msgstr "目标网卡在你的系统上不存在"
 
@@ -204,7 +204,7 @@ msgstr ""
 msgid "Uninstall"
 msgstr "卸载"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:330
+#: src/Frame/ManageTap/ManageTapFrame.cpp:335
 msgid "Uninstall adapter failed:"
 msgstr "卸载网卡失败："
 
@@ -212,22 +212,22 @@ msgstr "卸载网卡失败："
 msgid "Uninstall button is not uninstall driver button"
 msgstr "卸载按钮不是卸载驱动按钮"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:315
+#: src/Frame/ManageTap/ManageTapFrame.cpp:320
 msgid "Uninstalling last virtual network adapter"
 msgstr "正在卸载最后一个虚拟网卡"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:285
-#: src/Frame/ManageTap/ManageTapFrame.cpp:333
+#: src/Frame/ManageTap/ManageTapFrame.cpp:290
+#: src/Frame/ManageTap/ManageTapFrame.cpp:338
 msgid "You may running x86 Tinc Game on x64 system"
 msgstr "你可能正在64位系统上运行32位Tinc 虚拟局域网"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:278
-#: src/Frame/ManageTap/ManageTapFrame.cpp:282
-#: src/Frame/ManageTap/ManageTapFrame.cpp:343
+#: src/Frame/ManageTap/ManageTapFrame.cpp:283
+#: src/Frame/ManageTap/ManageTapFrame.cpp:287
+#: src/Frame/ManageTap/ManageTapFrame.cpp:348
 msgid "file not found"
 msgstr "文件未找到"
 
-#: src/Frame/ManageTap/ManageTapFrame.cpp:286
-#: src/Frame/ManageTap/ManageTapFrame.cpp:334
+#: src/Frame/ManageTap/ManageTapFrame.cpp:291
+#: src/Frame/ManageTap/ManageTapFrame.cpp:339
 msgid "or you need to run as admin if launched with debugger"
 msgstr "或当使用调试器时你需要以管理员权限运行"

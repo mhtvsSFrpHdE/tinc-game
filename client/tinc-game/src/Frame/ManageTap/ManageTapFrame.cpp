@@ -188,11 +188,16 @@ void ManageTapFrame::OnHelpButtonClick(wxCommandEvent& event)
     OnHelpButtonClick_Internal();
 }
 
-void ManageTapFrame::OnInstalledTapComboBoxChange(wxCommandEvent& evt)
+void ManageTapFrame::OnInstalledTapComboBoxChange_Internal()
 {
     auto hasValue = installedTap_ComboBox->GetSelection() >= 0;
     uninstallTapButton->Enable(hasValue);
     setMetric_Button->Enable(hasValue);
+}
+
+void ManageTapFrame::OnInstalledTapComboBoxChange(wxCommandEvent& evt)
+{
+    OnInstalledTapComboBoxChange_Internal();
 }
 
 void ManageTapFrame::OnHelpFrameCloseCallback()
@@ -401,5 +406,5 @@ void ManageTapFrame::Reload()
     TapDevice_SRV::ReloadAdapterList();
     Reload_firstTapValue_TextCtrl();
     Reload_installedTap_ComboBox();
-    uninstallTapButton->Enable(false);
+    OnInstalledTapComboBoxChange_Internal();
 }

@@ -75,6 +75,7 @@ private:
     void OnHelpButtonClick_Internal();
     void OnHelpButtonClick(wxCommandEvent& evt);
     void OnHelpFrameCloseCallback();
+    void OnInstalledTapComboBoxChange_Internal();
     void OnInstalledTapComboBoxChange(wxCommandEvent& evt);
     void OnInstalledTapRenameButtonClick(wxCommandEvent& evt);
     void OnInstalledTapRefreshButtonClick(wxCommandEvent& evt);
