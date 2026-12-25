@@ -9,8 +9,7 @@ cd ..
 cmake --build out_x86 %1
 
 cd installer
-publish_x86.bat
+call publish_x86.bat
 pause
-publish_x64.bat
-
+call publish_x64.bat
 pause
