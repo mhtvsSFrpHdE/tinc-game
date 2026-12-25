@@ -186,7 +186,7 @@ void EditNetworkFrame::OnHelpButtonClick(wxCommandEvent& event)
         << ss::newLine << ss::newLine
         << _("Show detailed live log")
         << ss::newLine
-        << _("Append \"--debug=3\" to tincd start argument, print more network activity information like users you are connecting to, and their public IP address")
+        << _("Append \"--debug=3\" to tincd start argument, print more network activity information like users you are connecting to, and their public IP address. Detect server reject your identity also need this to be enabled")
         << ss::newLine << ss::newLine
         << _("Set metric before connect")
         << ss::newLine

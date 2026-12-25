@@ -127,10 +127,11 @@ msgstr "自定义外部地址必须设为关闭"
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:189
 msgid ""
 "Append \"--debug=3\" to tincd start argument, print more network activity "
-"information like users you are connecting to, and their public IP address"
+"information like users you are connecting to, and their public IP address. "
+"Detect server reject your identity also need this to be enabled"
 msgstr ""
 "将“--debug=3”附加到tincd启动参数，显示更多网络活动信息，像是你正在连接到的用"
-"户，以及他们的外部IP地址"
+"户，以及他们的外部IP地址。检测服务器是否拒绝客户端身份也需要启用这个功能"
 
 #: src/Frame/EditNetwork/EditNetworkFrame.cpp:236
 msgid ""
