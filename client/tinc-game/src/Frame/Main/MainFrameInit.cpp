@@ -5,8 +5,13 @@
 #include "../../Service/TapDevice_SRV.h"
 #include "resource/Layout_SRV.h"
 #include "resource/Resource_SRV_wxWidgets.h"
+#include "resource/Resource_SRV_Program.h"
+#include "resource/String_SRV.h"
 
-MainFrame::MainFrame() : wxFrame(nullptr, wxID_ANY, _("Tinc Game")) {
+const wxString titleSuffix = String_SRV::space + Resource_SRV::Program::releaseVersion
++ String_SRV::space + Resource_SRV::Program::releaseArch;
+
+MainFrame::MainFrame() : wxFrame(nullptr, wxID_ANY, _("Tinc Game") + titleSuffix) {
     PerNetworkData::parentFrame = this;
 
     Enable(false);

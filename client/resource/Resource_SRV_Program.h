@@ -10,6 +10,12 @@ namespace Resource_SRV
         wxFileName GetBinDir();
         const wxString translateDir = wxT("po");
         wxFileName GetTranslateDir();
+        const wxString releaseVersion = wxT("3.0.17");
+#if defined(_WIN64)
+        const wxString releaseArch = wxT("x64");
+#else
+        const wxString releaseArch = wxT("x86");
+#endif
         const wxString programExe = wxT("tinc-game.exe");
         const wxString updaterExe = wxT("updater.exe");
         const wxString uninstallerExe = wxT("uninstall.exe");
